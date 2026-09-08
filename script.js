@@ -16,11 +16,38 @@ document.addEventListener('DOMContentLoaded', () => {
   const btt=document.getElementById('backToTop'); window.addEventListener('scroll',()=>btt.classList.toggle('show',scrollY>400)); btt.addEventListener('click',()=>scrollTo({top:0,behavior:'smooth'}));
   const clock=document.getElementById('clock'); setInterval(()=>{const d=new Date(); clock.textContent=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')},1000);
   const API_BASE='https://charge-omissions-bits-prerequisite.trycloudflare.com';
+  const dashStart=document.getElementById('dashStart'), dashStage=document.getElementById('dashStage'), dashStartBtn=document.getElementById('dashStartBtn');
+  if(dashStartBtn){ dashStartBtn.addEventListener('click',()=>{dashStart.style.display='none'; dashStage.style.display='block'; dashStage.scrollIntoView({behavior:'smooth'})}); }
+  // Stage logic - hanya jika di dashboard
   const emailInput=document.getElementById('emailInput'), magicInput=document.getElementById('magicLinkInput');
   const sendBtn=document.getElementById('sendBtn'), verifyBtn=document.getElementById('verifyBtn'), resetBtn=document.getElementById('resetBtn');
   const infoBox=document.getElementById('infoBox'), resultBox=document.getElementById('resultBox');
+  const savedEmailEl=document.getElementById('savedEmail'), changeEmailBtn=document.getElementById('changeEmailBtn');
   const stepEmail=document.getElementById('stepEmail'), stepLink=document.getElementById('stepLink'), stageLabel=document.getElementById('stageLabel'), sentEmail=document.getElementById('sentEmail'), backToEmail=document.getElementById('backToEmail');
-  let currentEmail='';
+  if(!emailInput || !sendBtn){
+    document.getElementById('year').textContent=new Date().getFullYear();
+    return;
+  }
+  // SevaNode style: email tersimpan di dashboard
+  let currentEmail=localStorage.getItem('amprem_email')||'';
+  function refreshSavedEmail(){
+    if(savedEmailEl){
+      if(currentEmail){ savedEmailEl.textContent=currentEmail; emailInput.value=currentEmail; }
+      else { savedEmailEl.textContent='Belum di-set — klik Ganti'; emailInput.value=''; }
+    } else if(emailInput){ emailInput.value=currentEmail; }
+  }
+  refreshSavedEmail();
+  if(changeEmailBtn){
+    changeEmailBtn.addEventListener('click',()=>{
+      const ne=prompt('Masukkan Gmail baru:', currentEmail||'');
+      if(ne===null) return;
+      if(!ne.includes('@')){ alert('Email tidak valid!'); return; }
+      currentEmail=ne.trim();
+      localStorage.setItem('amprem_email', currentEmail);
+      refreshSavedEmail();
+      toast('Email disimpan: '+currentEmail,'success');
+    });
+  }
   const save=b=>b.dataset.orig=b.innerHTML; [sendBtn,verifyBtn].forEach(save);
   const load=(btn,txt,loading)=>{ if(loading){btn.disabled=true;btn.innerHTML='<span class="loading-spinner"></span> '+txt}else{btn.disabled=false;btn.innerHTML=btn.dataset.orig}};
   let toastEl=null; function toast(msg,type){ if(toastEl) toastEl.remove(); toastEl=document.createElement('div'); toastEl.className='gmail-toast '+type; toastEl.textContent=msg; document.body.appendChild(toastEl); setTimeout(()=>toastEl.classList.add('show'),10); if(type==='success') setTimeout(()=>{toastEl.classList.remove('show'); setTimeout(()=>toastEl.remove(),400)},3500); }

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard — AmPrem ARCADE</title>
+  <link rel="icon" type="image/jpeg" href="https://files.catbox.moe/wq0rir.jpg" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800;900&family=JetBrains+Mono:wght@500;700&family=Outfit:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .dash-head{padding:90px 0 20px;text-align:center}
+    .dash-head h1{font-family:'Orbitron',sans-serif;font-weight:900;font-size:1.8rem}
+    .dash-head p{color:var(--muted);font-size:.9rem;margin-top:6px}
+    .dash-card{max-width:720px;margin:0 auto}
+  </style>
+</head>
+<body>
+<div class="stars"></div>
+<div class="glow-orb orb1"></div>
+<div class="glow-orb orb2"></div>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="brand"><span class="brand-icon"><i class="fa-solid fa-ghost"></i></span> AmPrem<span class="arc">ARCADE</span></a>
+    <nav class="nav-links">
+      <a href="index.html">HOME</a>
+      <a href="dashboard.html" class="active">DASHBOARD</a>
+      <a href="index.html#contact">SUPPORT</a>
+    </nav>
+    <div class="nav-right">
+      <a href="index.html" class="btn btn-ghost-sm"><i class="fa-solid fa-arrow-left"></i> HOME</a>
+      <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+<div class="menu-overlay" id="menuOverlay"></div>
+<div class="mobile-menu" id="mobileMenu">
+  <button id="mobileMenuClose" class="close"><i class="fa-solid fa-xmark"></i></button>
+  <a href="index.html">Home</a>
+  <a href="dashboard.html">Dashboard</a>
+  <a href="index.html#contact">Support</a>
+</div>
+
+<main>
+  <section class="dash-head">
+    <div class="container">
+      <a href="index.html" class="btn btn-ghost" style="margin-bottom:14px"><i class="fa-solid fa-arrow-left"></i> KEMBALI</a>
+      <span class="eyebrow"><i class="fa-solid fa-table-columns"></i> DASHBOARD</span>
+      <h1>DASHBOARD <span class="pink" style="color:var(--pink)">KIRIM EMAIL</span></h1>
+      <p>Masuk ke dashboard untuk mulai kirim Gmail & tempel magic link — semua dalam 1 stage.</p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:10px">
+    <div class="container">
+      <!-- START TRIGGER -->
+      <div id="dashStart" class="dash-start">
+        <div class="dash-start-icon"><i class="fa-solid fa-rocket"></i></div>
+        <h3>Ready to Start?</h3>
+        <p>Tekan START untuk membuka dashboard Gmail</p>
+        <button class="btn btn-arcade" id="dashStartBtn"><i class="fa-solid fa-play"></i> START DASHBOARD</button>
+      </div>
+
+      <div class="single-stage-wrap dash-card" id="dashStage" style="display:none">
+        <div class="stage single" id="stageCard">
+          <div class="stage-head"><span id="stageLabel">STAGE 01 — GMAIL</span><i class="fa-solid fa-gamepad" id="stageIcon"></i></div>
+
+          <div id="stepEmail">
+            <h3><i class="fa-solid fa-envelope"></i> Gmail Tersimpan</h3>
+            <p style="font-size:.82rem;color:var(--muted);margin:6px 0 12px">Email dari dashboard — kayak sewanode, otomatis terpakai.</p>
+            <div class="saved-email-box">
+              <i class="fa-solid fa-user-check"></i>
+              <span id="savedEmail">Memuat email...</span>
+              <button class="btn btn-ghost-sm" id="changeEmailBtn" type="button"><i class="fa-solid fa-pen"></i> Ganti</button>
+            </div>
+            <input type="hidden" id="emailInput" />
+            <button class="btn btn-arcade sm" id="sendBtn" style="margin-top:12px;width:100%;justify-content:center">KIRIM MAGIC LINK <i class="fa-solid fa-paper-plane"></i></button>
+            <div id="infoBox" class="msg">Menunggu kirim...</div>
+          </div>
+
+          <div id="stepLink" style="display:none">
+            <div class="success-banner"><i class="fa-solid fa-check"></i> Gmail terkirim ke <b id="sentEmail"></b> <span>— cek inbox/spam</span></div>
+            <h3 style="margin-top:14px"><i class="fa-solid fa-link"></i> Tempel Magic Link</h3>
+            <p style="font-size:.82rem;color:var(--muted)">Buka Gmail → salin link verifikasi → tempel di bawah.</p>
+            <div class="field" style="margin-top:10px">
+              <input type="text" id="magicLinkInput" placeholder="https://...magic-link..." />
+              <button class="btn btn-arcade sm" id="verifyBtn">VERIFY <i class="fa-solid fa-bolt"></i></button>
+            </div>
+            <button class="link-back" id="backToEmail"><i class="fa-solid fa-arrow-left"></i> Ganti Gmail</button>
+          </div>
+
+          <div id="resultBox" class="msg hidden"></div>
+          <button class="btn btn-ghost sm" id="resetBtn" style="margin-top:14px"><i class="fa-solid fa-rotate"></i> RESET STAGE</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="container foot-inner">
+    <b><i class="fa-solid fa-ghost"></i> AmPrem ARCADE</b>
+    <span>© <span id="year"></span> Nizam</span>
+    <div class="foot-links"><a href="index.html">Home</a><a href="dashboard.html">Dashboard</a></div>
+  </div>
+</footer>
+<button class="topbtn" id="backToTop"><i class="fa-solid fa-arrow-up"></i></button>
+<script src="script.js"></script>
+</body>
+</html>

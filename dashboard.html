@@ -5,14 +5,29 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Dashboard — AmPrem ARCADE</title>
   <link rel="icon" type="image/jpeg" href="https://files.catbox.moe/wq0rir.jpg" />
-  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800;900&family=JetBrains+Mono:wght@500;700&family=Outfit:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800;900&family=JetBrains+Mono:wght@500;700&family=Outfit:wght@400;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
   <link rel="stylesheet" href="style.css" />
   <style>
-    .dash-head{padding:90px 0 20px;text-align:center}
+    .dash-head{padding:90px 0 16px;text-align:center}
     .dash-head h1{font-family:'Orbitron',sans-serif;font-weight:900;font-size:1.8rem}
     .dash-head p{color:var(--muted);font-size:.9rem;margin-top:6px}
     .dash-card{max-width:720px;margin:0 auto}
+    /* Bijilu style overrides for dashboard */
+    .bijilu-card{background:#ffffff;border:1px solid #C8E6C9;border-radius:20px;padding:22px;box-shadow:0 8px 24px rgba(46,125,50,.07);margin-bottom:16px}
+    .bijilu-title{font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;color:#2E7D32;font-size:1.05rem;margin-bottom:14px;display:flex;gap:8px;align-items:center}
+    .steps-dots{display:flex;justify-content:center;gap:8px;margin-bottom:16px}
+    .dot{width:36px;height:6px;border-radius:999px;background:#E0E0E0;transition:.3s}
+    .dot.active{background:#7ED957;box-shadow:0 2px 8px rgba(126,217,87,.4)}
+    .dot.done{background:#A8E6CF}
+    .inbox{background:#FAFAFA;border:1px solid #C8E6C9;border-radius:14px;margin:12px 0;display:none;overflow:hidden}
+    .inbox-head{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:#fff;border-bottom:1px solid #C8E6C9;font-weight:800;font-size:.78rem;color:#2E7D32}
+    .inbox-list{max-height:190px;overflow:auto;padding:10px;display:flex;flex-direction:column;gap:8px}
+    .progress{background:#FAFAFA;border:1px solid #C8E6C9;border-radius:14px;padding:14px;margin:12px 0}
+    .progress-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-weight:800;font-size:.8rem;color:#2E7D32}
+    .count{background:#E8F5E9;border:1px solid #7ED957;color:#2E7D32;padding:3px 10px;border-radius:999px;font-size:.75rem}
+    .bar-bg{height:10px;background:#E8F5E9;border-radius:999px;overflow:hidden;border:1px solid #C8E6C9}
+    .bar-fill{height:100%;width:0%;background:linear-gradient(90deg,#7ED957,#66BB6A);transition:width .5s}
   </style>
 </head>
 <body>
@@ -46,53 +61,56 @@
   <section class="dash-head">
     <div class="container">
       <a href="index.html" class="btn btn-ghost" style="margin-bottom:14px"><i class="fa-solid fa-arrow-left"></i> KEMBALI</a>
-      <span class="eyebrow"><i class="fa-solid fa-table-columns"></i> DASHBOARD</span>
-      <h1>DASHBOARD <span class="pink" style="color:var(--pink)">KIRIM EMAIL</span></h1>
-      <p>Masuk ke dashboard untuk mulai kirim Gmail & tempel magic link — semua dalam 1 stage.</p>
+      <h1 style="font-family:'Plus Jakarta Sans',sans-serif">Mulai Aktivasi <span style="color:#2E7D32">Gratis</span></h1>
+      <p style="font-family:'Plus Jakarta Sans',sans-serif">Kirim Gmail & tempel magic link — kayak ampre.bijilu.my.id</p>
     </div>
   </section>
 
   <section class="section" style="padding-top:10px">
     <div class="container">
-      <!-- START TRIGGER -->
-      <div id="dashStart" class="dash-start">
-        <div class="dash-start-icon"><i class="fa-solid fa-rocket"></i></div>
-        <h3>Ready to Start?</h3>
-        <p>Tekan START untuk membuka dashboard Gmail</p>
-        <button class="btn btn-arcade" id="dashStartBtn"><i class="fa-solid fa-play"></i> START DASHBOARD</button>
+      <!-- START TRIGGER - hidden biar langsung suruh kirim email -->
+      <div id="dashStart" class="bijilu-card" style="text-align:center;display:none">
+        <div style="width:56px;height:56px;margin:0 auto 12px;background:#E8F5E9;border:1px solid #C8E6C9;border-radius:50%;display:grid;place-items:center;color:#2E7D32;font-size:1.4rem"><i class="fa-solid fa-rocket"></i></div>
+        <h3 style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;color:#1B4332">Siap Aktivasi?</h3>
+        <p style="font-size:.85rem;color:#5A7D5A;margin:6px 0 16px">Tekan START untuk buka form ketik email</p>
+        <button class="btn" id="dashStartBtn" style="background:linear-gradient(135deg,#7ED957,#66BB6A);color:#fff;border-radius:12px;padding:13px 24px;font-weight:800;box-shadow:0 4px 14px rgba(126,217,87,.35)"><i class="fa-solid fa-play"></i> START</button>
       </div>
 
-      <div class="single-stage-wrap dash-card" id="dashStage" style="display:none">
-        <div class="stage single" id="stageCard">
-          <div class="stage-head"><span id="stageLabel">STAGE 01 — GMAIL</span><i class="fa-solid fa-gamepad" id="stageIcon"></i></div>
+      <div class="bijilu-card" id="dashStage" style="display:block">
+        <div class="bijilu-title"><i class="fa-solid fa-unlock-keyhole" style="color:#7ED957"></i> Mulai Aktivasi Gratis</div>
+        <div class="steps-dots"><div class="dot active" id="dot1"></div><div class="dot" id="dot2"></div></div>
 
-          <div id="stepEmail">
-            <h3><i class="fa-solid fa-envelope"></i> Gmail Tersimpan</h3>
-            <p style="font-size:.82rem;color:var(--muted);margin:6px 0 12px">Email dari dashboard — kayak sewanode, otomatis terpakai.</p>
-            <div class="saved-email-box">
-              <i class="fa-solid fa-user-check"></i>
-              <span id="savedEmail">Memuat email...</span>
-              <button class="btn btn-ghost-sm" id="changeEmailBtn" type="button"><i class="fa-solid fa-pen"></i> Ganti</button>
-            </div>
-            <input type="hidden" id="emailInput" />
-            <button class="btn btn-arcade sm" id="sendBtn" style="margin-top:12px;width:100%;justify-content:center">KIRIM MAGIC LINK <i class="fa-solid fa-paper-plane"></i></button>
-            <div id="infoBox" class="msg">Menunggu kirim...</div>
+        <div id="stepEmail">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+            <span style="font-size:.7rem;font-weight:800;letter-spacing:.8px;color:#5A7D5A;text-transform:uppercase">Alamat Email Target</span>
+            <button class="btn" id="tempMailBtn" style="padding:6px 12px;font-size:.7rem;border-radius:999px;background:#E8F5E9;border:1px solid #C8E6C9;color:#2E7D32;width:auto;font-weight:800"><i class="fa-solid fa-rotate"></i> Temp Mail</button>
           </div>
-
-          <div id="stepLink" style="display:none">
-            <div class="success-banner"><i class="fa-solid fa-check"></i> Gmail terkirim ke <b id="sentEmail"></b> <span>— cek inbox/spam</span></div>
-            <h3 style="margin-top:14px"><i class="fa-solid fa-link"></i> Tempel Magic Link</h3>
-            <p style="font-size:.82rem;color:var(--muted)">Buka Gmail → salin link verifikasi → tempel di bawah.</p>
-            <div class="field" style="margin-top:10px">
-              <input type="text" id="magicLinkInput" placeholder="https://...magic-link..." />
-              <button class="btn btn-arcade sm" id="verifyBtn">VERIFY <i class="fa-solid fa-bolt"></i></button>
-            </div>
-            <button class="link-back" id="backToEmail"><i class="fa-solid fa-arrow-left"></i> Ganti Gmail</button>
+          <input id="emailInput" class="form-input" type="email" placeholder="nama@gmail.com" autocomplete="off" style="width:100%;padding:12px 14px;background:#FAFAFA;border:1.5px solid #C8E6C9;border-radius:12px;font-weight:600;outline:none" />
+          <div class="inbox" id="tempMailInbox">
+            <div class="inbox-head"><span>📥 Kotak Masuk</span><span style="font-size:.7rem;color:#2E7D32;display:flex;gap:6px;align-items:center"><span style="width:8px;height:8px;border-radius:50%;background:#7ED957;animation:pulse 1.5s infinite;display:inline-block"></span> Auto Sync</span></div>
+            <div class="inbox-list" id="inboxList"><div style="text-align:center;padding:14px;color:#5A7D5A;border:1px dashed #C8E6C9;border-radius:10px;font-size:.8rem">Menunggu magic link...</div></div>
           </div>
-
-          <div id="resultBox" class="msg hidden"></div>
-          <button class="btn btn-ghost sm" id="resetBtn" style="margin-top:14px"><i class="fa-solid fa-rotate"></i> RESET STAGE</button>
+          <button id="sendBtn" class="btn" style="margin-top:12px;width:100%;padding:12px;background:linear-gradient(135deg,#7ED957,#66BB6A);color:#fff;border:none;border-radius:12px;font-weight:800;box-shadow:0 4px 14px rgba(126,217,87,.35);cursor:pointer"><i class="fa-solid fa-paper-plane"></i> Kirim Magic Link</button>
+          <div id="infoBox" class="msg" style="margin-top:10px">👉 Ketik email di sini — lalu klik Kirim</div>
+          <button id="continueBtn" style="display:none; margin-top:12px; width:100%; padding:12px; background:linear-gradient(135deg,#2563eb,#38bdf8); color:#fff; border:none; border-radius:12px; font-weight:800; box-shadow:0 4px 14px rgba(59,130,246,.35); cursor:pointer"><i class="fa-solid fa-arrow-right"></i> Lanjutkan → Tempel Link</button>
         </div>
+
+        <div id="stepLink" style="display:none">
+          <div id="linkPrompt" class="msg" style="margin-bottom:10px;background:#E8F5E9;border-color:#7ED957;color:#2E7D32">👉 Suruh kirim link: tempel magic link dari Gmail kamu di sini, lalu klik Verifikasi</div>
+          <div style="margin-bottom:12px">
+            <div style="font-size:.7rem;font-weight:800;letter-spacing:.8px;color:#2E7D32;text-transform:uppercase;margin-bottom:6px">Magic Link Dari Email</div>
+            <input id="magicLinkInput" type="url" placeholder="https://alight.link/..." style="width:100%;padding:12px 14px;background:#FAFAFA;border:1.5px solid #C8E6C9;border-radius:12px;font-weight:600;outline:none" />
+          </div>
+          <div class="progress">
+            <div class="progress-head"><span>◷ Misi: Tonton Iklan</span><span class="count" id="progressCount">0/6</span></div>
+            <div class="bar-bg"><div class="bar-fill" id="progressBar"></div></div>
+          </div>
+          <div style="background:#FAFAFA;border:1.5px dashed #A8E6CF;border-radius:14px;padding:14px;margin:12px 0;text-align:center;font-size:.8rem;color:#5A7D5A">Iklan Sponsor — dukung server</div>
+          <button class="btn" id="verifyBtn" style="width:100%;padding:13px;background:linear-gradient(135deg,#7ED957,#66BB6A);color:#fff;border-radius:12px;font-weight:800;opacity:.6" disabled>🔓 Aktivasi Premium Sekarang</button>
+          <button class="link-back" id="backToEmail" style="margin-top:10px;background:none;border:none;color:#5A7D5A;font-size:.78rem;display:flex;gap:6px;align-items:center;cursor:pointer"><i class="fa-solid fa-arrow-left"></i> Ganti Gmail</button>
+        </div>
+
+          <div id="resultBox" class="msg hidden" style="margin-top:12px"></div>
       </div>
     </div>
   </section>

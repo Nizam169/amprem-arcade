@@ -48,21 +48,28 @@ document.addEventListener('DOMContentLoaded', () => {
       toast('Email disimpan: '+currentEmail,'success');
     });
   }
-  const save=b=>b.dataset.orig=b.innerHTML; [sendBtn,verifyBtn].forEach(save);
-  const load=(btn,txt,loading)=>{ if(loading){btn.disabled=true;btn.innerHTML='<span class="loading-spinner"></span> '+txt}else{btn.disabled=false;btn.innerHTML=btn.dataset.orig}};
+  const continueBtn=document.getElementById('continueBtn');
+  const save=b=>{ if(b) b.dataset.orig=b.innerHTML; }; [sendBtn,verifyBtn].forEach(b=>b&&save(b));
+  const load=(btn,txt,loading)=>{ if(!btn) return; if(loading){btn.disabled=true;btn.innerHTML='<span class="loading-spinner"></span> '+txt}else{btn.disabled=false;btn.innerHTML=btn.dataset.orig}};
   let toastEl=null; function toast(msg,type){ if(toastEl) toastEl.remove(); toastEl=document.createElement('div'); toastEl.className='gmail-toast '+type; toastEl.textContent=msg; document.body.appendChild(toastEl); setTimeout(()=>toastEl.classList.add('show'),10); if(type==='success') setTimeout(()=>{toastEl.classList.remove('show'); setTimeout(()=>toastEl.remove(),400)},3500); }
-  function showEmail(){ stepEmail.style.display='block'; stepLink.style.display='none'; stageLabel.textContent='STAGE 01 — GMAIL'; infoBox.style.display='flex'; }
-  function showLink(){ stepEmail.style.display='none'; stepLink.style.display='block'; stageLabel.textContent='STAGE 01 — PASTE LINK'; sentEmail.textContent=currentEmail; magicInput.focus(); magicInput.scrollIntoView({behavior:'smooth',block:'center'}); }
-  backToEmail.addEventListener('click',showEmail);
-  sendBtn.addEventListener('click',async()=>{
+  function showEmail(){ stepEmail.style.display='block'; stepLink.style.display='none'; stageLabel.textContent='STAGE 01 — GMAIL'; infoBox.style.display='flex'; if(continueBtn) continueBtn.style.display='none'; }
+  function showLink(){ stepEmail.style.display='none'; stepLink.style.display='block'; stageLabel.textContent='STAGE 01 — PASTE LINK'; if(sentEmail) sentEmail.textContent=currentEmail; if(magicInput){ magicInput.focus(); magicInput.scrollIntoView({behavior:'smooth',block:'center'}); } }
+  if(backToEmail) backToEmail.addEventListener('click',showEmail);
+  if(continueBtn) continueBtn.addEventListener('click',showLink);
+  if(sendBtn) sendBtn.addEventListener('click',async()=>{
     const email=emailInput.value.trim();
     if(!email||!email.includes('@')){ infoBox.className='msg error'; infoBox.style.display='flex'; infoBox.textContent='❌ Email tidak valid!'; return; }
-    currentEmail=email; resultBox.className='msg hidden'; resultBox.textContent='';
+    currentEmail=email; localStorage.setItem('amprem_email', currentEmail); if(savedEmailEl) savedEmailEl.textContent=currentEmail;
+    resultBox.className='msg hidden'; resultBox.textContent='';
     load(sendBtn,'Mengirim...',true); infoBox.className='msg'; infoBox.style.display='flex'; infoBox.textContent='⏳ Mengirim Gmail ke '+email+'...';
+    if(continueBtn) continueBtn.style.display='none';
     try{
       const r=await fetch(API_BASE+'/api/send-link',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email})});
       const d=await r.json();
-      if(d.success){ toast('✉️ Gmail terkirim ke '+email,'success'); showLink(); infoBox.style.display='none';}
+      if(d.success){
+        toast('✉️ Gmail terkirim ke '+email,'success');
+        showLink();
+      }
       else{infoBox.className='msg error';infoBox.textContent='❌ '+(d.error||'Gagal kirim Gmail')}
     }catch(e){infoBox.className='msg error';infoBox.textContent='❌ Error: '+e.message}
     load(sendBtn,'Kirim',false);
@@ -79,6 +86,6 @@ document.addEventListener('DOMContentLoaded', () => {
     }catch(e){ resultBox.className='msg show error'; resultBox.style.display='flex'; resultBox.textContent='❌ '+e.message}
     load(verifyBtn,'Verify',false);
   });
-  resetBtn.addEventListener('click',()=>{ currentEmail=''; emailInput.value=''; magicInput.value=''; resultBox.className='msg hidden'; resultBox.textContent=''; showEmail(); infoBox.className='msg'; infoBox.textContent='Menunggu Gmail...'; });
-  document.getElementById('year').textContent=new Date().getFullYear();
+  if(resetBtn) resetBtn.addEventListener('click',()=>{ currentEmail=''; emailInput.value=''; magicInput.value=''; resultBox.className='msg hidden'; resultBox.textContent=''; showEmail(); infoBox.className='msg'; infoBox.textContent='Menunggu Gmail...'; });
+  const yearEl=document.getElementById('year'); if(yearEl) yearEl.textContent=new Date().getFullYear();
 });

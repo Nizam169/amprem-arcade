@@ -289,6 +289,12 @@ document.addEventListener('DOMContentLoaded', () => {
   const donateClose = document.getElementById('donateClose');
   const donateOkBtn = document.getElementById('donateOkBtn');
   const dontShowDonate = document.getElementById('dontShowDonate');
+  const drawerDonateBtn = document.getElementById('drawerDonateBtn');
+
+  const openDonatePopup = () => {
+    if (donateModal) donateModal.classList.add('show');
+    closeDrawer();
+  };
 
   const closeDonatePopup = () => {
     if (dontShowDonate && dontShowDonate.checked) {
@@ -296,6 +302,10 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     if (donateModal) donateModal.classList.remove('show');
   };
+
+  if (drawerDonateBtn) {
+    drawerDonateBtn.addEventListener('click', openDonatePopup);
+  }
 
   if (donateModal) {
     const isDonateHidden = localStorage.getItem('amprem_donate_hide') === 'true';

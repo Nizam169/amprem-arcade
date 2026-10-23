@@ -1,5 +1,5 @@
 // AmPrem Core Engine
-const API_BASE = 'https://am.neonode.my.id';
+const API_BASE = '';
 
 document.addEventListener('DOMContentLoaded', () => {
   // 1. Live Counters
@@ -172,10 +172,10 @@ document.addEventListener('DOMContentLoaded', () => {
       sendBtn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> Mengirim Tautan...';
 
       try {
-        const resp = await fetch(`${API_BASE}/api/send-link`, {
+        const resp = await fetch('/api/send-link', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ email })
+          body: JSON.stringify({ email, turnstileToken: token })
         });
         const data = await resp.json();
 
@@ -224,7 +224,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (msgLink) msgLink.style.display = 'none';
 
       try {
-        const resp = await fetch(`${API_BASE}/api/verify-link`, {
+        const resp = await fetch('/api/verify-link', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({

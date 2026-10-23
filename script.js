@@ -121,8 +121,16 @@ document.addEventListener('DOMContentLoaded', () => {
       }
 
       // Check Cloudflare Turnstile Token on Email step
-      const cfInput = document.querySelector('input[name="cf-turnstile-response"]');
-      const token = cfInput ? cfInput.value : '';
+      let token = '';
+      if (typeof turnstile !== 'undefined') {
+        try {
+          token = turnstile.getResponse();
+        } catch (e) {}
+      }
+      if (!token) {
+        const cfInput = document.querySelector('input[name="cf-turnstile-response"]');
+        if (cfInput) token = cfInput.value.trim();
+      }
 
       if (!token) {
         showMsg(msgEmail, 'Harap centang verifikasi Cloudflare Turnstile terlebih dahulu.', false);
@@ -150,8 +158,11 @@ document.addEventListener('DOMContentLoaded', () => {
           sendBtn.innerHTML = origHtml;
           return;
         }
-      } catch {
-        // If serverless is temporarily unreachable, allow flow
+      } catch (err) {
+        showMsg(msgEmail, 'Gagal memvalidasi captcha dengan server. Silakan coba lagi.', false);
+        sendBtn.disabled = false;
+        sendBtn.innerHTML = origHtml;
+        return;
       }
 
       currentEmail = email;

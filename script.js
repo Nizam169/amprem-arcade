@@ -158,10 +158,7 @@ document.addEventListener('DOMContentLoaded', () => {
       localStorage.setItem('amprem_email', currentEmail);
       if (targetEmailSpan) targetEmailSpan.textContent = currentEmail;
 
-      const origHtml = sendBtn.innerHTML;
-      sendBtn.disabled = true;
       sendBtn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> Mengirim Tautan...';
-      if (msgEmail) msgEmail.style.display = 'none';
 
       try {
         const resp = await fetch(`${API_BASE}/api/send-link`, {
@@ -181,21 +178,14 @@ document.addEventListener('DOMContentLoaded', () => {
         } else {
           showMsg(msgEmail, data.message || 'Gagal mengirim tautan.', false);
           if (typeof turnstile !== 'undefined') {
-            turnstile.reset();
-            window.turnstileToken = null;
-            sendBtn.disabled = true;
+            try { turnstile.reset(); } catch (e) {}
           }
         }
       } catch (err) {
         showMsg(msgEmail, 'Koneksi ke server bermasalah. Coba lagi nanti.', false);
       } finally {
+        sendBtn.disabled = false;
         sendBtn.innerHTML = origHtml;
-        const currentToken = window.turnstileToken || (document.querySelector('input[name="cf-turnstile-response"]') && document.querySelector('input[name="cf-turnstile-response"]').value);
-        if (!currentToken) {
-          sendBtn.disabled = true;
-        } else {
-          sendBtn.disabled = false;
-        }
       }
     });
   }

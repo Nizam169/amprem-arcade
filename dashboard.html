@@ -3,182 +3,148 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dashboard Aktivasi — AmPrem ARCADE</title>
+  <title>Dashboard Aktivasi — AmPrem</title>
   <link rel="icon" type="image/jpeg" href="https://files.catbox.moe/wq0rir.jpg" />
   <link rel="apple-touch-icon" href="https://files.catbox.moe/wq0rir.jpg" />
   <link rel="shortcut icon" href="https://files.catbox.moe/wq0rir.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800;900&family=JetBrains+Mono:wght@400;500;700&family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
   <link rel="stylesheet" href="style.css" />
-  <style>
-    .dash-wrap {
-      max-width: 650px;
-      margin: 110px auto 40px;
-    }
-  </style>
 </head>
 <body>
-<div class="cyber-grid"></div>
-<div class="glow-orb orb1"></div>
-<div class="glow-orb orb2"></div>
 
-<!-- Navbar -->
-<header class="nav">
+<!-- Navigation -->
+<nav class="nav">
   <div class="nav-inner">
     <a href="index.html" class="brand">
-      <span class="brand-icon"><i class="fa-solid fa-bolt"></i></span>
-      AmPrem<span class="arc">ARCADE</span>
+      <div class="brand-badge"><i class="fa-solid fa-bolt"></i></div>
+      AmPrem<span>.</span>
     </a>
-    <nav class="nav-links">
-      <a href="index.html">HOME</a>
-      <a href="dashboard.html" class="active">DASHBOARD</a>
-      <a href="index.html#contact">SUPPORT</a>
-    </nav>
-    <div class="nav-right">
-      <a href="index.html" class="btn btn-ghost-sm"><i class="fa-solid fa-arrow-left"></i> BACK</a>
-      <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+    <div class="nav-links">
+      <a href="index.html" class="nav-link">Home</a>
+      <a href="dashboard.html" class="nav-link active">Dashboard</a>
+      <a href="https://t.me/storenizam" target="_blank" class="nav-link">Support</a>
+    </div>
+    <div class="status-pill">
+      <span class="pulse-dot"></span>
+      <span>System Active</span>
     </div>
   </div>
-</header>
-
-<div class="menu-overlay" id="menuOverlay"></div>
-<div class="mobile-menu" id="mobileMenu">
-  <button id="mobileMenuClose" class="close"><i class="fa-solid fa-xmark"></i></button>
-  <a href="index.html">HOME</a>
-  <a href="dashboard.html" class="active">DASHBOARD</a>
-  <a href="index.html#contact">SUPPORT</a>
-</div>
+</nav>
 
 <main class="container">
-  <div class="dash-wrap">
-    <!-- Header Title -->
-    <div style="text-align:center;margin-bottom:28px">
-      <div class="badge cyan" style="margin-bottom:12px"><i class="fa-solid fa-microchip"></i> ENGINE: AM.NEONODE.MY.ID</div>
-      <h1 class="sec-title" style="margin-bottom:6px">AKTIVASI <span class="cyan-glow">PREMIUM</span></h1>
-      <p style="color:var(--muted);font-size:0.88rem">Kirim tautan login ke Gmail, tempelkan magic link, langsung aktif.</p>
+  <div class="dashboard-wrap">
+    
+    <!-- Title & Context -->
+    <div style="text-align:center;margin-bottom:24px">
+      <h1 style="font-size:1.7rem;font-weight:700;letter-spacing:-0.02em">Formulir Aktivasi</h1>
+      <p style="color:var(--text-secondary);font-size:0.88rem;margin-top:4px">Kirim link otorisasi ke Gmail Anda, lalu masukkan kembali untuk verifikasi.</p>
     </div>
 
-    <!-- Arcade Activation Card -->
-    <div class="arcade-card">
-      <!-- Live Stats Inside Dashboard -->
-      <div class="stats-strip">
-        <div class="stat-box">
-          <span class="stat-label">TOTAL AKTIVASI</span>
-          <span class="stat-val" id="stTotal">-</span>
+    <!-- Main Card -->
+    <div class="dash-card">
+      
+      <!-- Stepper -->
+      <div class="step-tracker">
+        <div class="tracker-item active" id="track1">
+          <i class="fa-solid fa-circle-dot"></i> 01. Input Email
         </div>
-        <div class="stat-box right">
-          <span class="stat-label">HARI INI</span>
-          <span class="stat-val pink" id="stToday">-</span>
+        <div class="tracker-item" id="track2">
+          <i class="fa-regular fa-circle"></i> 02. Tempel Link
         </div>
-      </div>
-
-      <!-- Step Progression Bar -->
-      <div class="step-bar">
-        <div class="step-pill active" id="stepPill1">
-          <span>01</span> EMAIL
-        </div>
-        <div class="step-pill" id="stepPill2">
-          <span>02</span> LINK
-        </div>
-        <div class="step-pill" id="stepPill3">
-          <span>03</span> DONE
+        <div class="tracker-item" id="track3">
+          <i class="fa-regular fa-circle"></i> 03. Selesai
         </div>
       </div>
 
       <!-- STEP 1: Email Form -->
       <div id="stepEmail">
-        <label class="input-label" for="emailInput"><i class="fa-solid fa-envelope"></i> Alamat Email Target Alight Motion</label>
-        <input id="emailInput" class="form-input" type="email" placeholder="contoh: nama@gmail.com" autocomplete="off" />
-        
-        <button id="sendBtn" class="btn btn-cyan" style="width:100%;margin-top:16px">
-          KIRIM MAGIC LINK <i class="fa-solid fa-paper-plane"></i>
+        <div class="form-group">
+          <label class="form-label" for="emailInput">Alamat Email Alight Motion</label>
+          <input id="emailInput" class="input-field" type="email" placeholder="nama@gmail.com" autocomplete="off" />
+        </div>
+        <button id="sendBtn" class="btn btn-primary" style="width:100%;margin-top:8px">
+          Kirim Magic Link <i class="fa-solid fa-paper-plane"></i>
         </button>
-
-        <div id="msgEmail" class="msg hidden"></div>
+        <div id="msgEmail" class="msg-box"></div>
       </div>
 
-      <!-- STEP 2: Paste Magic Link -->
+      <!-- STEP 2: Link Form -->
       <div id="stepLink" style="display:none">
-        <div style="background:rgba(0,240,255,0.06);border:1px solid rgba(0,240,255,0.25);border-radius:12px;padding:12px 14px;margin-bottom:16px;display:flex;align-items:center;gap:10px">
-          <i class="fa-solid fa-paper-plane" style="color:var(--neon-cyan)"></i>
-          <span style="font-size:0.8rem;color:var(--text)">Link terkirim ke <b id="targetEmailSpan" style="color:var(--neon-cyan)">-</b>. Cek inbox/spam Gmail.</span>
+        <div style="background:rgba(99,102,241,0.08);border:1px solid rgba(99,102,241,0.2);border-radius:8px;padding:10px 14px;margin-bottom:16px;font-size:0.8rem;color:var(--text-secondary)">
+          Tautan masuk telah dikirim ke <b id="targetEmailSpan" style="color:var(--text-primary)">-</b>. Buka kotak masuk email Anda dan salin tautan verifikasi tersebut.
         </div>
 
-        <label class="input-label" for="magicLinkInput"><i class="fa-solid fa-link"></i> Tempel Link Verifikasi / oobCode</label>
-        <input id="magicLinkInput" class="form-input" type="text" placeholder="https://alight.link/... atau oobCode" autocomplete="off" />
-
-        <div style="display:flex;gap:10px;margin-top:16px">
-          <button id="backToEmail" class="btn btn-ghost" style="flex:1">
-            <i class="fa-solid fa-arrow-left"></i> KEMBALI
-          </button>
-          <button id="verifyBtn" class="btn btn-cyan" style="flex:2">
-            VERIFIKASI & AKTIFKAN <i class="fa-solid fa-bolt"></i>
-          </button>
+        <div class="form-group">
+          <label class="form-label" for="magicLinkInput">Tautan Otorisasi / Magic Link</label>
+          <input id="magicLinkInput" class="input-field" type="text" placeholder="https://alight.link/... atau kode verifikasi" autocomplete="off" />
         </div>
 
-        <div id="msgLink" class="msg hidden"></div>
+        <div style="display:flex;gap:10px;margin-top:14px">
+          <button id="backToEmail" class="btn btn-secondary" style="flex:1">
+            <i class="fa-solid fa-arrow-left"></i> Ganti Email
+          </button>
+          <button id="verifyBtn" class="btn btn-primary" style="flex:2">
+            Verifikasi Akun <i class="fa-solid fa-check"></i>
+          </button>
+        </div>
+        <div id="msgLink" class="msg-box"></div>
       </div>
 
-      <!-- STEP 3: Success Result -->
+      <!-- STEP 3: Result Details -->
       <div id="stepDone" style="display:none">
-        <div style="text-align:center;padding:10px 0 16px">
-          <div style="width:58px;height:58px;background:rgba(0,255,136,0.1);border:1.5px solid var(--neon-green);border-radius:50%;display:grid;place-items:center;margin:0 auto 12px;color:var(--neon-green);font-size:1.6rem;box-shadow:0 0 20px var(--neon-green-glow)">
+        <div style="text-align:center;padding:12px 0">
+          <div style="width:48px;height:48px;background:var(--accent-green-bg);border:1px solid rgba(16,185,129,0.3);border-radius:50%;display:grid;place-items:center;margin:0 auto 10px;color:var(--accent-green);font-size:1.3rem">
             <i class="fa-solid fa-check"></i>
           </div>
-          <h2 style="font-family:'Orbitron',sans-serif;color:var(--neon-green);font-size:1.4rem">PREMIUM AKTIF!</h2>
-          <p style="font-size:0.82rem;color:var(--muted);margin-top:4px">Akun Alight Motion Anda telah berhasil di-unlock.</p>
+          <h2 style="font-size:1.25rem;font-weight:700">Aktivasi Berhasil</h2>
+          <p style="color:var(--text-secondary);font-size:0.82rem;margin-top:2px">Akun Alight Motion Anda telah mendapatkan status langganan.</p>
         </div>
 
-        <div class="account-result">
-          <div class="kv-row">
-            <b>EMAIL</b>
-            <span id="resEmail">-</span>
+        <div class="result-card">
+          <div class="kv-item">
+            <span>Email</span>
+            <b id="resEmail">-</b>
           </div>
-          <div class="kv-row">
-            <b>UID</b>
-            <span id="resUid">-</span>
+          <div class="kv-item">
+            <span>User ID</span>
+            <b id="resUid">-</b>
           </div>
-          <div class="kv-row">
-            <b>STATUS ORDER</b>
-            <span id="resOrder" style="color:var(--neon-green)">ACTIVE</span>
+          <div class="kv-item">
+            <span>Status</span>
+            <b id="resOrder" style="color:var(--accent-green)">Aktif</b>
           </div>
-          
-          <div style="margin-top:14px">
-            <label class="input-label">ID TOKEN</label>
-            <div class="token-box" id="resToken">-</div>
-            <div style="display:flex;gap:10px;margin-top:10px">
-              <button class="btn btn-ghost" id="copyTokenBtn" style="flex:1;font-size:0.8rem;padding:9px 14px">
-                <i class="fa-solid fa-copy"></i> Copy Token
-              </button>
-              <button class="btn btn-cyan" id="anotherBtn" style="flex:1;font-size:0.8rem;padding:9px 14px">
-                <i class="fa-solid fa-rotate"></i> Aktivasi Lain
+          <div style="margin-top:12px">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <span style="font-size:0.75rem;color:var(--text-muted);font-weight:600">ID TOKEN</span>
+              <button id="copyTokenBtn" style="background:none;color:var(--primary);font-size:0.75rem;font-weight:600;cursor:pointer">
+                Salin Token
               </button>
             </div>
+            <div class="token-container" id="resToken">-</div>
           </div>
         </div>
+
+        <button id="anotherBtn" class="btn btn-secondary" style="width:100%;margin-top:16px">
+          <i class="fa-solid fa-rotate-left"></i> Aktivasi Akun Lain
+        </button>
       </div>
 
-      <!-- Stage Footer Controls -->
-      <div style="margin-top:20px;padding-top:14px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center">
-        <button id="resetBtn" style="background:none;border:none;color:var(--dim);font-size:0.75rem;cursor:pointer;display:flex;gap:6px;align-items:center">
-          <i class="fa-solid fa-rotate-left"></i> Reset Form
-        </button>
-        <span style="font-family:'JetBrains Mono',monospace;font-size:0.7rem;color:var(--dim)">SYSTEM READY</span>
-      </div>
     </div>
   </div>
 </main>
 
 <!-- Footer -->
-<footer class="foot">
-  <div class="container foot-inner">
+<footer class="footer">
+  <div class="container footer-inner">
     <div>
-      <b><i class="fa-solid fa-bolt" style="color:var(--neon-cyan)"></i> AmPrem ARCADE</b>
-      <p style="font-size:0.75rem;color:var(--dim);margin-top:4px">Connected to am.neonode.my.id proxy engine</p>
+      <b>AmPrem</b> &middot; Dashboard Aktivasi
     </div>
-    <span>© <span id="year"></span> Nizam</span>
+    <div>
+      &copy; <span id="year"></span> Nizam
+    </div>
   </div>
 </footer>
 

@@ -2,202 +2,124 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
-  <title>AmPrem ARCADE — Alight Motion Premium Toolkit</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AmPrem — Alight Motion Premium Toolkit</title>
   <link rel="icon" type="image/jpeg" href="https://files.catbox.moe/wq0rir.jpg" />
   <link rel="apple-touch-icon" href="https://files.catbox.moe/wq0rir.jpg" />
   <link rel="shortcut icon" href="https://files.catbox.moe/wq0rir.jpg" />
-  <meta property="og:image" content="https://files.catbox.moe/wq0rir.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800;900&family=JetBrains+Mono:wght@400;500;700&family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-<div class="cyber-grid"></div>
-<div class="glow-orb orb1"></div>
-<div class="glow-orb orb2"></div>
 
-<!-- Interactive Tutorial Overlay -->
-<div class="tutorial-overlay" id="tutorialOverlay">
-  <div class="tutorial-modal">
-    <div class="tutorial-top">
-      <span><i class="fa-solid fa-terminal"></i> MISSION_GUIDE.EXE</span>
-      <button id="tutorialClose" style="background:none;border:none;color:var(--muted);font-size:1.1rem;cursor:pointer"><i class="fa-solid fa-xmark"></i></button>
-    </div>
-    <h2>CARA <span class="pink-glow">MAIN</span></h2>
-    <p class="sec-sub" style="margin-bottom:16px">3 Langkah instan unlock Alight Motion Premium tanpa ribet</p>
-    
-    <div class="t-list">
-      <div class="t-row">
-        <b>01</b>
-        <div>
-          <h4><i class="fa-solid fa-envelope" style="color:var(--neon-cyan)"></i> Input Email Alight Motion</h4>
-          <p>Ketik email Alight Motion kamu lalu klik kirim magic link.</p>
-        </div>
-      </div>
-      <div class="t-row">
-        <b>02</b>
-        <div>
-          <h4><i class="fa-solid fa-inbox" style="color:var(--neon-pink)"></i> Buka Email & Salin Link</h4>
-          <p>Cek inbox atau spam, salin link verifikasi atau oobCode.</p>
-        </div>
-      </div>
-      <div class="t-row">
-        <b>03</b>
-        <div>
-          <h4><i class="fa-solid fa-bolt" style="color:var(--neon-green)"></i> Verifikasi & Aktif!</h4>
-          <p>Tempel link di dashboard, tekan aktivasi dan nikmati status Premium!</p>
-        </div>
-      </div>
-    </div>
-
-    <div style="background:rgba(255,208,0,0.08);border:1px solid rgba(255,208,0,0.3);padding:10px 14px;border-radius:10px;font-size:0.75rem;color:var(--neon-yellow);display:flex;gap:8px;align-items:center">
-      <i class="fa-solid fa-lightbulb"></i>
-      <span>Tip: Gunakan link sebelum 5 menit dan pastikan email sesuai akun Anda.</span>
-    </div>
-
-    <div style="margin-top:20px;display:flex;flex-direction:column;align-items:center;gap:10px">
-      <button class="btn btn-arcade lg" id="tutorialStart" style="width:100%"><i class="fa-solid fa-gamepad"></i> MULAI SEKARANG</button>
-      <label style="font-size:0.75rem;color:var(--dim);cursor:pointer;display:flex;gap:6px;align-items:center">
-        <input type="checkbox" id="dontShowAgain" style="accent-color:var(--neon-pink)"> Jangan tampilkan lagi
-      </label>
-    </div>
-  </div>
-</div>
-
-<!-- Booting Loader -->
-<div class="loader" id="loader">
-  <div class="loader-card">
-    <div class="loader-title"><i class="fa-solid fa-microchip"></i> INITIALIZING SYSTEM...</div>
-    <div class="loader-bar"><span id="loaderProgress"></span></div>
-    <div class="loader-pct" id="loaderPct">0%</div>
-  </div>
-</div>
-
-<!-- Navbar -->
-<header class="nav">
+<!-- Navigation -->
+<nav class="nav">
   <div class="nav-inner">
     <a href="index.html" class="brand">
-      <span class="brand-icon"><i class="fa-solid fa-bolt"></i></span>
-      AmPrem<span class="arc">ARCADE</span>
+      <div class="brand-badge"><i class="fa-solid fa-bolt"></i></div>
+      AmPrem<span>.</span>
     </a>
-    <nav class="nav-links">
-      <a href="index.html" class="active">HOME</a>
-      <a href="dashboard.html">DASHBOARD</a>
-      <a href="#contact">SUPPORT</a>
-      <button class="btn-ghost-sm" id="helpBtn"><i class="fa-solid fa-circle-question"></i> TUTORIAL</button>
-    </nav>
-    <div class="nav-right">
-      <span class="coin"><i class="fa-solid fa-bolt"></i> POWERED BY NEO</span>
-      <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+    <div class="nav-links">
+      <a href="index.html" class="nav-link active">Home</a>
+      <a href="dashboard.html" class="nav-link">Dashboard</a>
+      <a href="https://t.me/storenizam" target="_blank" class="nav-link">Support</a>
+    </div>
+    <div class="status-pill">
+      <span class="pulse-dot"></span>
+      <span>System Active</span>
     </div>
   </div>
-</header>
-
-<div class="menu-overlay" id="menuOverlay"></div>
-<div class="mobile-menu" id="mobileMenu">
-  <button id="mobileMenuClose" class="close"><i class="fa-solid fa-xmark"></i></button>
-  <a href="index.html" class="active">HOME</a>
-  <a href="dashboard.html">DASHBOARD</a>
-  <a href="#contact" class="mobile-link">SUPPORT</a>
-  <button class="btn btn-arcade" id="mobileHelpBtn" style="margin-top:10px"><i class="fa-solid fa-book-open"></i> TUTORIAL</button>
-</div>
+</nav>
 
 <!-- Hero Section -->
 <main>
   <section class="hero">
-    <div class="container hero-grid">
-      <div>
-        <div class="badge-row">
-          <span class="badge pink"><i class="fa-solid fa-crown"></i> AM PREMIUM</span>
-          <span class="badge cyan"><i class="fa-solid fa-network-wired"></i> NEONODE BACKEND</span>
-          <span class="badge" id="clock"><i class="fa-solid fa-stopwatch"></i> 00:00:00</span>
+    <div class="container">
+      <div class="hero-content">
+        <div class="tag-badge">
+          <i class="fa-solid fa-shield-check"></i>
+          <span>Instant Magic Link Activation</span>
         </div>
-        <h1>FAST & SMOOTH<br><span class="stroke">INSTANT</span> <span class="cyan-glow">AM PREM</span><br><span class="pink-glow">ACTIVATION</span></h1>
-        <p class="lead">Rasakan pengalaman aktivasi Alight Motion Premium paling modern, berkecepatan tinggi, aman, dan tanpa iklan ribet. Didukung langsung oleh engine <b>am.neonode.my.id</b>.</p>
+        <h1>
+          Aktivasi Alight Motion Premium<br />
+          <span class="text-gradient">Cepat, Mudah & Terpercaya</span>
+        </h1>
+        <p>
+          Buka fitur premium Alight Motion dalam beberapa langkah sederhana. Masukkan email akun, konfirmasi tautan verifikasi, dan nikmati akses penuh tanpa ribet.
+        </p>
         
-        <div class="cta-row">
-          <a href="dashboard.html" class="btn btn-arcade lg"><i class="fa-solid fa-gamepad"></i> BUKA DASHBOARD</a>
-          <button class="btn btn-ghost lg" id="heroHelpBtn"><i class="fa-solid fa-compass"></i> PANDUAN</button>
+        <div class="hero-actions">
+          <a href="dashboard.html" class="btn btn-primary">
+            Mulai Aktivasi <i class="fa-solid fa-arrow-right"></i>
+          </a>
+          <a href="#how" class="btn btn-secondary">
+            Pelajari Cara Kerja
+          </a>
         </div>
 
-        <!-- Live Stats Banner -->
-        <div class="stats-banner">
-          <div class="stat-item">
-            <b id="stTotal">-</b>
-            <span>TOTAL AKTIVASI</span>
+        <!-- Metrics Strip -->
+        <div class="metrics-strip">
+          <div class="metric-item">
+            <span class="metric-val" id="stTotal">-</span>
+            <span class="metric-lbl">Total Akun Aktif</span>
           </div>
-          <div class="stat-item">
-            <b id="stToday" style="color:var(--neon-green)">-</b>
-            <span>HARI INI</span>
+          <div class="metric-item">
+            <span class="metric-val" id="stToday">-</span>
+            <span class="metric-lbl">Aktivasi Hari Ini</span>
           </div>
-          <div class="stat-item">
-            <b style="color:var(--neon-pink)">100%</b>
-            <span>SERVER UP</span>
+          <div class="metric-item">
+            <span class="metric-val" style="color:var(--accent-green)">&lt; 30s</span>
+            <span class="metric-lbl">Waktu Rata-rata</span>
           </div>
-        </div>
-      </div>
-
-      <div class="hero-visual">
-        <div class="visual-glow"></div>
-        <div class="tilted-photo">
-          <img src="https://files.catbox.moe/kx7djc.jpg" alt="AmPrem Character" class="tilted-img" loading="lazy" />
-          <span class="tilted-badge"><i class="fa-solid fa-shield-halved"></i> SECURE & INSTANT</span>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Support Section -->
-  <section id="contact" class="section">
+  <!-- How It Works Section -->
+  <section class="features-section" id="how">
     <div class="container">
-      <h2 class="sec-title">BUTUH <span class="cyan-glow">BANTUAN?</span></h2>
-      <p class="sec-sub">Hubungi admin resmi jika ada pertanyaan seputar aktivasi akun.</p>
-      
-      <div class="contact-grid">
-        <a href="https://t.me/storenizam" target="_blank" class="contact-card">
-          <i class="fa-brands fa-telegram"></i>
-          <div>
-            <b>Telegram Support</b>
-            <span>@storenizam</span>
-          </div>
-          <span class="arrow"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
-        </a>
-        <a href="https://wa.me/6285126809754" target="_blank" class="contact-card">
-          <i class="fa-brands fa-whatsapp" style="color:var(--neon-green)"></i>
-          <div>
-            <b>WhatsApp</b>
-            <span>+62 851-2680-9754</span>
-          </div>
-          <span class="arrow"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
-        </a>
-        <a href="https://github.com/nizam169" target="_blank" class="contact-card">
-          <i class="fa-brands fa-github" style="color:var(--neon-pink)"></i>
-          <div>
-            <b>GitHub Project</b>
-            <span>nizam169</span>
-          </div>
-          <span class="arrow"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
-        </a>
+      <div style="text-align:center;max-width:540px;margin:0 auto 16px">
+        <h2 style="font-size:1.6rem;font-weight:700;letter-spacing:-0.02em">Tiga Langkah Mudah</h2>
+        <p style="color:var(--text-secondary);font-size:0.9rem;margin-top:6px">Proses verifikasi resmi tanpa perlu membagikan kata sandi akun Anda.</p>
+      </div>
+
+      <div class="feature-grid">
+        <div class="feature-card">
+          <div class="feature-num">01 / INPUT EMAIL</div>
+          <h3>Ketik Alamat Gmail</h3>
+          <p>Masukkan alamat email yang terdaftar pada akun Alight Motion Anda untuk menerima link login aman.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-num">02 / COPY LINK</div>
+          <h3>Salin Magic Link</h3>
+          <p>Periksa kotak masuk atau folder spam di email Anda, lalu salin tautan verifikasi yang dikirimkan.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-num">03 / VERIFIKASI</div>
+          <h3>Status Premium Aktif</h3>
+          <p>Tempel tautan tersebut pada formulir dashboard untuk menyelesaikan otorisasi langganan akun.</p>
+        </div>
       </div>
     </div>
   </section>
 </main>
 
 <!-- Footer -->
-<footer class="foot">
-  <div class="container foot-inner">
+<footer class="footer">
+  <div class="container footer-inner">
     <div>
-      <b><i class="fa-solid fa-bolt" style="color:var(--neon-cyan)"></i> AmPrem ARCADE</b>
-      <p style="font-size:0.75rem;color:var(--dim);margin-top:4px">Unofficial reverse engineered tool. Powered by neonode engine.</p>
+      <b>AmPrem</b> &middot; Toolkit Aktivasi
     </div>
-    <span>© <span id="year"></span> Nizam. All Rights Reserved.</span>
+    <div>
+      &copy; <span id="year"></span> Nizam. Hubungi <a href="https://t.me/storenizam" target="_blank" style="color:var(--primary)">@storenizam</a> untuk bantuan.
+    </div>
   </div>
 </footer>
 
-<button class="topbtn" id="backToTop" aria-label="Back to Top"><i class="fa-solid fa-arrow-up"></i></button>
 <script src="script.js"></script>
 </body>
 </html>

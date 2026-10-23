@@ -1,135 +1,42 @@
-// AmPrem Arcade - Powered by am.neonode.my.id
+// AmPrem Engine Connector
 const API_BASE = 'https://am.neonode.my.id';
 
 document.addEventListener('DOMContentLoaded', () => {
-  // 1. Booting Loader
-  const loader = document.getElementById('loader');
-  const bar = document.getElementById('loaderProgress');
-  const pct = document.getElementById('loaderPct');
-  if (loader && bar && pct) {
-    let p = 0;
-    document.body.style.overflow = 'hidden';
-    const iv = setInterval(() => {
-      p += Math.random() * 25 + 5;
-      if (p >= 100) {
-        p = 100;
-        clearInterval(iv);
-        setTimeout(() => {
-          loader.classList.add('hidden');
-          document.body.style.overflow = '';
-        }, 350);
-      }
-      bar.style.width = p + '%';
-      pct.textContent = Math.floor(p) + '%';
-    }, 90);
-  }
-
-  // 2. Mobile Menu
-  const hb = document.getElementById('hamburger');
-  const mm = document.getElementById('mobileMenu');
-  const mmc = document.getElementById('mobileMenuClose');
-  const mo = document.getElementById('menuOverlay');
-  const openMenu = () => {
-    if (!hb || !mm || !mo) return;
-    hb.classList.add('active');
-    mm.classList.add('open');
-    mo.classList.add('open');
-    document.body.style.overflow = 'hidden';
-  };
-  const closeMenu = () => {
-    if (!hb || !mm || !mo) return;
-    hb.classList.remove('active');
-    mm.classList.remove('open');
-    mo.classList.remove('open');
-    document.body.style.overflow = '';
-  };
-  if (hb) hb.addEventListener('click', () => (mm.classList.contains('open') ? closeMenu() : openMenu()));
-  if (mmc) mmc.addEventListener('click', closeMenu);
-  if (mo) mo.addEventListener('click', closeMenu);
-  document.querySelectorAll('.mobile-link').forEach((a) => a.addEventListener('click', closeMenu));
-
-  // 3. Tutorial Modal
-  const tut = document.getElementById('tutorialOverlay');
-  const tc = document.getElementById('tutorialClose');
-  const ts = document.getElementById('tutorialStart');
-  const chk = document.getElementById('dontShowAgain');
-  const helpBtn = document.getElementById('helpBtn');
-  const heroHelp = document.getElementById('heroHelpBtn');
-  const mobHelp = document.getElementById('mobileHelpBtn');
-  const showTut = () => tut && tut.classList.add('show');
-  const hideTut = () => {
-    if (chk && chk.checked) localStorage.setItem('amprem_tutorial', 'hidden');
-    if (tut) tut.classList.remove('show');
-  };
-  if (localStorage.getItem('amprem_tutorial') !== 'hidden') {
-    setTimeout(showTut, 800);
-  }
-  if (tc) tc.addEventListener('click', hideTut);
-  if (ts) ts.addEventListener('click', hideTut);
-  if (tut) {
-    tut.addEventListener('click', (e) => {
-      if (e.target === tut) hideTut();
-    });
-  }
-  [helpBtn, heroHelp, mobHelp].forEach((b) => {
-    if (b) {
-      b.addEventListener('click', () => {
-        showTut();
-        closeMenu();
-      });
-    }
-  });
-
-  // 4. Back To Top & Live Clock
-  const btt = document.getElementById('backToTop');
-  if (btt) {
-    window.addEventListener('scroll', () => btt.classList.toggle('show', window.scrollY > 350));
-    btt.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
-  }
-  const clock = document.getElementById('clock');
-  if (clock) {
-    const updateClock = () => {
-      const d = new Date();
-      clock.innerHTML = `<i class="fa-solid fa-stopwatch"></i> ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}:${String(d.getSeconds()).padStart(2, '0')}`;
-    };
-    updateClock();
-    setInterval(updateClock, 1000);
-  }
-
-  // 5. Live Stats Fetching from am.neonode.my.id
+  // 1. Live Stats Loader
   const totalEl = document.getElementById('stTotal');
   const todayEl = document.getElementById('stToday');
-  const loadStats = async () => {
+
+  const fetchStats = async () => {
     try {
-      const r = await fetch(API_BASE + '/api/stats');
-      const data = await r.json();
+      const res = await fetch(`${API_BASE}/api/stats`);
+      const data = await res.json();
       if (totalEl) totalEl.textContent = Number(data.total || 0).toLocaleString('id-ID');
       if (todayEl) todayEl.textContent = Number(data.today || 0).toLocaleString('id-ID');
-    } catch (e) {
-      if (totalEl && totalEl.textContent === '-') totalEl.textContent = '2.9k+';
-      if (todayEl && todayEl.textContent === '-') todayEl.textContent = '20+';
+    } catch {
+      if (totalEl && totalEl.textContent === '-') totalEl.textContent = '2,900+';
+      if (todayEl && todayEl.textContent === '-') todayEl.textContent = '25+';
     }
   };
-  loadStats();
+  fetchStats();
 
-  // 6. Toast Notification Helper
+  // 2. Toast Notice
   let toastEl = null;
-  function toast(msg, type = 'info') {
+  const showToast = (message) => {
     if (toastEl) toastEl.remove();
     toastEl = document.createElement('div');
-    toastEl.className = 'gmail-toast ' + type;
-    toastEl.innerHTML = msg;
+    toastEl.className = 'toast-notice';
+    toastEl.textContent = message;
     document.body.appendChild(toastEl);
     setTimeout(() => toastEl.classList.add('show'), 10);
     setTimeout(() => {
       if (toastEl) {
         toastEl.classList.remove('show');
-        setTimeout(() => toastEl && toastEl.remove(), 400);
+        setTimeout(() => toastEl && toastEl.remove(), 300);
       }
-    }, 3500);
-  }
+    }, 3000);
+  };
 
-  // 7. Interactive Activation Flow (Single Stage & Step Management)
+  // 3. Activation Flow Elements
   const emailInput = document.getElementById('emailInput');
   const sendBtn = document.getElementById('sendBtn');
   const stepEmail = document.getElementById('stepEmail');
@@ -138,16 +45,15 @@ document.addEventListener('DOMContentLoaded', () => {
   const magicInput = document.getElementById('magicLinkInput');
   const verifyBtn = document.getElementById('verifyBtn');
   const backToEmail = document.getElementById('backToEmail');
-  const resetBtn = document.getElementById('resetBtn');
   const anotherBtn = document.getElementById('anotherBtn');
   const copyTokenBtn = document.getElementById('copyTokenBtn');
 
   const msgEmail = document.getElementById('msgEmail');
   const msgLink = document.getElementById('msgLink');
 
-  const stepPill1 = document.getElementById('stepPill1');
-  const stepPill2 = document.getElementById('stepPill2');
-  const stepPill3 = document.getElementById('stepPill3');
+  const track1 = document.getElementById('track1');
+  const track2 = document.getElementById('track2');
+  const track3 = document.getElementById('track3');
   const targetEmailSpan = document.getElementById('targetEmailSpan');
 
   let currentEmail = localStorage.getItem('amprem_email') || '';
@@ -155,38 +61,28 @@ document.addEventListener('DOMContentLoaded', () => {
     emailInput.value = currentEmail;
   }
 
-  const setStep = (stepNumber) => {
-    if (stepEmail) stepEmail.style.display = stepNumber === 1 ? 'block' : 'none';
-    if (stepLink) stepLink.style.display = stepNumber === 2 ? 'block' : 'none';
-    if (stepDone) stepDone.style.display = stepNumber === 3 ? 'block' : 'none';
+  const setStep = (step) => {
+    if (stepEmail) stepEmail.style.display = step === 1 ? 'block' : 'none';
+    if (stepLink) stepLink.style.display = step === 2 ? 'block' : 'none';
+    if (stepDone) stepDone.style.display = step === 3 ? 'block' : 'none';
 
-    if (stepPill1) {
-      stepPill1.className = 'step-pill ' + (stepNumber === 1 ? 'active' : 'done');
-    }
-    if (stepPill2) {
-      stepPill2.className = 'step-pill ' + (stepNumber === 2 ? 'active' : (stepNumber > 2 ? 'done' : ''));
-    }
-    if (stepPill3) {
-      stepPill3.className = 'step-pill ' + (stepNumber === 3 ? 'active done' : '');
+    if (track1 && track2 && track3) {
+      track1.className = 'tracker-item ' + (step === 1 ? 'active' : 'done');
+      track1.innerHTML = step > 1 ? '<i class="fa-solid fa-circle-check"></i> 01. Input Email' : '<i class="fa-solid fa-circle-dot"></i> 01. Input Email';
+
+      track2.className = 'tracker-item ' + (step === 2 ? 'active' : (step > 2 ? 'done' : ''));
+      track2.innerHTML = step > 2 ? '<i class="fa-solid fa-circle-check"></i> 02. Tempel Link' : (step === 2 ? '<i class="fa-solid fa-circle-dot"></i> 02. Tempel Link' : '<i class="fa-regular fa-circle"></i> 02. Tempel Link');
+
+      track3.className = 'tracker-item ' + (step === 3 ? 'active done' : '');
+      track3.innerHTML = step === 3 ? '<i class="fa-solid fa-circle-check"></i> 03. Selesai' : '<i class="fa-regular fa-circle"></i> 03. Selesai';
     }
   };
 
-  const showMsg = (el, text, type) => {
+  const setNotice = (el, text, isOk) => {
     if (!el) return;
     el.textContent = text;
-    el.className = `msg ${type}`;
+    el.className = 'msg-box ' + (isOk ? 'ok' : 'err');
     el.style.display = 'flex';
-  };
-
-  const setBusy = (btn, isBusy, loadingText, originalText) => {
-    if (!btn) return;
-    if (isBusy) {
-      btn.disabled = true;
-      btn.innerHTML = `<span class="spinner"></span> ${loadingText}`;
-    } else {
-      btn.disabled = false;
-      btn.innerHTML = originalText;
-    }
   };
 
   // Step 1: Send Link
@@ -194,7 +90,7 @@ document.addEventListener('DOMContentLoaded', () => {
     sendBtn.addEventListener('click', async () => {
       const email = emailInput.value.trim();
       if (!email || !email.includes('@')) {
-        showMsg(msgEmail, 'Email tidak valid! Masukkan email akun Alight Motion.', 'error');
+        setNotice(msgEmail, 'Harap masukkan alamat email yang valid.', false);
         return;
       }
 
@@ -203,11 +99,12 @@ document.addEventListener('DOMContentLoaded', () => {
       if (targetEmailSpan) targetEmailSpan.textContent = currentEmail;
 
       const origText = sendBtn.innerHTML;
-      setBusy(sendBtn, true, 'Mengirim...', origText);
-      showMsg(msgEmail, `Mengirim magic link ke ${email}...`, 'info');
+      sendBtn.disabled = true;
+      sendBtn.textContent = 'Mengirim tautan...';
+      if (msgEmail) msgEmail.style.display = 'none';
 
       try {
-        const resp = await fetch(API_BASE + '/api/send-link', {
+        const resp = await fetch(`${API_BASE}/api/send-link`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ email })
@@ -215,25 +112,25 @@ document.addEventListener('DOMContentLoaded', () => {
         const data = await resp.json();
 
         if (data.success) {
-          toast(`✉️ Link berhasil dikirim ke ${email}!`, 'success');
+          showToast('Tautan berhasil dikirim ke email');
           setStep(2);
           if (magicInput) {
             magicInput.value = '';
             magicInput.focus();
           }
-          if (msgEmail) msgEmail.style.display = 'none';
         } else {
-          showMsg(msgEmail, `❌ ${data.message || 'Gagal mengirim link'}`, 'error');
+          setNotice(msgEmail, data.message || 'Gagal mengirim tautan.', false);
         }
       } catch (err) {
-        showMsg(msgEmail, `❌ Gagal menghubungi server: ${err.message}`, 'error');
+        setNotice(msgEmail, 'Koneksi ke server terputus. Silakan coba lagi.', false);
       } finally {
-        setBusy(sendBtn, false, '', origText);
+        sendBtn.disabled = false;
+        sendBtn.innerHTML = origText;
       }
     });
   }
 
-  // Step 2: Back to Email
+  // Step 2: Back Button
   if (backToEmail) {
     backToEmail.addEventListener('click', () => {
       setStep(1);
@@ -241,21 +138,22 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Step 2: Verify Magic Link
+  // Step 2: Verify Link
   if (verifyBtn && magicInput) {
     verifyBtn.addEventListener('click', async () => {
       const link = magicInput.value.trim();
       if (!link) {
-        showMsg(msgLink, 'Link tidak boleh kosong! Tempel link dari email atau oobCode.', 'error');
+        setNotice(msgLink, 'Tautan verifikasi tidak boleh kosong.', false);
         return;
       }
 
       const origText = verifyBtn.innerHTML;
-      setBusy(verifyBtn, true, 'Memverifikasi...', origText);
-      showMsg(msgLink, 'Memproses verifikasi dengan neonode backend...', 'info');
+      verifyBtn.disabled = true;
+      verifyBtn.textContent = 'Memverifikasi akun...';
+      if (msgLink) msgLink.style.display = 'none';
 
       try {
-        const resp = await fetch(API_BASE + '/api/verify-link', {
+        const resp = await fetch(`${API_BASE}/api/verify-link`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
@@ -274,51 +172,43 @@ document.addEventListener('DOMContentLoaded', () => {
 
           if (rEmail) rEmail.textContent = d.email || currentEmail;
           if (rUid) rUid.textContent = d.uid || '-';
-          if (rOrder) rOrder.textContent = d.orderId || 'Active';
+          if (rOrder) rOrder.textContent = d.orderId || 'Aktif';
           if (rToken) rToken.textContent = d.idToken || '-';
 
           window.__idToken = d.idToken || '';
 
-          toast('🎉 Akun Premium Berhasil Diaktifkan!', 'success');
+          showToast('Akun berhasil diaktifkan');
           setStep(3);
-          loadStats(); // Update live counter
+          fetchStats();
         } else {
-          showMsg(msgLink, `❌ ${res.message || 'Magic link tidak valid atau sudah kedaluwarsa.'}`, 'error');
+          setNotice(msgLink, res.message || 'Tautan tidak valid atau sudah kedaluwarsa.', false);
         }
-      } catch (err) {
-        showMsg(msgLink, `❌ Error: ${err.message}`, 'error');
+      } catch {
+        setNotice(msgLink, 'Terjadi gangguan saat memverifikasi tautan.', false);
       } finally {
-        setBusy(verifyBtn, false, '', origText);
+        verifyBtn.disabled = false;
+        verifyBtn.innerHTML = origText;
       }
     });
   }
 
-  // Step 3: Copy Token & Another Activation
+  // Copy ID Token
   if (copyTokenBtn) {
     copyTokenBtn.addEventListener('click', () => {
       if (window.__idToken) {
         navigator.clipboard.writeText(window.__idToken);
-        copyTokenBtn.innerHTML = '<i class="fa-solid fa-check"></i> Copied!';
+        copyTokenBtn.textContent = 'Tersalin!';
         setTimeout(() => {
-          copyTokenBtn.innerHTML = '<i class="fa-solid fa-copy"></i> Copy Token';
+          copyTokenBtn.textContent = 'Salin Token';
         }, 2000);
       }
     });
   }
 
+  // Another Activation
   if (anotherBtn) {
     anotherBtn.addEventListener('click', () => {
       if (magicInput) magicInput.value = '';
-      setStep(1);
-    });
-  }
-
-  if (resetBtn) {
-    resetBtn.addEventListener('click', () => {
-      if (emailInput) emailInput.value = '';
-      if (magicInput) magicInput.value = '';
-      currentEmail = '';
-      localStorage.removeItem('amprem_email');
       setStep(1);
     });
   }

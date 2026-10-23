@@ -210,6 +210,35 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  // 4. Donation Popup Modal Logic
+  const donateModal = document.getElementById('donateModal');
+  const donateClose = document.getElementById('donateClose');
+  const donateOkBtn = document.getElementById('donateOkBtn');
+  const dontShowDonate = document.getElementById('dontShowDonate');
+
+  const closeDonatePopup = () => {
+    if (dontShowDonate && dontShowDonate.checked) {
+      localStorage.setItem('amprem_donate_hide', 'true');
+    }
+    if (donateModal) donateModal.classList.remove('show');
+  };
+
+  if (donateModal) {
+    const isDonateHidden = localStorage.getItem('amprem_donate_hide') === 'true';
+    if (!isDonateHidden) {
+      setTimeout(() => {
+        donateModal.classList.add('show');
+      }, 1000);
+    }
+
+    if (donateClose) donateClose.addEventListener('click', closeDonatePopup);
+    if (donateOkBtn) donateOkBtn.addEventListener('click', closeDonatePopup);
+
+    donateModal.addEventListener('click', (e) => {
+      if (e.target === donateModal) closeDonatePopup();
+    });
+  }
+
   // Footer Year
   const yr = document.getElementById('year');
   if (yr) yr.textContent = new Date().getFullYear();

@@ -8,7 +8,7 @@ export default async function handler(req, res) {
     return res.status(400).json({ success: false, message: 'Turnstile token missing' });
   }
 
-  const secretKey = process.env.CF_SECRET_KEY || '0x4AAAAAAFiVvUePSmoakxbQcyw1n23vJls';
+  const secretKey = '0x4AAAAAAFiVvUePSmoakxbQcyw1n23vJls';
 
   try {
     const formData = new URLSearchParams();

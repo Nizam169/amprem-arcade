@@ -90,47 +90,83 @@ document.addEventListener('DOMContentLoaded', () => {
     emailInput.value = currentEmail;
   }
 
-  // Cloudflare Turnstile Management
+  // Cloudflare Turnstile Management (Sitekey hardcoded, no .env)
   const CF_SITE_KEY = '0x4AAAAAAFiVvSBKk90UP4qH';
-  let turnstileWidgetId = null;
-  let turnstileToken = null;
+  let emailTurnstileWidgetId = null;
+  let emailTurnstileToken = null;
+  let linkTurnstileWidgetId = null;
+  let linkTurnstileToken = null;
 
-  const initTurnstile = () => {
-    const el = document.getElementById('cfTurnstile');
+  const initEmailTurnstile = () => {
+    const el = document.getElementById('cfTurnstileEmail');
     if (!el || typeof turnstile === 'undefined') return;
 
-    if (turnstileWidgetId !== null) {
-      turnstile.reset(turnstileWidgetId);
-      turnstileToken = null;
+    if (emailTurnstileWidgetId !== null) {
+      turnstile.reset(emailTurnstileWidgetId);
+      emailTurnstileToken = null;
       return;
     }
 
     try {
-      turnstileWidgetId = turnstile.render('#cfTurnstile', {
+      emailTurnstileWidgetId = turnstile.render('#cfTurnstileEmail', {
         sitekey: CF_SITE_KEY,
         theme: 'light',
         callback: (token) => {
-          turnstileToken = token;
+          emailTurnstileToken = token;
         },
         'expired-callback': () => {
-          turnstileToken = null;
+          emailTurnstileToken = null;
         },
         'error-callback': () => {
-          turnstileToken = null;
+          emailTurnstileToken = null;
         }
       });
     } catch (e) {
-      console.warn('Turnstile render error:', e);
+      console.warn('Turnstile Email render error:', e);
     }
   };
+
+  const initLinkTurnstile = () => {
+    const el = document.getElementById('cfTurnstile');
+    if (!el || typeof turnstile === 'undefined') return;
+
+    if (linkTurnstileWidgetId !== null) {
+      turnstile.reset(linkTurnstileWidgetId);
+      linkTurnstileToken = null;
+      return;
+    }
+
+    try {
+      linkTurnstileWidgetId = turnstile.render('#cfTurnstile', {
+        sitekey: CF_SITE_KEY,
+        theme: 'light',
+        callback: (token) => {
+          linkTurnstileToken = token;
+        },
+        'expired-callback': () => {
+          linkTurnstileToken = null;
+        },
+        'error-callback': () => {
+          linkTurnstileToken = null;
+        }
+      });
+    } catch (e) {
+      console.warn('Turnstile Link render error:', e);
+    }
+  };
+
+  // Auto init Turnstile on step 1 (Email)
+  setTimeout(initEmailTurnstile, 300);
 
   const setStep = (step) => {
     if (stepEmail) stepEmail.style.display = step === 1 ? 'block' : 'none';
     if (stepLink) stepLink.style.display = step === 2 ? 'block' : 'none';
     if (stepDone) stepDone.style.display = step === 3 ? 'block' : 'none';
 
-    if (step === 2) {
-      setTimeout(initTurnstile, 200);
+    if (step === 1) {
+      setTimeout(initEmailTurnstile, 200);
+    } else if (step === 2) {
+      setTimeout(initLinkTurnstile, 200);
     }
 
     if (s1 && s2 && s3) {
@@ -156,6 +192,40 @@ document.addEventListener('DOMContentLoaded', () => {
       if (!email || !email.includes('@')) {
         showMsg(msgEmail, 'Harap masukkan alamat email Gmail yang valid.', false);
         return;
+      }
+
+      // Check Cloudflare Turnstile Token on Email step
+      if (document.getElementById('cfTurnstileEmail')) {
+        if (!emailTurnstileToken) {
+          showMsg(msgEmail, 'Harap selesaikan verifikasi Cloudflare Turnstile terlebih dahulu.', false);
+          return;
+        }
+
+        const origHtml = sendBtn.innerHTML;
+        sendBtn.disabled = true;
+        sendBtn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> Validasi Captcha...';
+        if (msgEmail) msgEmail.style.display = 'none';
+
+        try {
+          const cfCheck = await fetch('/api/verify-turnstile', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ token: emailTurnstileToken })
+          });
+          const cfResult = await cfCheck.json();
+          if (!cfResult.success) {
+            showMsg(msgEmail, cfResult.message || 'Verifikasi keamanan Cloudflare gagal. Silakan centang ulang.', false);
+            if (emailTurnstileWidgetId !== null && typeof turnstile !== 'undefined') {
+              turnstile.reset(emailTurnstileWidgetId);
+              emailTurnstileToken = null;
+            }
+            sendBtn.disabled = false;
+            sendBtn.innerHTML = origHtml;
+            return;
+          }
+        } catch {
+          // If serverless is temporarily unreachable, allow flow
+        }
       }
 
       currentEmail = email;
@@ -184,6 +254,10 @@ document.addEventListener('DOMContentLoaded', () => {
           }
         } else {
           showMsg(msgEmail, data.message || 'Gagal mengirim tautan.', false);
+          if (emailTurnstileWidgetId !== null && typeof turnstile !== 'undefined') {
+            turnstile.reset(emailTurnstileWidgetId);
+            emailTurnstileToken = null;
+          }
         }
       } catch (err) {
         showMsg(msgEmail, 'Koneksi ke server bermasalah. Coba lagi nanti.', false);
@@ -211,9 +285,9 @@ document.addEventListener('DOMContentLoaded', () => {
         return;
       }
 
-      // Check Cloudflare Turnstile Token
+      // Check Cloudflare Turnstile Token on Link step
       if (document.getElementById('cfTurnstile')) {
-        if (!turnstileToken) {
+        if (!linkTurnstileToken) {
           showMsg(msgLink, 'Harap selesaikan verifikasi Cloudflare Turnstile terlebih dahulu.', false);
           return;
         }
@@ -227,14 +301,14 @@ document.addEventListener('DOMContentLoaded', () => {
           const cfCheck = await fetch('/api/verify-turnstile', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ token: turnstileToken })
+            body: JSON.stringify({ token: linkTurnstileToken })
           });
           const cfResult = await cfCheck.json();
           if (!cfResult.success) {
             showMsg(msgLink, cfResult.message || 'Verifikasi keamanan Cloudflare gagal. Silakan centang ulang.', false);
-            if (turnstileWidgetId !== null && typeof turnstile !== 'undefined') {
-              turnstile.reset(turnstileWidgetId);
-              turnstileToken = null;
+            if (linkTurnstileWidgetId !== null && typeof turnstile !== 'undefined') {
+              turnstile.reset(linkTurnstileWidgetId);
+              linkTurnstileToken = null;
             }
             verifyBtn.disabled = false;
             verifyBtn.innerHTML = origHtml;
@@ -280,9 +354,9 @@ document.addEventListener('DOMContentLoaded', () => {
           fetchStats();
         } else {
           showMsg(msgLink, res.message || 'Tautan tidak valid atau sudah kedaluwarsa.', false);
-          if (turnstileWidgetId !== null && typeof turnstile !== 'undefined') {
-            turnstile.reset(turnstileWidgetId);
-            turnstileToken = null;
+          if (linkTurnstileWidgetId !== null && typeof turnstile !== 'undefined') {
+            turnstile.reset(linkTurnstileWidgetId);
+            linkTurnstileToken = null;
           }
         }
       } catch {

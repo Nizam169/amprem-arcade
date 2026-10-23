@@ -306,6 +306,10 @@ document.addEventListener('DOMContentLoaded', () => {
   if (drawerDonateBtn) {
     drawerDonateBtn.addEventListener('click', openDonatePopup);
   }
+  const navDonateBtn = document.getElementById('navDonateBtn');
+  if (navDonateBtn) {
+    navDonateBtn.addEventListener('click', openDonatePopup);
+  }
 
   if (donateModal) {
     const isDonateHidden = localStorage.getItem('amprem_donate_hide') === 'true';

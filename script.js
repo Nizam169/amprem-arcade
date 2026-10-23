@@ -90,12 +90,10 @@ document.addEventListener('DOMContentLoaded', () => {
     emailInput.value = currentEmail;
   }
 
-  // Cloudflare Turnstile Management (Sitekey hardcoded, no .env)
+  // Cloudflare Turnstile Management (Sitekey hardcoded, only on Email step)
   const CF_SITE_KEY = '0x4AAAAAAFiVvSBKk90UP4qH';
   let emailTurnstileWidgetId = null;
   let emailTurnstileToken = null;
-  let linkTurnstileWidgetId = null;
-  let linkTurnstileToken = null;
 
   const initEmailTurnstile = () => {
     const el = document.getElementById('cfTurnstileEmail');
@@ -126,35 +124,6 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   };
 
-  const initLinkTurnstile = () => {
-    const el = document.getElementById('cfTurnstile');
-    if (!el || typeof turnstile === 'undefined') return;
-
-    if (linkTurnstileWidgetId !== null) {
-      turnstile.reset(linkTurnstileWidgetId);
-      linkTurnstileToken = null;
-      return;
-    }
-
-    try {
-      linkTurnstileWidgetId = turnstile.render('#cfTurnstile', {
-        sitekey: CF_SITE_KEY,
-        theme: 'light',
-        callback: (token) => {
-          linkTurnstileToken = token;
-        },
-        'expired-callback': () => {
-          linkTurnstileToken = null;
-        },
-        'error-callback': () => {
-          linkTurnstileToken = null;
-        }
-      });
-    } catch (e) {
-      console.warn('Turnstile Link render error:', e);
-    }
-  };
-
   // Auto init Turnstile on step 1 (Email)
   const tryInitEmailTurnstile = () => {
     if (typeof turnstile !== 'undefined') {
@@ -173,8 +142,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (step === 1) {
       setTimeout(tryInitEmailTurnstile, 150);
-    } else if (step === 2) {
-      setTimeout(initLinkTurnstile, 150);
     }
 
     if (s1 && s2 && s3) {
@@ -293,40 +260,6 @@ document.addEventListener('DOMContentLoaded', () => {
         return;
       }
 
-      // Check Cloudflare Turnstile Token on Link step
-      if (document.getElementById('cfTurnstile')) {
-        if (!linkTurnstileToken) {
-          showMsg(msgLink, 'Harap selesaikan verifikasi Cloudflare Turnstile terlebih dahulu.', false);
-          return;
-        }
-
-        const origHtml = verifyBtn.innerHTML;
-        verifyBtn.disabled = true;
-        verifyBtn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> Validasi Captcha...';
-        if (msgLink) msgLink.style.display = 'none';
-
-        try {
-          const cfCheck = await fetch('/api/verify-turnstile', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ token: linkTurnstileToken })
-          });
-          const cfResult = await cfCheck.json();
-          if (!cfResult.success) {
-            showMsg(msgLink, cfResult.message || 'Verifikasi keamanan Cloudflare gagal. Silakan centang ulang.', false);
-            if (linkTurnstileWidgetId !== null && typeof turnstile !== 'undefined') {
-              turnstile.reset(linkTurnstileWidgetId);
-              linkTurnstileToken = null;
-            }
-            verifyBtn.disabled = false;
-            verifyBtn.innerHTML = origHtml;
-            return;
-          }
-        } catch {
-          // If serverless is temporarily unavailable, continue with magic link validation gracefully
-        }
-      }
-
       const origHtml = verifyBtn.innerHTML;
       verifyBtn.disabled = true;
       verifyBtn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> Memverifikasi...';
@@ -362,10 +295,6 @@ document.addEventListener('DOMContentLoaded', () => {
           fetchStats();
         } else {
           showMsg(msgLink, res.message || 'Tautan tidak valid atau sudah kedaluwarsa.', false);
-          if (linkTurnstileWidgetId !== null && typeof turnstile !== 'undefined') {
-            turnstile.reset(linkTurnstileWidgetId);
-            linkTurnstileToken = null;
-          }
         }
       } catch {
         showMsg(msgLink, 'Gagal memproses verifikasi. Periksa kembali tautan Anda.', false);

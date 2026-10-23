@@ -90,59 +90,23 @@ document.addEventListener('DOMContentLoaded', () => {
     emailInput.value = currentEmail;
   }
 
-  // Cloudflare Turnstile Management (Sitekey hardcoded, only on Email step)
-  const CF_SITE_KEY = '0x4AAAAAAFiVvSBKk90UP4qH';
-  let emailTurnstileWidgetId = null;
+  // Cloudflare Turnstile Callbacks (Direct HTML Binding)
   let emailTurnstileToken = null;
 
-  const initEmailTurnstile = () => {
-    const el = document.getElementById('cfTurnstileEmail');
-    if (!el || typeof turnstile === 'undefined') return;
-
-    if (emailTurnstileWidgetId !== null) {
-      turnstile.reset(emailTurnstileWidgetId);
-      emailTurnstileToken = null;
-      return;
-    }
-
-    try {
-      emailTurnstileWidgetId = turnstile.render('#cfTurnstileEmail', {
-        sitekey: CF_SITE_KEY,
-        theme: 'light',
-        callback: (token) => {
-          emailTurnstileToken = token;
-        },
-        'expired-callback': () => {
-          emailTurnstileToken = null;
-        },
-        'error-callback': () => {
-          emailTurnstileToken = null;
-        }
-      });
-    } catch (e) {
-      console.warn('Turnstile Email render error:', e);
-    }
+  window.onTurnstileSuccess = (token) => {
+    emailTurnstileToken = token;
   };
-
-  // Auto init Turnstile on step 1 (Email)
-  const tryInitEmailTurnstile = () => {
-    if (typeof turnstile !== 'undefined') {
-      initEmailTurnstile();
-    } else {
-      setTimeout(tryInitEmailTurnstile, 200);
-    }
+  window.onTurnstileExpired = () => {
+    emailTurnstileToken = null;
   };
-  tryInitEmailTurnstile();
-  window.addEventListener('load', tryInitEmailTurnstile);
+  window.onTurnstileError = () => {
+    emailTurnstileToken = null;
+  };
 
   const setStep = (step) => {
     if (stepEmail) stepEmail.style.display = step === 1 ? 'block' : 'none';
     if (stepLink) stepLink.style.display = step === 2 ? 'block' : 'none';
     if (stepDone) stepDone.style.display = step === 3 ? 'block' : 'none';
-
-    if (step === 1) {
-      setTimeout(tryInitEmailTurnstile, 150);
-    }
 
     if (s1 && s2 && s3) {
       s1.className = 'step-item ' + (step === 1 ? 'active' : 'done');
@@ -170,7 +134,8 @@ document.addEventListener('DOMContentLoaded', () => {
       }
 
       // Check Cloudflare Turnstile Token on Email step
-      if (document.getElementById('cfTurnstileEmail')) {
+      const cfWidgetEl = document.querySelector('.cf-turnstile');
+      if (cfWidgetEl) {
         if (!emailTurnstileToken) {
           showMsg(msgEmail, 'Harap selesaikan verifikasi Cloudflare Turnstile terlebih dahulu.', false);
           return;
@@ -190,8 +155,8 @@ document.addEventListener('DOMContentLoaded', () => {
           const cfResult = await cfCheck.json();
           if (!cfResult.success) {
             showMsg(msgEmail, cfResult.message || 'Verifikasi keamanan Cloudflare gagal. Silakan centang ulang.', false);
-            if (emailTurnstileWidgetId !== null && typeof turnstile !== 'undefined') {
-              turnstile.reset(emailTurnstileWidgetId);
+            if (typeof turnstile !== 'undefined') {
+              turnstile.reset();
               emailTurnstileToken = null;
             }
             sendBtn.disabled = false;

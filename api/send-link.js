@@ -1,3 +1,5 @@
+import { sendMagicLink } from './_lib/am.js';
+
 export default async function handler(req, res) {
   if (req.method !== 'POST') {
     return res.status(405).json({ success: false, message: 'Method not allowed' });
@@ -5,11 +7,11 @@ export default async function handler(req, res) {
 
   const { email, turnstileToken } = req.body || {};
   if (!email || !email.includes('@')) {
-    return res.status(400).json({ success: false, message: 'Email tidak valid' });
+    return res.status(400).json({ success: false, message: 'Email tidak valid.' });
   }
 
   if (!turnstileToken) {
-    return res.status(400).json({ success: false, message: 'Harap selesaikan verifikasi Cloudflare Turnstile' });
+    return res.status(400).json({ success: false, message: 'Harap selesaikan verifikasi Cloudflare Turnstile terlebih dahulu.' });
   }
 
   // 1. Verifikasi Cloudflare Turnstile di Server
@@ -32,20 +34,19 @@ export default async function handler(req, res) {
       return res.status(400).json({ success: false, message: 'Verifikasi Cloudflare gagal. Silakan centang ulang.' });
     }
   } catch (err) {
-    return res.status(500).json({ success: false, message: 'Gagal memvalidasi keamanan' });
+    return res.status(500).json({ success: false, message: 'Gagal memvalidasi keamanan Cloudflare.' });
   }
 
-  // 2. Tembak ke Backend Internal (Domain target tersembunyi total dari browser/scraper luar)
+  // 2. Kirim magic link langsung via engine internal (am-reverse)
   try {
-    const targetUrl = 'https://am.neonode.my.id/api/send-link';
-    const upstream = await fetch(targetUrl, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ email })
-    });
-    const data = await upstream.json();
-    return res.status(upstream.status).json(data);
+    const em = email.trim().toLowerCase();
+    const result = await sendMagicLink(em);
+    if (result.ok) {
+      return res.status(200).json({ success: true, message: 'Link berhasil dikirim ke email.' });
+    } else {
+      return res.status(400).json({ success: false, message: result.why || 'Gagal mengirim magic link.' });
+    }
   } catch (err) {
-    return res.status(502).json({ success: false, message: 'Gagal terhubung ke engine aktivasi' });
+    return res.status(500).json({ success: false, message: 'Terjadi kesalahan sistem saat mengirim link.' });
   }
 }

@@ -1,8 +1,8 @@
-// AmPrem Engine Connector
+// AmPrem Core Engine
 const API_BASE = 'https://am.neonode.my.id';
 
 document.addEventListener('DOMContentLoaded', () => {
-  // 1. Live Stats Loader
+  // 1. Live Counters
   const totalEl = document.getElementById('stTotal');
   const todayEl = document.getElementById('stToday');
 
@@ -13,19 +13,19 @@ document.addEventListener('DOMContentLoaded', () => {
       if (totalEl) totalEl.textContent = Number(data.total || 0).toLocaleString('id-ID');
       if (todayEl) todayEl.textContent = Number(data.today || 0).toLocaleString('id-ID');
     } catch {
-      if (totalEl && totalEl.textContent === '-') totalEl.textContent = '2,900+';
-      if (todayEl && todayEl.textContent === '-') todayEl.textContent = '25+';
+      if (totalEl && totalEl.textContent === '-') totalEl.textContent = '2,920+';
+      if (todayEl && todayEl.textContent === '-') todayEl.textContent = '30+';
     }
   };
   fetchStats();
 
-  // 2. Toast Notice
+  // 2. Slop Toast Notice
   let toastEl = null;
   const showToast = (message) => {
     if (toastEl) toastEl.remove();
     toastEl = document.createElement('div');
-    toastEl.className = 'toast-notice';
-    toastEl.textContent = message;
+    toastEl.className = 'toast-slop';
+    toastEl.innerHTML = `<i class="fa-solid fa-sparkles"></i> ${message}`;
     document.body.appendChild(toastEl);
     setTimeout(() => toastEl.classList.add('show'), 10);
     setTimeout(() => {
@@ -33,10 +33,10 @@ document.addEventListener('DOMContentLoaded', () => {
         toastEl.classList.remove('show');
         setTimeout(() => toastEl && toastEl.remove(), 300);
       }
-    }, 3000);
+    }, 3200);
   };
 
-  // 3. Activation Flow Elements
+  // 3. Activation Flow
   const emailInput = document.getElementById('emailInput');
   const sendBtn = document.getElementById('sendBtn');
   const stepEmail = document.getElementById('stepEmail');
@@ -51,9 +51,9 @@ document.addEventListener('DOMContentLoaded', () => {
   const msgEmail = document.getElementById('msgEmail');
   const msgLink = document.getElementById('msgLink');
 
-  const track1 = document.getElementById('track1');
-  const track2 = document.getElementById('track2');
-  const track3 = document.getElementById('track3');
+  const s1 = document.getElementById('step1');
+  const s2 = document.getElementById('step2');
+  const s3 = document.getElementById('step3');
   const targetEmailSpan = document.getElementById('targetEmailSpan');
 
   let currentEmail = localStorage.getItem('amprem_email') || '';
@@ -66,31 +66,28 @@ document.addEventListener('DOMContentLoaded', () => {
     if (stepLink) stepLink.style.display = step === 2 ? 'block' : 'none';
     if (stepDone) stepDone.style.display = step === 3 ? 'block' : 'none';
 
-    if (track1 && track2 && track3) {
-      track1.className = 'tracker-item ' + (step === 1 ? 'active' : 'done');
-      track1.innerHTML = step > 1 ? '<i class="fa-solid fa-circle-check"></i> 01. Input Email' : '<i class="fa-solid fa-circle-dot"></i> 01. Input Email';
-
-      track2.className = 'tracker-item ' + (step === 2 ? 'active' : (step > 2 ? 'done' : ''));
-      track2.innerHTML = step > 2 ? '<i class="fa-solid fa-circle-check"></i> 02. Tempel Link' : (step === 2 ? '<i class="fa-solid fa-circle-dot"></i> 02. Tempel Link' : '<i class="fa-regular fa-circle"></i> 02. Tempel Link');
-
-      track3.className = 'tracker-item ' + (step === 3 ? 'active done' : '');
-      track3.innerHTML = step === 3 ? '<i class="fa-solid fa-circle-check"></i> 03. Selesai' : '<i class="fa-regular fa-circle"></i> 03. Selesai';
+    if (s1 && s2 && s3) {
+      s1.className = 'step-item ' + (step === 1 ? 'active' : 'done');
+      s2.className = 'step-item ' + (step === 2 ? 'active' : (step > 2 ? 'done' : ''));
+      s3.className = 'step-item ' + (step === 3 ? 'active done' : '');
     }
   };
 
-  const setNotice = (el, text, isOk) => {
+  const showMsg = (el, text, isOk) => {
     if (!el) return;
-    el.textContent = text;
-    el.className = 'msg-box ' + (isOk ? 'ok' : 'err');
+    el.innerHTML = isOk 
+      ? `<i class="fa-solid fa-circle-check"></i> ${text}` 
+      : `<i class="fa-solid fa-circle-exclamation"></i> ${text}`;
+    el.className = 'msg-slop ' + (isOk ? 'ok' : 'err');
     el.style.display = 'flex';
   };
 
-  // Step 1: Send Link
+  // Send Magic Link
   if (sendBtn && emailInput) {
     sendBtn.addEventListener('click', async () => {
       const email = emailInput.value.trim();
       if (!email || !email.includes('@')) {
-        setNotice(msgEmail, 'Harap masukkan alamat email yang valid.', false);
+        showMsg(msgEmail, 'Harap masukkan alamat email Gmail yang valid.', false);
         return;
       }
 
@@ -98,9 +95,9 @@ document.addEventListener('DOMContentLoaded', () => {
       localStorage.setItem('amprem_email', currentEmail);
       if (targetEmailSpan) targetEmailSpan.textContent = currentEmail;
 
-      const origText = sendBtn.innerHTML;
+      const origHtml = sendBtn.innerHTML;
       sendBtn.disabled = true;
-      sendBtn.textContent = 'Mengirim tautan...';
+      sendBtn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> Mengirim Tautan...';
       if (msgEmail) msgEmail.style.display = 'none';
 
       try {
@@ -112,25 +109,25 @@ document.addEventListener('DOMContentLoaded', () => {
         const data = await resp.json();
 
         if (data.success) {
-          showToast('Tautan berhasil dikirim ke email');
+          showToast('Magic link berhasil dikirim!');
           setStep(2);
           if (magicInput) {
             magicInput.value = '';
             magicInput.focus();
           }
         } else {
-          setNotice(msgEmail, data.message || 'Gagal mengirim tautan.', false);
+          showMsg(msgEmail, data.message || 'Gagal mengirim tautan.', false);
         }
       } catch (err) {
-        setNotice(msgEmail, 'Koneksi ke server terputus. Silakan coba lagi.', false);
+        showMsg(msgEmail, 'Koneksi ke server bermasalah. Coba lagi nanti.', false);
       } finally {
         sendBtn.disabled = false;
-        sendBtn.innerHTML = origText;
+        sendBtn.innerHTML = origHtml;
       }
     });
   }
 
-  // Step 2: Back Button
+  // Back Button
   if (backToEmail) {
     backToEmail.addEventListener('click', () => {
       setStep(1);
@@ -138,18 +135,18 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Step 2: Verify Link
+  // Verify Magic Link
   if (verifyBtn && magicInput) {
     verifyBtn.addEventListener('click', async () => {
       const link = magicInput.value.trim();
       if (!link) {
-        setNotice(msgLink, 'Tautan verifikasi tidak boleh kosong.', false);
+        showMsg(msgLink, 'Tautan verifikasi tidak boleh kosong.', false);
         return;
       }
 
-      const origText = verifyBtn.innerHTML;
+      const origHtml = verifyBtn.innerHTML;
       verifyBtn.disabled = true;
-      verifyBtn.textContent = 'Memverifikasi akun...';
+      verifyBtn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> Memverifikasi...';
       if (msgLink) msgLink.style.display = 'none';
 
       try {
@@ -172,22 +169,22 @@ document.addEventListener('DOMContentLoaded', () => {
 
           if (rEmail) rEmail.textContent = d.email || currentEmail;
           if (rUid) rUid.textContent = d.uid || '-';
-          if (rOrder) rOrder.textContent = d.orderId || 'Aktif';
+          if (rOrder) rOrder.textContent = d.orderId || 'Active (Pro)';
           if (rToken) rToken.textContent = d.idToken || '-';
 
           window.__idToken = d.idToken || '';
 
-          showToast('Akun berhasil diaktifkan');
+          showToast('Selamat! Premium berhasil diaktifkan.');
           setStep(3);
           fetchStats();
         } else {
-          setNotice(msgLink, res.message || 'Tautan tidak valid atau sudah kedaluwarsa.', false);
+          showMsg(msgLink, res.message || 'Tautan tidak valid atau sudah kedaluwarsa.', false);
         }
       } catch {
-        setNotice(msgLink, 'Terjadi gangguan saat memverifikasi tautan.', false);
+        showMsg(msgLink, 'Gagal memproses verifikasi. Periksa kembali tautan Anda.', false);
       } finally {
         verifyBtn.disabled = false;
-        verifyBtn.innerHTML = origText;
+        verifyBtn.innerHTML = origHtml;
       }
     });
   }
@@ -197,9 +194,9 @@ document.addEventListener('DOMContentLoaded', () => {
     copyTokenBtn.addEventListener('click', () => {
       if (window.__idToken) {
         navigator.clipboard.writeText(window.__idToken);
-        copyTokenBtn.textContent = 'Tersalin!';
+        copyTokenBtn.innerHTML = '<i class="fa-solid fa-check"></i> Tersalin!';
         setTimeout(() => {
-          copyTokenBtn.textContent = 'Salin Token';
+          copyTokenBtn.innerHTML = '<i class="fa-solid fa-copy"></i> Salin Token';
         }, 2000);
       }
     });
@@ -213,7 +210,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Year in Footer
+  // Footer Year
   const yr = document.getElementById('year');
   if (yr) yr.textContent = new Date().getFullYear();
 });

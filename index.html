@@ -3,76 +3,112 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AmPrem — Alight Motion Premium Toolkit</title>
+  <title>AmPrem — Instant Alight Motion Premium</title>
   <link rel="icon" type="image/jpeg" href="https://files.catbox.moe/wq0rir.jpg" />
   <link rel="apple-touch-icon" href="https://files.catbox.moe/wq0rir.jpg" />
   <link rel="shortcut icon" href="https://files.catbox.moe/wq0rir.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
 
-<!-- Navigation -->
-<nav class="nav">
+<!-- AI Background Gradients & Grid -->
+<div class="ai-blobs">
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+</div>
+<div class="ai-grid"></div>
+
+<!-- Top Navigation Bar -->
+<header class="nav">
   <div class="nav-inner">
     <a href="index.html" class="brand">
-      <div class="brand-badge"><i class="fa-solid fa-bolt"></i></div>
-      AmPrem<span>.</span>
+      <div class="brand-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+      AmPrem<span>.AI</span>
     </a>
-    <div class="nav-links">
+    <nav class="nav-links">
       <a href="index.html" class="nav-link active">Home</a>
       <a href="dashboard.html" class="nav-link">Dashboard</a>
-      <a href="https://t.me/storenizam" target="_blank" class="nav-link">Support</a>
-    </div>
-    <div class="status-pill">
-      <span class="pulse-dot"></span>
-      <span>System Active</span>
+      <a href="https://t.me/storenizam" target="_blank" class="nav-link">Community</a>
+    </nav>
+    <div class="ai-badge-top">
+      <i class="fa-solid fa-sparkles" style="color:#2563eb"></i>
+      <span>Next-Gen AM Tool</span>
     </div>
   </div>
-</nav>
+</header>
 
 <!-- Hero Section -->
 <main>
   <section class="hero">
-    <div class="container">
-      <div class="hero-content">
-        <div class="tag-badge">
-          <i class="fa-solid fa-shield-check"></i>
-          <span>Instant Magic Link Activation</span>
+    <div class="container hero-grid">
+      <div>
+        <div class="ai-pill">
+          <i class="fa-solid fa-sparkles ai-sparkle"></i>
+          <span>Instant Magic Link Activation &bull; V2.0</span>
         </div>
         <h1>
-          Aktivasi Alight Motion Premium<br />
-          <span class="text-gradient">Cepat, Mudah & Terpercaya</span>
+          Buka Alight Motion<br />
+          <span class="hero-gradient-text">Premium Secara Instan</span>
         </h1>
         <p>
-          Buka fitur premium Alight Motion dalam beberapa langkah sederhana. Masukkan email akun, konfirmasi tautan verifikasi, dan nikmati akses penuh tanpa ribet.
+          Platform otomatis tercepat untuk aktivasi Alight Motion Premium. Tanpa ribet, tanpa iklan menyebalkan, dan langsung aktif dalam hitungan detik.
         </p>
-        
-        <div class="hero-actions">
-          <a href="dashboard.html" class="btn btn-primary">
-            Mulai Aktivasi <i class="fa-solid fa-arrow-right"></i>
+
+        <div class="hero-btns">
+          <a href="dashboard.html" class="btn-slop btn-slop-primary">
+            <i class="fa-solid fa-bolt"></i> Mulai Aktivasi Sekarang
           </a>
-          <a href="#how" class="btn btn-secondary">
-            Pelajari Cara Kerja
+          <a href="#how" class="btn-slop btn-slop-white">
+            <i class="fa-regular fa-circle-play"></i> Cara Kerja
           </a>
         </div>
 
-        <!-- Metrics Strip -->
-        <div class="metrics-strip">
-          <div class="metric-item">
-            <span class="metric-val" id="stTotal">-</span>
-            <span class="metric-lbl">Total Akun Aktif</span>
+        <!-- Stats Container -->
+        <div class="slop-stats">
+          <div class="stat-col">
+            <span class="stat-num" id="stTotal">-</span>
+            <span class="stat-text">Total Aktivasi</span>
           </div>
-          <div class="metric-item">
-            <span class="metric-val" id="stToday">-</span>
-            <span class="metric-lbl">Aktivasi Hari Ini</span>
+          <div class="stat-col">
+            <span class="stat-num" id="stToday">-</span>
+            <span class="stat-text">Aktivasi Hari Ini</span>
           </div>
-          <div class="metric-item">
-            <span class="metric-val" style="color:var(--accent-green)">&lt; 30s</span>
-            <span class="metric-lbl">Waktu Rata-rata</span>
+          <div class="stat-col">
+            <span class="stat-num" style="color:#10b981">&lt; 15s</span>
+            <span class="stat-text">Rata-rata Waktu</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hero Visual Glass Card -->
+      <div class="hero-visual-card">
+        <div class="glow-card-underlay"></div>
+        <div class="slop-preview-box">
+          <div class="preview-header">
+            <div class="mac-dots">
+              <span class="dot-red"></span>
+              <span class="dot-yellow"></span>
+              <span class="dot-green"></span>
+            </div>
+            <span class="preview-title">SYSTEM PREVIEW &bull; AM PREMIUM</span>
+          </div>
+
+          <div class="preview-chip">
+            <div class="chip-icon"><i class="fa-solid fa-crown"></i></div>
+            <div class="chip-text">
+              <h4>Alight Motion Pro Status</h4>
+              <p>Full Access &bull; Unlimited Presets</p>
+            </div>
+          </div>
+
+          <div style="background:#ffffff;border:1.5px dashed #bfdbfe;border-radius:14px;padding:16px;text-align:center">
+            <i class="fa-solid fa-circle-check" style="color:#2563eb;font-size:2rem;margin-bottom:6px"></i>
+            <h5 style="font-size:0.95rem;font-weight:800;color:#0f172a">Ready To Activate</h5>
+            <p style="font-size:0.75rem;color:#64748b;margin-top:2px">1-Click magic link verification system</p>
           </div>
         </div>
       </div>
@@ -80,28 +116,28 @@
   </section>
 
   <!-- How It Works Section -->
-  <section class="features-section" id="how">
+  <section class="features-wrap" id="how">
     <div class="container">
-      <div style="text-align:center;max-width:540px;margin:0 auto 16px">
-        <h2 style="font-size:1.6rem;font-weight:700;letter-spacing:-0.02em">Tiga Langkah Mudah</h2>
-        <p style="color:var(--text-secondary);font-size:0.9rem;margin-top:6px">Proses verifikasi resmi tanpa perlu membagikan kata sandi akun Anda.</p>
+      <div class="section-header">
+        <h2>Cara Kerja Cepat & Simpel</h2>
+        <p>Hanya 3 langkah mudah untuk mengaktifkan status premium pada akun Alight Motion Anda.</p>
       </div>
 
-      <div class="feature-grid">
-        <div class="feature-card">
-          <div class="feature-num">01 / INPUT EMAIL</div>
-          <h3>Ketik Alamat Gmail</h3>
-          <p>Masukkan alamat email yang terdaftar pada akun Alight Motion Anda untuk menerima link login aman.</p>
+      <div class="slop-cards-grid">
+        <div class="slop-feature-card">
+          <span class="slop-badge-mini">LANGKAH 01</span>
+          <h3>Input Akun Gmail</h3>
+          <p>Ketik alamat email akun Alight Motion Anda dan sistem akan langsung mengirimkan link konfirmasi.</p>
         </div>
-        <div class="feature-card">
-          <div class="feature-num">02 / COPY LINK</div>
+        <div class="slop-feature-card">
+          <span class="slop-badge-mini">LANGKAH 02</span>
           <h3>Salin Magic Link</h3>
-          <p>Periksa kotak masuk atau folder spam di email Anda, lalu salin tautan verifikasi yang dikirimkan.</p>
+          <p>Buka kotak masuk atau folder spam di email Anda, lalu salin tautan verifikasi yang dikirimkan.</p>
         </div>
-        <div class="feature-card">
-          <div class="feature-num">03 / VERIFIKASI</div>
-          <h3>Status Premium Aktif</h3>
-          <p>Tempel tautan tersebut pada formulir dashboard untuk menyelesaikan otorisasi langganan akun.</p>
+        <div class="slop-feature-card">
+          <span class="slop-badge-mini">LANGKAH 03</span>
+          <h3>Verifikasi & Aktif!</h3>
+          <p>Tempel tautan di dashboard kami. Akun langsung terverifikasi dengan fitur Pro unlocked penuh.</p>
         </div>
       </div>
     </div>
@@ -109,13 +145,13 @@
 </main>
 
 <!-- Footer -->
-<footer class="footer">
-  <div class="container footer-inner">
+<footer class="footer-slop">
+  <div class="container footer-inner-slop">
     <div>
-      <b>AmPrem</b> &middot; Toolkit Aktivasi
+      <b>AmPrem.AI</b> &mdash; The Ultimate AM Toolkit
     </div>
     <div>
-      &copy; <span id="year"></span> Nizam. Hubungi <a href="https://t.me/storenizam" target="_blank" style="color:var(--primary)">@storenizam</a> untuk bantuan.
+      &copy; <span id="year"></span> Nizam. Support Telegram: <a href="https://t.me/storenizam" target="_blank" style="color:#2563eb;font-weight:700">@storenizam</a>
     </div>
   </div>
 </footer>

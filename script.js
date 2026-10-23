@@ -156,7 +156,15 @@ document.addEventListener('DOMContentLoaded', () => {
   };
 
   // Auto init Turnstile on step 1 (Email)
-  setTimeout(initEmailTurnstile, 300);
+  const tryInitEmailTurnstile = () => {
+    if (typeof turnstile !== 'undefined') {
+      initEmailTurnstile();
+    } else {
+      setTimeout(tryInitEmailTurnstile, 200);
+    }
+  };
+  tryInitEmailTurnstile();
+  window.addEventListener('load', tryInitEmailTurnstile);
 
   const setStep = (step) => {
     if (stepEmail) stepEmail.style.display = step === 1 ? 'block' : 'none';
@@ -164,9 +172,9 @@ document.addEventListener('DOMContentLoaded', () => {
     if (stepDone) stepDone.style.display = step === 3 ? 'block' : 'none';
 
     if (step === 1) {
-      setTimeout(initEmailTurnstile, 200);
+      setTimeout(tryInitEmailTurnstile, 150);
     } else if (step === 2) {
-      setTimeout(initLinkTurnstile, 200);
+      setTimeout(initLinkTurnstile, 150);
     }
 
     if (s1 && s2 && s3) {

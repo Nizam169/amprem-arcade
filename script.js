@@ -19,6 +19,35 @@ document.addEventListener('DOMContentLoaded', () => {
   };
   fetchStats();
 
+  // 1.1 Hamburger Side Drawer Menu Logic
+  const menuToggle = document.getElementById('menuToggle');
+  const sideDrawer = document.getElementById('sideDrawer');
+  const menuBackdrop = document.getElementById('menuBackdrop');
+  const drawerClose = document.getElementById('drawerClose');
+
+  const openDrawer = () => {
+    if (menuToggle) menuToggle.classList.add('active');
+    if (sideDrawer) sideDrawer.classList.add('open');
+    if (menuBackdrop) menuBackdrop.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  };
+
+  const closeDrawer = () => {
+    if (menuToggle) menuToggle.classList.remove('active');
+    if (sideDrawer) sideDrawer.classList.remove('open');
+    if (menuBackdrop) menuBackdrop.classList.remove('open');
+    document.body.style.overflow = '';
+  };
+
+  if (menuToggle) menuToggle.addEventListener('click', () => {
+    sideDrawer && sideDrawer.classList.contains('open') ? closeDrawer() : openDrawer();
+  });
+  if (drawerClose) drawerClose.addEventListener('click', closeDrawer);
+  if (menuBackdrop) menuBackdrop.addEventListener('click', closeDrawer);
+
+  const drawerYear = document.getElementById('drawerYear');
+  if (drawerYear) drawerYear.textContent = new Date().getFullYear();
+
   // 2. Slop Toast Notice
   let toastEl = null;
   const showToast = (message) => {

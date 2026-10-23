@@ -29,17 +29,52 @@
       <div class="brand-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
       AmPrem<span>.AI</span>
     </a>
-    <nav class="nav-links">
-      <a href="index.html" class="nav-link active">Home</a>
-      <a href="dashboard.html" class="nav-link">Dashboard</a>
-      <a href="https://t.me/storenizam" target="_blank" class="nav-link">Community</a>
-    </nav>
-    <div class="ai-badge-top">
-      <i class="fa-solid fa-sparkles" style="color:#2563eb"></i>
-      <span>Next-Gen AM Tool</span>
-    </div>
+    
+    <!-- Hamburger Button (Garis Tiga) -->
+    <button class="hamburger-btn" id="menuToggle" aria-label="Buka Menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
   </div>
 </header>
+
+<!-- Slide-Out Menu Drawer -->
+<div class="menu-backdrop" id="menuBackdrop"></div>
+<aside class="side-drawer" id="sideDrawer">
+  <div class="drawer-head">
+    <div class="drawer-brand">
+      <div class="brand-icon" style="width:30px;height:30px;font-size:0.85rem"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+      <span>AmPrem.AI</span>
+    </div>
+    <button class="drawer-close" id="drawerClose" aria-label="Tutup Menu">
+      <i class="fa-solid fa-xmark"></i>
+    </button>
+  </div>
+
+  <nav class="drawer-links">
+    <a href="index.html" class="drawer-link active">
+      <i class="fa-solid fa-house"></i>
+      <span>Home</span>
+    </a>
+    <a href="dashboard.html" class="drawer-link">
+      <i class="fa-solid fa-gauge-high"></i>
+      <span>Dashboard Aktivasi</span>
+    </a>
+    <a href="https://t.me/storenizam" target="_blank" class="drawer-link">
+      <i class="fa-brands fa-telegram"></i>
+      <span>Support Telegram</span>
+    </a>
+    <a href="https://wa.me/6285126809754" target="_blank" class="drawer-link">
+      <i class="fa-brands fa-whatsapp"></i>
+      <span>WhatsApp Admin</span>
+    </a>
+  </nav>
+
+  <div class="drawer-footer">
+    <p>&copy; <span id="drawerYear"></span> Nizam &bull; All Rights Reserved</p>
+  </div>
+</aside>
 
 <!-- Hero Section -->
 <main>

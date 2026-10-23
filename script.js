@@ -1,6 +1,37 @@
 // AmPrem Core Engine
 const API_BASE = '';
 
+// Cloudflare Turnstile Global Token Holder & Callbacks
+window.cfTurnstileToken = '';
+
+window.cfTurnstileCallback = (token) => {
+  window.cfTurnstileToken = token;
+  const sendBtn = document.getElementById('sendBtn');
+  if (sendBtn) {
+    sendBtn.disabled = false;
+    sendBtn.removeAttribute('disabled');
+    sendBtn.style.opacity = '1';
+    sendBtn.style.cursor = 'pointer';
+    sendBtn.innerHTML = 'Kirim Magic Link <i class="fa-solid fa-paper-plane"></i>';
+  }
+};
+
+window.cfTurnstileExpired = () => {
+  window.cfTurnstileToken = '';
+  const sendBtn = document.getElementById('sendBtn');
+  if (sendBtn) {
+    sendBtn.disabled = true;
+    sendBtn.setAttribute('disabled', 'true');
+    sendBtn.style.opacity = '0.5';
+    sendBtn.style.cursor = 'not-allowed';
+    sendBtn.innerHTML = '<i class="fa-solid fa-shield-halved"></i> Selesaikan Captcha Dulu';
+  }
+};
+
+window.cfTurnstileError = () => {
+  window.cfTurnstileExpired();
+};
+
 document.addEventListener('DOMContentLoaded', () => {
   // 1. Live Counters
   const totalEl = document.getElementById('stTotal');
@@ -111,6 +142,23 @@ document.addEventListener('DOMContentLoaded', () => {
     el.style.display = 'flex';
   };
 
+  // Check response periodically in case Turnstile auto-solves without triggering callback
+  setInterval(() => {
+    if (!window.cfTurnstileToken) {
+      let t = '';
+      if (typeof turnstile !== 'undefined') {
+        try { t = turnstile.getResponse(); } catch(e) {}
+      }
+      if (!t) {
+        const inp = document.querySelector('input[name="cf-turnstile-response"]');
+        if (inp && inp.value) t = inp.value;
+      }
+      if (t) {
+        window.cfTurnstileCallback(t);
+      }
+    }
+  }, 500);
+
   // Send Magic Link
   if (sendBtn && emailInput) {
     sendBtn.addEventListener('click', async () => {
@@ -121,8 +169,8 @@ document.addEventListener('DOMContentLoaded', () => {
       }
 
       // Check Cloudflare Turnstile Token on Email step
-      let token = '';
-      if (typeof turnstile !== 'undefined') {
+      let token = window.cfTurnstileToken;
+      if (!token && typeof turnstile !== 'undefined') {
         try {
           token = turnstile.getResponse();
         } catch (e) {}

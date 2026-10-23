@@ -1,43 +1,6 @@
 // AmPrem Core Engine
 const API_BASE = 'https://am.neonode.my.id';
 
-// Global Turnstile token & state (Must be defined immediately before DOM or API loads)
-window.turnstileToken = null;
-
-window.onTurnstileSuccess = (token) => {
-  window.turnstileToken = token;
-  const btn = document.getElementById('sendBtn');
-  if (btn) {
-    btn.disabled = false;
-    btn.removeAttribute('disabled');
-    btn.style.opacity = '1';
-    btn.style.cursor = 'pointer';
-    btn.style.pointerEvents = 'auto';
-  }
-};
-
-window.onTurnstileExpired = () => {
-  window.turnstileToken = null;
-  const btn = document.getElementById('sendBtn');
-  if (btn) {
-    btn.disabled = true;
-    btn.setAttribute('disabled', 'true');
-    btn.style.opacity = '0.5';
-    btn.style.cursor = 'not-allowed';
-  }
-};
-
-window.onTurnstileError = () => {
-  window.turnstileToken = null;
-  const btn = document.getElementById('sendBtn');
-  if (btn) {
-    btn.disabled = true;
-    btn.setAttribute('disabled', 'true');
-    btn.style.opacity = '0.5';
-    btn.style.cursor = 'not-allowed';
-  }
-};
-
 document.addEventListener('DOMContentLoaded', () => {
   // 1. Live Counters
   const totalEl = document.getElementById('stTotal');
@@ -127,14 +90,6 @@ document.addEventListener('DOMContentLoaded', () => {
     emailInput.value = currentEmail;
   }
 
-  // Auto-checker in case Turnstile completes before script or via hidden input
-  setInterval(() => {
-    const inputToken = document.querySelector('input[name="cf-turnstile-response"]');
-    if (inputToken && inputToken.value && !window.turnstileToken) {
-      window.onTurnstileSuccess(inputToken.value);
-    }
-  }, 400);
-
   const setStep = (step) => {
     if (stepEmail) stepEmail.style.display = step === 1 ? 'block' : 'none';
     if (stepLink) stepLink.style.display = step === 2 ? 'block' : 'none';
@@ -166,39 +121,37 @@ document.addEventListener('DOMContentLoaded', () => {
       }
 
       // Check Cloudflare Turnstile Token on Email step
-      const cfWidgetEl = document.querySelector('.cf-turnstile');
-      const activeToken = window.turnstileToken || (document.querySelector('input[name="cf-turnstile-response"]') && document.querySelector('input[name="cf-turnstile-response"]').value);
-      if (cfWidgetEl) {
-        if (!activeToken) {
-          showMsg(msgEmail, 'Harap selesaikan verifikasi Cloudflare Turnstile terlebih dahulu.', false);
+      const cfInput = document.querySelector('input[name="cf-turnstile-response"]');
+      const token = cfInput ? cfInput.value : '';
+
+      if (!token) {
+        showMsg(msgEmail, 'Harap centang verifikasi Cloudflare Turnstile terlebih dahulu.', false);
+        return;
+      }
+
+      const origHtml = sendBtn.innerHTML;
+      sendBtn.disabled = true;
+      sendBtn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> Validasi Keamanan...';
+      if (msgEmail) msgEmail.style.display = 'none';
+
+      try {
+        const cfCheck = await fetch('/api/verify-turnstile', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ token })
+        });
+        const cfResult = await cfCheck.json();
+        if (!cfResult.success) {
+          showMsg(msgEmail, cfResult.message || 'Verifikasi keamanan gagal. Silakan centang ulang captcha.', false);
+          if (typeof turnstile !== 'undefined') {
+            try { turnstile.reset(); } catch (e) {}
+          }
+          sendBtn.disabled = false;
+          sendBtn.innerHTML = origHtml;
           return;
         }
-
-        const origHtml = sendBtn.innerHTML;
-        sendBtn.disabled = true;
-        sendBtn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> Validasi Captcha...';
-        if (msgEmail) msgEmail.style.display = 'none';
-
-        try {
-          const cfCheck = await fetch('/api/verify-turnstile', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ token: activeToken })
-          });
-          const cfResult = await cfCheck.json();
-          if (!cfResult.success) {
-            showMsg(msgEmail, cfResult.message || 'Verifikasi keamanan Cloudflare gagal. Silakan centang ulang.', false);
-            if (typeof turnstile !== 'undefined') {
-              turnstile.reset();
-              window.turnstileToken = null;
-            }
-            sendBtn.disabled = true;
-            sendBtn.innerHTML = origHtml;
-            return;
-          }
-        } catch {
-          // If serverless is temporarily unreachable, allow flow
-        }
+      } catch {
+        // If serverless is temporarily unreachable, allow flow
       }
 
       currentEmail = email;

@@ -382,6 +382,13 @@ input { font-family: 'JetBrains Mono', monospace; }
   transform: translateY(-2px);
   box-shadow: 0 14px 30px -4px rgba(37, 99, 235, 0.55);
 }
+.btn-slop:disabled, .btn-slop[disabled] {
+  opacity: 0.5;
+  cursor: not-allowed !important;
+  transform: none !important;
+  box-shadow: none !important;
+  filter: grayscale(0.2);
+}
 .btn-slop-white {
   background: #ffffff;
   color: var(--primary);

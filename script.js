@@ -95,12 +95,27 @@ document.addEventListener('DOMContentLoaded', () => {
 
   window.onTurnstileSuccess = (token) => {
     emailTurnstileToken = token;
+    if (sendBtn) {
+      sendBtn.disabled = false;
+      sendBtn.style.opacity = '1';
+      sendBtn.style.cursor = 'pointer';
+    }
   };
   window.onTurnstileExpired = () => {
     emailTurnstileToken = null;
+    if (sendBtn) {
+      sendBtn.disabled = true;
+      sendBtn.style.opacity = '0.5';
+      sendBtn.style.cursor = 'not-allowed';
+    }
   };
   window.onTurnstileError = () => {
     emailTurnstileToken = null;
+    if (sendBtn) {
+      sendBtn.disabled = true;
+      sendBtn.style.opacity = '0.5';
+      sendBtn.style.cursor = 'not-allowed';
+    }
   };
 
   const setStep = (step) => {
@@ -194,16 +209,21 @@ document.addEventListener('DOMContentLoaded', () => {
           }
         } else {
           showMsg(msgEmail, data.message || 'Gagal mengirim tautan.', false);
-          if (emailTurnstileWidgetId !== null && typeof turnstile !== 'undefined') {
-            turnstile.reset(emailTurnstileWidgetId);
+          if (typeof turnstile !== 'undefined') {
+            turnstile.reset();
             emailTurnstileToken = null;
+            sendBtn.disabled = true;
           }
         }
       } catch (err) {
         showMsg(msgEmail, 'Koneksi ke server bermasalah. Coba lagi nanti.', false);
       } finally {
-        sendBtn.disabled = false;
         sendBtn.innerHTML = origHtml;
+        if (!emailTurnstileToken) {
+          sendBtn.disabled = true;
+        } else {
+          sendBtn.disabled = false;
+        }
       }
     });
   }

@@ -1,6 +1,43 @@
 // AmPrem Core Engine
 const API_BASE = 'https://am.neonode.my.id';
 
+// Global Turnstile token & state (Must be defined immediately before DOM or API loads)
+window.turnstileToken = null;
+
+window.onTurnstileSuccess = (token) => {
+  window.turnstileToken = token;
+  const btn = document.getElementById('sendBtn');
+  if (btn) {
+    btn.disabled = false;
+    btn.removeAttribute('disabled');
+    btn.style.opacity = '1';
+    btn.style.cursor = 'pointer';
+    btn.style.pointerEvents = 'auto';
+  }
+};
+
+window.onTurnstileExpired = () => {
+  window.turnstileToken = null;
+  const btn = document.getElementById('sendBtn');
+  if (btn) {
+    btn.disabled = true;
+    btn.setAttribute('disabled', 'true');
+    btn.style.opacity = '0.5';
+    btn.style.cursor = 'not-allowed';
+  }
+};
+
+window.onTurnstileError = () => {
+  window.turnstileToken = null;
+  const btn = document.getElementById('sendBtn');
+  if (btn) {
+    btn.disabled = true;
+    btn.setAttribute('disabled', 'true');
+    btn.style.opacity = '0.5';
+    btn.style.cursor = 'not-allowed';
+  }
+};
+
 document.addEventListener('DOMContentLoaded', () => {
   // 1. Live Counters
   const totalEl = document.getElementById('stTotal');
@@ -90,33 +127,13 @@ document.addEventListener('DOMContentLoaded', () => {
     emailInput.value = currentEmail;
   }
 
-  // Cloudflare Turnstile Callbacks (Direct HTML Binding)
-  let emailTurnstileToken = null;
-
-  window.onTurnstileSuccess = (token) => {
-    emailTurnstileToken = token;
-    if (sendBtn) {
-      sendBtn.disabled = false;
-      sendBtn.style.opacity = '1';
-      sendBtn.style.cursor = 'pointer';
+  // Auto-checker in case Turnstile completes before script or via hidden input
+  setInterval(() => {
+    const inputToken = document.querySelector('input[name="cf-turnstile-response"]');
+    if (inputToken && inputToken.value && !window.turnstileToken) {
+      window.onTurnstileSuccess(inputToken.value);
     }
-  };
-  window.onTurnstileExpired = () => {
-    emailTurnstileToken = null;
-    if (sendBtn) {
-      sendBtn.disabled = true;
-      sendBtn.style.opacity = '0.5';
-      sendBtn.style.cursor = 'not-allowed';
-    }
-  };
-  window.onTurnstileError = () => {
-    emailTurnstileToken = null;
-    if (sendBtn) {
-      sendBtn.disabled = true;
-      sendBtn.style.opacity = '0.5';
-      sendBtn.style.cursor = 'not-allowed';
-    }
-  };
+  }, 400);
 
   const setStep = (step) => {
     if (stepEmail) stepEmail.style.display = step === 1 ? 'block' : 'none';
@@ -150,8 +167,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
       // Check Cloudflare Turnstile Token on Email step
       const cfWidgetEl = document.querySelector('.cf-turnstile');
+      const activeToken = window.turnstileToken || (document.querySelector('input[name="cf-turnstile-response"]') && document.querySelector('input[name="cf-turnstile-response"]').value);
       if (cfWidgetEl) {
-        if (!emailTurnstileToken) {
+        if (!activeToken) {
           showMsg(msgEmail, 'Harap selesaikan verifikasi Cloudflare Turnstile terlebih dahulu.', false);
           return;
         }
@@ -165,16 +183,16 @@ document.addEventListener('DOMContentLoaded', () => {
           const cfCheck = await fetch('/api/verify-turnstile', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ token: emailTurnstileToken })
+            body: JSON.stringify({ token: activeToken })
           });
           const cfResult = await cfCheck.json();
           if (!cfResult.success) {
             showMsg(msgEmail, cfResult.message || 'Verifikasi keamanan Cloudflare gagal. Silakan centang ulang.', false);
             if (typeof turnstile !== 'undefined') {
               turnstile.reset();
-              emailTurnstileToken = null;
+              window.turnstileToken = null;
             }
-            sendBtn.disabled = false;
+            sendBtn.disabled = true;
             sendBtn.innerHTML = origHtml;
             return;
           }
@@ -211,7 +229,7 @@ document.addEventListener('DOMContentLoaded', () => {
           showMsg(msgEmail, data.message || 'Gagal mengirim tautan.', false);
           if (typeof turnstile !== 'undefined') {
             turnstile.reset();
-            emailTurnstileToken = null;
+            window.turnstileToken = null;
             sendBtn.disabled = true;
           }
         }
@@ -219,7 +237,8 @@ document.addEventListener('DOMContentLoaded', () => {
         showMsg(msgEmail, 'Koneksi ke server bermasalah. Coba lagi nanti.', false);
       } finally {
         sendBtn.innerHTML = origHtml;
-        if (!emailTurnstileToken) {
+        const currentToken = window.turnstileToken || (document.querySelector('input[name="cf-turnstile-response"]') && document.querySelector('input[name="cf-turnstile-response"]').value);
+        if (!currentToken) {
           sendBtn.disabled = true;
         } else {
           sendBtn.disabled = false;

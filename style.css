@@ -1,15 +1,15 @@
 @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800;900&family=JetBrains+Mono:wght@500;700;800&display=swap');
 
 :root {
-  /* Neo-Brutalist Palette */
-  --bg: #fffdf7;
-  --bg-pattern: #fef08a;
+  /* Neo-Brutalist Arcade Palette */
+  --bg: #fef08a; /* Warm retro arcade yellow background */
+  --bg-pattern: #fde047;
   --black: #121212;
   --white: #ffffff;
   
   --primary: #3b82f6;
   --primary-hover: #2563eb;
-  --accent-yellow: #fde047;
+  --accent-yellow: #facc15;
   --accent-green: #4ade80;
   --accent-pink: #fb7185;
   --accent-purple: #c084fc;
@@ -17,15 +17,15 @@
   --accent-orange: #fb923c;
   
   --text-main: #121212;
-  --text-muted: #374151;
-  --text-light: #6b7280;
+  --text-muted: #1f2937;
+  --text-light: #4b5563;
 
   /* Brutalist Shadows & Borders */
-  --border-thick: 2.5px solid var(--black);
-  --border-thin: 1.5px solid var(--black);
-  --shadow-sm: 3px 3px 0px var(--black);
-  --shadow-md: 5px 5px 0px var(--black);
-  --shadow-lg: 8px 8px 0px var(--black);
+  --border-thick: 3px solid var(--black);
+  --border-thin: 2px solid var(--black);
+  --shadow-sm: 4px 4px 0px var(--black);
+  --shadow-md: 6px 6px 0px var(--black);
+  --shadow-lg: 10px 10px 0px var(--black);
   --shadow-hover: 2px 2px 0px var(--black);
 
   --radius-sm: 6px;

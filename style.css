@@ -52,6 +52,8 @@ body {
 
 body > main {
   flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
 }
 
 /* AI Slop Background Blobs & Grid */
@@ -588,7 +590,12 @@ input { font-family: 'JetBrains Mono', monospace; }
 /* Dashboard UI (White & Blue Glass) */
 .dash-container {
   max-width: 500px;
+  width: 100%;
   margin: 75px auto 20px;
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
 .dash-card-slop {
   background: rgba(255, 255, 255, 0.92);
@@ -745,6 +752,8 @@ input { font-family: 'JetBrains Mono', monospace; }
   backdrop-filter: blur(12px);
   padding: 12px 0;
   margin-top: auto;
+  flex-shrink: 0;
+  width: 100%;
 }
 .footer-inner-slop {
   display: flex;

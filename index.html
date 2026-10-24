@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AmPrem — Instant Alight Motion Premium</title>
+  <title>AmPrem — Instant Alight Motion VIP Toolkit</title>
   <link rel="icon" type="image/jpeg" href="https://files.catbox.moe/wq0rir.jpg" />
   <link rel="apple-touch-icon" href="https://files.catbox.moe/wq0rir.jpg" />
   <link rel="shortcut icon" href="https://files.catbox.moe/wq0rir.jpg" />
@@ -14,28 +14,19 @@
 </head>
 <body>
 
-<!-- AI Background Gradients & Grid -->
-<div class="ai-blobs">
-  <div class="blob blob-1"></div>
-  <div class="blob blob-2"></div>
-  <div class="blob blob-3"></div>
-</div>
-<div class="ai-grid"></div>
-
 <!-- Top Navigation Bar -->
 <header class="nav">
   <div class="nav-inner">
     <a href="index.html" class="brand">
-      <div class="brand-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
-      AmPrem<span>.AI</span>
+      <div class="brand-symbol"><i class="fa-solid fa-bolt"></i></div>
+      <span>AmPrem</span><span class="brand-tag">VIP</span>
     </a>
     
     <!-- Header Right Buttons -->
-    <div style="display:flex;align-items:center;gap:8px">
-      <button id="navDonateBtn" class="btn-slop btn-slop-white" style="padding:7px 14px;font-size:0.75rem;border-radius:999px;border-color:#fecaca;color:#dc2626;background:#fef2f2">
-        <i class="fa-solid fa-heart"></i> Donasi
+    <div style="display:flex;align-items:center;gap:12px">
+      <button id="navDonateBtn" class="btn-action btn-action-accent" style="padding:8px 16px;font-size:0.8rem">
+        <i class="fa-solid fa-heart" style="color:#ef4444"></i> Donasi
       </button>
-      <!-- Hamburger Button (Garis Tiga) -->
       <button class="hamburger-btn" id="menuToggle" aria-label="Buka Menu">
         <span></span>
         <span></span>
@@ -49,9 +40,9 @@
 <div class="menu-backdrop" id="menuBackdrop"></div>
 <aside class="side-drawer" id="sideDrawer">
   <div class="drawer-head">
-    <div class="drawer-brand">
-      <div class="brand-icon" style="width:30px;height:30px;font-size:0.85rem"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
-      <span>AmPrem.AI</span>
+    <div class="drawer-title">
+      <div class="brand-symbol" style="width:32px;height:32px;font-size:0.9rem"><i class="fa-solid fa-bolt"></i></div>
+      <span>AmPrem VIP</span>
     </div>
     <button class="drawer-close" id="drawerClose" aria-label="Tutup Menu">
       <i class="fa-solid fa-xmark"></i>
@@ -67,22 +58,26 @@
       <i class="fa-solid fa-gauge-high"></i>
       <span>Dashboard Aktivasi</span>
     </a>
-    <a href="https://whatsapp.com/channel/0029Vb9Elaz6WaKpjDSrZ522" target="_blank" class="drawer-link" style="background:#ecfdf5;color:#059669;border-color:#a7f3d0">
-      <i class="fa-solid fa-bullhorn" style="color:#059669"></i>
+    <a href="status.html" class="drawer-link">
+      <i class="fa-solid fa-server"></i>
+      <span>Status Server & CPU</span>
+    </a>
+    <a href="https://whatsapp.com/channel/0029Vb9Elaz6WaKpjDSrZ522" target="_blank" class="drawer-link">
+      <i class="fa-solid fa-bullhorn" style="color:#10b981"></i>
       <span>Saluran WhatsApp</span>
     </a>
-    <a href="donasi.html" class="drawer-link" style="background:#fef2f2;color:#dc2626;border-color:#fecaca">
-      <i class="fa-solid fa-qrcode" style="color:#dc2626"></i>
+    <a href="donasi.html" class="drawer-link">
+      <i class="fa-solid fa-qrcode"></i>
       <span>Halaman Donasi</span>
     </a>
-    <button class="drawer-link" id="drawerDonateBtn" style="width:100%;text-align:left;background:#fff1f2;color:#e11d48;border-color:#fecdd3;cursor:pointer">
-      <i class="fa-solid fa-heart" style="color:#e11d48"></i>
+    <button class="drawer-link" id="drawerDonateBtn" style="width:100%;text-align:left;cursor:pointer">
+      <i class="fa-solid fa-heart" style="color:#ef4444"></i>
       <span>Pop Up Donasi</span>
     </button>
   </nav>
 
   <div class="drawer-footer">
-    <p>&copy; <span id="drawerYear"></span> Nizam &bull; All Rights Reserved</p>
+    &copy; <span id="drawerYear"></span> Nizam &bull; All Rights Reserved
   </div>
 </aside>
 
@@ -91,98 +86,107 @@
   <section class="hero">
     <div class="container hero-grid">
       <div>
-        <div class="ai-pill">
-          <i class="fa-solid fa-sparkles ai-sparkle"></i>
-          <span>Instant Magic Link Activation &bull; V2.0</span>
+        <div class="pill-badge yellow">
+          <i class="fa-solid fa-bolt"></i>
+          <span>INSTANT VIP ACTIVATION &bull; V2.0</span>
         </div>
+        
         <h1>
-          Buka Alight Motion<br />
-          <span class="hero-gradient-text">Premium Secara Instan</span>
+          Aktivasi Alight Motion<br />
+          <span class="hero-emphasis">Premium VIP</span> Instan
         </h1>
+        
         <p>
-          Platform otomatis tercepat untuk aktivasi Alight Motion Premium. Tanpa ribet, tanpa iklan menyebalkan, dan langsung aktif dalam hitungan detik.
+          Buka potensi penuh Alight Motion tanpa watermark, akses seluruh preset XML & transisi pro tanpa batas. Masukkan Gmail, salin link verifikasi, dan aktif 1 tahun seketika.
         </p>
 
-        <div class="hero-btns">
-          <a href="dashboard.html" class="btn-slop btn-slop-primary">
-            <i class="fa-solid fa-bolt"></i> Mulai Aktivasi Sekarang
+        <div class="hero-actions">
+          <a href="dashboard.html" class="btn-action btn-action-primary">
+            <i class="fa-solid fa-bolt"></i> BUKA DASHBOARD SEKARANG
           </a>
-          <a href="#how" class="btn-slop btn-slop-white">
-            <i class="fa-regular fa-circle-play"></i> Cara Kerja
+          <a href="#how" class="btn-action btn-action-secondary">
+            <i class="fa-solid fa-circle-question"></i> CARA KERJA
           </a>
         </div>
 
-        <!-- Stats Container -->
-        <div class="slop-stats">
-          <div class="stat-col">
-            <span class="stat-num" id="stTotal">-</span>
-            <span class="stat-text">Total Aktivasi</span>
+        <!-- Stats Ribbon -->
+        <div class="stats-ribbon">
+          <div class="ribbon-cell">
+            <span class="ribbon-val" id="stTotal">-</span>
+            <span class="ribbon-label">TOTAL DIAKTIFKAN</span>
           </div>
-          <div class="stat-col">
-            <span class="stat-num" id="stToday">-</span>
-            <span class="stat-text">Aktivasi Hari Ini</span>
+          <div class="ribbon-cell">
+            <span class="ribbon-val" id="stToday" style="color:var(--accent-green)">-</span>
+            <span class="ribbon-label">AKTIF HARI INI</span>
           </div>
-          <div class="stat-col">
-            <span class="stat-num" style="color:#10b981">&lt; 15s</span>
-            <span class="stat-text">Rata-rata Waktu</span>
+          <div class="ribbon-cell">
+            <span class="ribbon-val" style="color:var(--accent-pink)">&lt; 15s</span>
+            <span class="ribbon-label">RATA-RATA PROSES</span>
           </div>
         </div>
       </div>
 
-      <!-- Hero Visual Glass Card -->
-      <div class="hero-visual-card">
-        <div class="glow-card-underlay"></div>
-        <div class="slop-preview-box">
-          <div class="preview-header">
-            <div class="mac-dots">
-              <span class="dot-red"></span>
-              <span class="dot-yellow"></span>
-              <span class="dot-green"></span>
-            </div>
-            <span class="preview-title">SYSTEM PREVIEW &bull; AM PREMIUM</span>
-          </div>
+      <!-- Hero Visual Showcase -->
+      <div class="hero-preview">
+        <div class="preview-top">
+          <span class="pill-badge blue"><i class="fa-solid fa-star"></i> OFFICIAL VERIFIED</span>
+          <span style="font-family:var(--font-display);font-weight:800;font-size:0.85rem">ALIGHT MOTION VIP</span>
+        </div>
 
-          <div class="preview-chip">
-            <div class="chip-icon"><i class="fa-solid fa-crown"></i></div>
-            <div class="chip-text">
-              <h4>Alight Motion Pro Status</h4>
-              <p>Full Access &bull; Unlimited Presets</p>
+        <div class="preview-status-box">
+          <div style="display:flex;align-items:center;gap:12px">
+            <div class="brand-symbol" style="background:#090d16;color:var(--accent-yellow)">
+              <i class="fa-solid fa-crown"></i>
+            </div>
+            <div>
+              <h4>Annual VIP Membership</h4>
+              <p style="font-size:0.85rem;font-weight:600;color:var(--ink-secondary)">Lisensi Resmi 1 Tahun Aktif</p>
             </div>
           </div>
-
-          <div style="background:#ffffff;border:1.5px dashed #bfdbfe;border-radius:14px;padding:16px;text-align:center">
-            <i class="fa-solid fa-circle-check" style="color:#2563eb;font-size:2rem;margin-bottom:6px"></i>
-            <h5 style="font-size:0.95rem;font-weight:800;color:#0f172a">Ready To Activate</h5>
-            <p style="font-size:0.75rem;color:#64748b;margin-top:2px">1-Click magic link verification system</p>
+          <div class="preview-meta">
+            ORDER ID: <span style="color:var(--accent-blue)">ZAM-PRO-VERIFIED</span>
           </div>
+        </div>
+
+        <div style="background:var(--accent-yellow);border:var(--line-strong);border-radius:var(--radius-md);padding:14px;text-align:center;box-shadow:3px 3px 0px #090d16">
+          <i class="fa-solid fa-circle-check" style="font-size:1.6rem;margin-bottom:4px"></i>
+          <h5 style="font-family:var(--font-display);font-size:1rem;font-weight:800">SISTEM ONLINE 24/7</h5>
+          <p style="font-size:0.78rem;font-weight:700;color:var(--ink-secondary);margin-top:2px">Engine Mandiri &bull; Cloudflare Turnstile Protected</p>
         </div>
       </div>
     </div>
   </section>
 
+  <!-- Running Ticker -->
+  <div class="brutal-ticker">
+    <div class="ticker-track">
+      &bull; ALIGHT MOTION PREMIUM VIP 1 TAHUN &bull; TANPA WATERMARK &bull; UNLIMITED PRESETS XML &bull; 100% GRATIS &bull; PROTEKSI CLOUDFLARE TURNSTILE &bull; ORDER ID CUSTOM ZAM &bull; AKTIF INSTAN 15 DETIK &bull; ALIGHT MOTION PREMIUM VIP 1 TAHUN &bull; TANPA WATERMARK &bull; UNLIMITED PRESETS XML &bull; 100% GRATIS &bull;
+    </div>
+  </div>
+
   <!-- How It Works Section -->
-  <section class="features-wrap" id="how">
+  <section class="features-section" id="how">
     <div class="container">
       <div class="section-header">
-        <h2>Cara Kerja Cepat & Simpel</h2>
-        <p>Hanya 3 langkah mudah untuk mengaktifkan status premium pada akun Alight Motion Anda.</p>
+        <h2>Tiga Langkah Sederhana</h2>
+        <p>Tanpa memerlukan password akun Alight Motion Anda. Proses verifikasi langsung via Google Identity Toolkit.</p>
       </div>
 
-      <div class="slop-cards-grid">
-        <div class="slop-feature-card">
-          <span class="slop-badge-mini">LANGKAH 01</span>
-          <h3>Input Akun Gmail</h3>
-          <p>Ketik alamat email akun Alight Motion Anda dan sistem akan langsung mengirimkan link konfirmasi.</p>
+      <div class="features-grid">
+        <div class="step-card">
+          <span class="step-chip">LANGKAH 01</span>
+          <h3>Ketik Alamat Email</h3>
+          <p>Masukkan email akun Alight Motion Anda, selesaikan captcha bot protection, lalu tekan tombol kirim magic link.</p>
         </div>
-        <div class="slop-feature-card">
-          <span class="slop-badge-mini">LANGKAH 02</span>
+        <div class="step-card">
+          <span class="step-chip" style="background:var(--accent-blue-soft);color:var(--accent-blue)">LANGKAH 02</span>
           <h3>Salin Magic Link</h3>
-          <p>Buka kotak masuk atau folder spam di email Anda, lalu salin tautan verifikasi yang dikirimkan.</p>
+          <p>Periksa Gmail di kotak masuk atau folder spam Anda, lalu salin tautan verifikasi masuk yang dikirimkan.</p>
         </div>
-        <div class="slop-feature-card">
-          <span class="slop-badge-mini">LANGKAH 03</span>
+        <div class="step-card">
+          <span class="step-chip" style="background:#dcfce7;color:#166534">LANGKAH 03</span>
           <h3>Verifikasi & Aktif!</h3>
-          <p>Tempel tautan di dashboard kami. Akun langsung terverifikasi dengan fitur Pro unlocked penuh.</p>
+          <p>Tempelkan tautan tersebut di formulir dashboard dan klik verifikasi. Lisensi VIP akun Anda langsung aktif 1 tahun.</p>
         </div>
       </div>
     </div>
@@ -193,10 +197,10 @@
 <footer class="footer-slop">
   <div class="container footer-inner-slop">
     <div>
-      <b>AmPrem.AI</b> &mdash; The Ultimate AM Toolkit
+      <b>AmPrem VIP</b> &mdash; Toolkit Aktivasi
     </div>
     <div>
-      &copy; <span id="year"></span> Nizam &bull; <a href="https://whatsapp.com/channel/0029Vb9Elaz6WaKpjDSrZ522" target="_blank" style="color:#059669;font-weight:700"><i class="fa-brands fa-whatsapp"></i> Saluran WA</a>
+      &copy; <span id="year"></span> Nizam &bull; <a href="https://whatsapp.com/channel/0029Vb9Elaz6WaKpjDSrZ522" target="_blank" style="color:var(--accent-blue);text-decoration:underline">Saluran WhatsApp</a>
     </div>
   </div>
 </footer>
@@ -205,9 +209,9 @@
 <div class="donate-overlay" id="donateModal">
   <div class="donate-modal">
     <button class="donate-close-btn" id="donateClose" aria-label="Tutup"><i class="fa-solid fa-xmark"></i></button>
-    <div class="donate-badge"><i class="fa-solid fa-heart" style="color:#ef4444"></i> DUKUNG SERVER</div>
-    <h3>Donasi Pengembang</h3>
-    <p>Bantu jaga server tetap aktif dan gratis untuk semua orang via QRIS.</p>
+    <div class="pill-badge" style="background:#fee2e2;color:#991b1b"><i class="fa-solid fa-heart" style="color:#ef4444"></i> DUKUNG SERVER</div>
+    <h3 style="font-family:var(--font-display);font-size:1.4rem;font-weight:800;margin:10px 0 4px">DONASI PENGEMBANG</h3>
+    <p style="font-size:0.85rem;font-weight:600;color:var(--ink-secondary);margin-bottom:14px">Bantu kami menjaga server tetap aktif dan cepat via QRIS All Payment.</p>
     
     <div class="donate-img-wrapper">
       <img src="https://files.catbox.moe/z8lepd.jpg" alt="QRIS Donasi" class="donate-qris-img" loading="lazy" />
@@ -218,8 +222,8 @@
         <input type="checkbox" id="dontShowDonate">
         <span>Jangan tampilkan lagi</span>
       </label>
-      <button class="btn-slop btn-slop-primary" id="donateOkBtn" style="width:100%;padding:10px 16px;font-size:0.82rem">
-        <i class="fa-solid fa-check"></i> Sudah Donasi / Nanti Saja
+      <button class="btn-action btn-action-primary" id="donateOkBtn" style="width:100%;padding:12px 18px;font-size:0.9rem">
+        <i class="fa-solid fa-check"></i> SUDAH DONASI / NANTI SAJA
       </button>
     </div>
   </div>

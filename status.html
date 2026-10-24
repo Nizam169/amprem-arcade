@@ -19,46 +19,42 @@
       margin-top: 14px;
     }
     .status-box {
-      background: #f8fbff;
-      border: 1.5px solid #bfdbfe;
-      border-radius: 16px;
+      background: var(--white);
+      border: var(--border-thick);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
       padding: 16px 14px;
       text-align: center;
-      transition: all 0.2s;
+      transition: all 0.15s ease;
     }
     .status-box:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.12);
+      transform: translate(-2px, -2px);
+      box-shadow: var(--shadow-md);
+      background: var(--accent-yellow);
     }
     .status-val {
       font-size: 1.6rem;
       font-weight: 900;
-      color: #2563eb;
+      color: var(--black);
       font-family: 'JetBrains Mono', monospace;
       display: block;
       margin: 4px 0 2px;
     }
     .status-lbl {
       font-size: 0.72rem;
-      color: #64748b;
-      font-weight: 700;
+      color: var(--text-muted);
+      font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.05em;
     }
     .indicator-dot {
       display: inline-block;
-      width: 8px;
-      height: 8px;
+      width: 10px;
+      height: 10px;
       border-radius: 50%;
-      background: #10b981;
-      box-shadow: 0 0 10px #10b981;
+      background: var(--accent-green);
+      border: 1.5px solid var(--black);
       margin-right: 6px;
-      animation: pulse 1.5s infinite;
-    }
-    @keyframes pulse {
-      0% { opacity: 0.6; }
-      50% { opacity: 1; transform: scale(1.15); }
-      100% { opacity: 0.6; }
     }
   </style>
 </head>
@@ -79,8 +75,8 @@
     </a>
 
     <!-- Header Right Buttons -->
-    <div style="display:flex;align-items:center;gap:8px">
-      <a href="dashboard.html" class="btn-slop btn-slop-primary" style="padding:7px 14px;font-size:0.75rem;border-radius:999px">
+    <div style="display:flex;align-items:center;gap:10px">
+      <a href="dashboard.html" class="btn-slop btn-slop-primary" style="padding:8px 14px;font-size:0.75rem">
         <i class="fa-solid fa-bolt"></i> Dashboard
       </a>
       <button class="hamburger-btn" id="menuToggle" aria-label="Buka Menu">

@@ -31,8 +31,8 @@
     </a>
     
     <!-- Header Right Buttons -->
-    <div style="display:flex;align-items:center;gap:8px">
-      <button id="navDonateBtn" class="btn-slop btn-slop-white" style="padding:7px 14px;font-size:0.75rem;border-radius:999px;border-color:#fecaca;color:#dc2626;background:#fef2f2">
+    <div style="display:flex;align-items:center;gap:10px">
+      <button id="navDonateBtn" class="btn-slop btn-slop-danger" style="padding:8px 14px;font-size:0.75rem">
         <i class="fa-solid fa-heart"></i> Donasi
       </button>
       <!-- Hamburger Button (Garis Tiga) -->
@@ -67,16 +67,20 @@
       <i class="fa-solid fa-gauge-high"></i>
       <span>Dashboard Aktivasi</span>
     </a>
-    <a href="https://whatsapp.com/channel/0029Vb9Elaz6WaKpjDSrZ522" target="_blank" class="drawer-link" style="background:#ecfdf5;color:#059669;border-color:#a7f3d0" rel="noopener noreferrer">
-      <i class="fa-solid fa-bullhorn" style="color:#059669"></i>
+    <a href="status.html" class="drawer-link">
+      <i class="fa-solid fa-server"></i>
+      <span>Status Server</span>
+    </a>
+    <a href="https://whatsapp.com/channel/0029Vb9Elaz6WaKpjDSrZ522" target="_blank" class="drawer-link" rel="noopener noreferrer">
+      <i class="fa-solid fa-bullhorn" style="color:var(--black)"></i>
       <span>Saluran WhatsApp</span>
     </a>
-    <a href="donasi.html" class="drawer-link" style="background:#fef2f2;color:#dc2626;border-color:#fecaca">
-      <i class="fa-solid fa-qrcode" style="color:#dc2626"></i>
+    <a href="donasi.html" class="drawer-link">
+      <i class="fa-solid fa-qrcode" style="color:var(--black)"></i>
       <span>Halaman Donasi</span>
     </a>
-    <button class="drawer-link" id="drawerDonateBtn" style="width:100%;text-align:left;background:#fff1f2;color:#e11d48;border-color:#fecdd3;cursor:pointer">
-      <i class="fa-solid fa-heart" style="color:#e11d48"></i>
+    <button class="drawer-link" id="drawerDonateBtn" style="width:100%;text-align:left;cursor:pointer">
+      <i class="fa-solid fa-heart" style="color:var(--accent-pink)"></i>
       <span>Pop Up Donasi</span>
     </button>
   </nav>
@@ -150,10 +154,10 @@
             </div>
           </div>
 
-          <div style="background:#ffffff;border:1.5px dashed #bfdbfe;border-radius:14px;padding:16px;text-align:center">
-            <i class="fa-solid fa-circle-check" style="color:#2563eb;font-size:2rem;margin-bottom:6px"></i>
-            <h5 style="font-size:0.95rem;font-weight:800;color:#0f172a">Ready To Activate</h5>
-            <p style="font-size:0.75rem;color:#64748b;margin-top:2px">1-Click magic link verification system</p>
+          <div style="background:var(--bg);border:var(--border-thick);border-radius:var(--radius-md);box-shadow:var(--shadow-sm);padding:18px;text-align:center">
+            <i class="fa-solid fa-circle-check" style="color:var(--primary);font-size:2.2rem;margin-bottom:8px"></i>
+            <h5 style="font-size:1.05rem;font-weight:900;color:var(--black)">READY TO ACTIVATE</h5>
+            <p style="font-size:0.8rem;font-weight:700;color:var(--text-muted);margin-top:2px">1-Click magic link verification system</p>
           </div>
         </div>
       </div>
@@ -202,15 +206,15 @@
 </footer>
 
 <!-- Donation Popup Modal -->
-<div class="donate-overlay" id="donateModal">
+<div class="donate-overlay" id="donateModal" role="dialog" aria-modal="true" aria-labelledby="donateTitle">
   <div class="donate-modal">
-    <button class="donate-close-btn" id="donateClose" aria-label="Tutup"><i class="fa-solid fa-xmark"></i></button>
-    <div class="donate-badge"><i class="fa-solid fa-heart" style="color:#ef4444"></i> DUKUNG SERVER</div>
-    <h3>Donasi Pengembang</h3>
+    <button class="donate-close-btn" id="donateClose" aria-label="Tutup" type="button"><i class="fa-solid fa-xmark"></i></button>
+    <div class="donate-badge"><i class="fa-solid fa-heart" style="color:var(--danger)"></i> DUKUNG SERVER</div>
+    <h3 id="donateTitle">Donasi Pengembang</h3>
     <p>Bantu jaga server tetap aktif dan gratis untuk semua orang via QRIS.</p>
     
     <div class="donate-img-wrapper">
-      <img src="https://files.catbox.moe/z8lepd.jpg" alt="QRIS Donasi" class="donate-qris-img" loading="lazy" />
+      <img src="https://files.catbox.moe/z8lepd.jpg" alt="Kode QRIS Donasi Pembayaran Digital" class="donate-qris-img" loading="lazy" />
     </div>
 
     <div class="donate-bottom-opts">
@@ -218,7 +222,7 @@
         <input type="checkbox" id="dontShowDonate">
         <span>Jangan tampilkan lagi</span>
       </label>
-      <button class="btn-slop btn-slop-primary" id="donateOkBtn" style="width:100%;padding:10px 16px;font-size:0.82rem">
+      <button class="btn-slop btn-slop-primary" id="donateOkBtn" type="button" style="width:100%;padding:10px 16px;font-size:0.82rem">
         <i class="fa-solid fa-check"></i> Sudah Donasi / Nanti Saja
       </button>
     </div>

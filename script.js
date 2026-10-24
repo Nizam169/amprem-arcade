@@ -57,24 +57,41 @@ document.addEventListener('DOMContentLoaded', () => {
   const drawerClose = document.getElementById('drawerClose');
 
   const openDrawer = () => {
-    if (menuToggle) menuToggle.classList.add('active');
+    if (menuToggle) {
+      menuToggle.classList.add('active');
+      menuToggle.setAttribute('aria-expanded', 'true');
+    }
     if (sideDrawer) sideDrawer.classList.add('open');
     if (menuBackdrop) menuBackdrop.classList.add('open');
     document.body.style.overflow = 'hidden';
   };
 
   const closeDrawer = () => {
-    if (menuToggle) menuToggle.classList.remove('active');
+    if (menuToggle) {
+      menuToggle.classList.remove('active');
+      menuToggle.setAttribute('aria-expanded', 'false');
+    }
     if (sideDrawer) sideDrawer.classList.remove('open');
     if (menuBackdrop) menuBackdrop.classList.remove('open');
     document.body.style.overflow = '';
   };
 
-  if (menuToggle) menuToggle.addEventListener('click', () => {
-    sideDrawer && sideDrawer.classList.contains('open') ? closeDrawer() : openDrawer();
-  });
+  if (menuToggle) {
+    menuToggle.setAttribute('aria-expanded', 'false');
+    menuToggle.addEventListener('click', () => {
+      sideDrawer && sideDrawer.classList.contains('open') ? closeDrawer() : openDrawer();
+    });
+  }
   if (drawerClose) drawerClose.addEventListener('click', closeDrawer);
   if (menuBackdrop) menuBackdrop.addEventListener('click', closeDrawer);
+
+  // Keyboard Escape Handler for Drawer & Modal
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      if (sideDrawer && sideDrawer.classList.contains('open')) closeDrawer();
+      if (donateModal && donateModal.classList.contains('show')) closeDonatePopup();
+    }
+  });
 
   const drawerYear = document.getElementById('drawerYear');
   if (drawerYear) drawerYear.textContent = new Date().getFullYear();

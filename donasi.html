@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Donasi Server — AmPrem</title>
+  <title>Halaman Donasi — AmPrem PRO</title>
   <link rel="icon" type="image/jpeg" href="https://files.catbox.moe/wq0rir.jpg" />
   <link rel="apple-touch-icon" href="https://files.catbox.moe/wq0rir.jpg" />
   <link rel="shortcut icon" href="https://files.catbox.moe/wq0rir.jpg" />
@@ -18,13 +18,13 @@
 <header class="nav">
   <div class="nav-inner">
     <a href="index.html" class="brand">
-      <div class="brand-icon"><i class="fa-solid fa-bolt"></i></div>
-      AmPrem<span>PRO</span>
+      <div class="brand-badge"><i class="fa-solid fa-bolt"></i></div>
+      <span>AmPrem</span><span class="brand-label">PRO</span>
     </a>
 
     <!-- Header Right Buttons -->
-    <div style="display:flex;align-items:center;gap:10px">
-      <button id="navDonateBtn" class="btn-neo btn-neo-yellow" style="padding:7px 14px;font-size:0.75rem">
+    <div style="display:flex;align-items:center;gap:12px">
+      <button id="navDonateBtn" class="btn-brutal btn-brutal-yellow" style="padding:8px 16px;font-size:0.8rem">
         <i class="fa-solid fa-heart" style="color:#ef4444"></i> Pop Up QRIS
       </button>
       <button class="hamburger-btn" id="menuToggle" aria-label="Buka Menu">
@@ -41,7 +41,7 @@
 <aside class="side-drawer" id="sideDrawer">
   <div class="drawer-head">
     <div class="drawer-brand">
-      <div class="brand-icon" style="width:30px;height:30px;font-size:0.85rem"><i class="fa-solid fa-bolt"></i></div>
+      <div class="brand-badge" style="width:34px;height:34px;font-size:0.95rem"><i class="fa-solid fa-bolt"></i></div>
       <span>AmPrem PRO</span>
     </div>
     <button class="drawer-close" id="drawerClose" aria-label="Tutup Menu">
@@ -52,69 +52,69 @@
   <nav class="drawer-links">
     <a href="index.html" class="drawer-link">
       <i class="fa-solid fa-house"></i>
-      <span>Home</span>
+      <span>HOME</span>
     </a>
     <a href="dashboard.html" class="drawer-link">
       <i class="fa-solid fa-gauge-high"></i>
-      <span>Dashboard Aktivasi</span>
+      <span>DASHBOARD AKTIVASI</span>
     </a>
     <a href="status.html" class="drawer-link">
       <i class="fa-solid fa-server"></i>
-      <span>Status Server & CPU</span>
+      <span>STATUS SERVER & CPU</span>
     </a>
     <a href="donasi.html" class="drawer-link active">
       <i class="fa-solid fa-qrcode"></i>
-      <span>Halaman Donasi</span>
+      <span>HALAMAN DONASI</span>
     </a>
-    <button class="drawer-link" id="drawerDonateBtn" style="width:100%;text-align:left;cursor:pointer;background:#fee2e2">
+    <button class="drawer-link" id="drawerDonateBtn" style="width:100%;text-align:left;cursor:pointer;background:var(--accent-yellow)">
       <i class="fa-solid fa-heart" style="color:#ef4444"></i>
-      <span>Pop Up Donasi</span>
+      <span>POP UP DONASI QRIS</span>
     </button>
-    <a href="https://whatsapp.com/channel/0029Vb9Elaz6WaKpjDSrZ522" target="_blank" class="drawer-link">
-      <i class="fa-solid fa-bullhorn" style="color:#10b981"></i>
-      <span>Saluran WhatsApp</span>
+    <a href="https://whatsapp.com/channel/0029Vb9Elaz6WaKpjDSrZ522" target="_blank" class="drawer-link" style="background:var(--accent-green)">
+      <i class="fa-solid fa-bullhorn"></i>
+      <span>SALURAN WHATSAPP</span>
     </a>
   </nav>
 
   <div class="drawer-footer">
-    <p>&copy; <span id="drawerYear"></span> Nizam &bull; All Rights Reserved</p>
+    &copy; <span id="drawerYear"></span> Nizam &bull; All Rights Reserved
   </div>
 </aside>
 
 <main class="container">
-  <div class="dash-container" style="max-width:480px">
+  <div class="dash-layout" style="max-width:480px">
     
     <div style="text-align:center;margin-bottom:20px">
-      <div class="neo-badge pink" style="margin-bottom:8px">
-        <i class="fa-solid fa-heart" style="color:#ef4444"></i>
+      <div class="neo-sticker pink" style="margin-bottom:8px">
+        <i class="fa-solid fa-heart"></i>
         <span>SUPPORT DEVELOPER & SERVER</span>
       </div>
-      <h1 style="font-family:var(--font-heading);font-size:1.85rem;font-weight:900;letter-spacing:-0.03em;color:#121212">
+      <h1 style="font-family:var(--font-display);font-size:2rem;font-weight:900;letter-spacing:-0.03em;color:#000">
         DONASI <span class="hero-highlight">PENGEMBANG</span>
       </h1>
-      <p style="color:#475569;font-size:0.88rem;font-weight:600;margin-top:2px">
+      <p style="font-weight:700;color:#475569;font-size:0.92rem;margin-top:4px">
         Bantu kami menjaga server tetap aktif, cepat, dan selalu gratis untuk semua orang.
       </p>
     </div>
 
     <!-- Main Card Donasi -->
-    <div class="dash-card-neo" style="text-align:center">
+    <div class="dash-box" style="text-align:center">
       
-      <div class="neo-badge blue" style="margin-bottom:14px">
+      <div class="neo-sticker blue" style="margin-bottom:16px">
         <i class="fa-solid fa-qrcode"></i> QRIS ALL PAYMENT
       </div>
 
-      <div style="background:#f8fafc;border:var(--border-w) solid var(--border-color);box-shadow:4px 4px 0 var(--shadow-color);border-radius:14px;padding:12px;margin-bottom:18px;display:flex;justify-content:center;align-items:center">
-        <img src="https://files.catbox.moe/z8lepd.jpg" alt="QRIS Donasi" style="width:100%;max-width:300px;border-radius:10px;display:block" />
+      <div class="donate-img-wrapper">
+        <img src="https://files.catbox.moe/z8lepd.jpg" alt="QRIS Donasi" class="donate-qris-img" />
       </div>
 
-      <p style="font-size:0.85rem;font-weight:700;color:#334155;line-height:1.5;margin-bottom:18px">
+      <p style="font-size:0.9rem;font-weight:800;color:#1e293b;line-height:1.6;margin-bottom:20px">
         Scan QRIS di atas via <b>DANA, GoPay, OVO, ShopeePay, LinkAja</b>, atau <b>Mobile Banking (BCA, Mandiri, BRI, dll)</b>.
       </p>
 
       <div style="display:flex;gap:10px;justify-content:center">
-        <a href="dashboard.html" class="btn-neo btn-neo-primary" style="width:100%">
-          <i class="fa-solid fa-bolt"></i> Mulai Aktivasi Sekarang
+        <a href="dashboard.html" class="btn-brutal btn-brutal-blue" style="width:100%">
+          <i class="fa-solid fa-bolt"></i> MULAI AKTIVASI SEKARANG
         </a>
       </div>
     </div>
@@ -128,7 +128,7 @@
       <b>AmPrem PRO</b> &mdash; Neobrutalism Toolkit
     </div>
     <div>
-      &copy; <span id="year"></span> Nizam &bull; <a href="https://whatsapp.com/channel/0029Vb9Elaz6WaKpjDSrZ522" target="_blank" style="color:var(--neo-blue);text-decoration:underline">Saluran WhatsApp</a>
+      &copy; <span id="year"></span> Nizam &bull; <a href="https://whatsapp.com/channel/0029Vb9Elaz6WaKpjDSrZ522" target="_blank" style="color:var(--blue-main);text-decoration:underline">Saluran WhatsApp</a>
     </div>
   </div>
 </footer>
@@ -137,9 +137,9 @@
 <div class="donate-overlay" id="donateModal">
   <div class="donate-modal">
     <button class="donate-close-btn" id="donateClose" aria-label="Tutup"><i class="fa-solid fa-xmark"></i></button>
-    <div class="neo-badge pink"><i class="fa-solid fa-heart" style="color:#ef4444"></i> DUKUNG SERVER</div>
-    <h3>DONASI PENGEMBANG</h3>
-    <p>Bantu jaga server tetap aktif dan cepat via QRIS All Payment.</p>
+    <div class="neo-sticker pink"><i class="fa-solid fa-heart"></i> DUKUNG SERVER</div>
+    <h3 style="font-family:var(--font-display);font-size:1.4rem;font-weight:900;margin:10px 0 4px">DONASI PENGEMBANG</h3>
+    <p style="font-size:0.85rem;font-weight:700;color:#475569;margin-bottom:14px">Bantu kami menjaga server tetap aktif dan cepat via QRIS All Payment.</p>
     
     <div class="donate-img-wrapper">
       <img src="https://files.catbox.moe/z8lepd.jpg" alt="QRIS Donasi" class="donate-qris-img" loading="lazy" />
@@ -150,8 +150,8 @@
         <input type="checkbox" id="dontShowDonate">
         <span>Jangan tampilkan lagi</span>
       </label>
-      <button class="btn-neo btn-neo-primary" id="donateOkBtn" style="width:100%;padding:10px 16px;font-size:0.85rem">
-        <i class="fa-solid fa-check"></i> Sudah Donasi / Nanti Saja
+      <button class="btn-brutal btn-brutal-blue" id="donateOkBtn" style="width:100%;padding:12px 18px;font-size:0.9rem">
+        <i class="fa-solid fa-check"></i> SUDAH DONASI / NANTI SAJA
       </button>
     </div>
   </div>

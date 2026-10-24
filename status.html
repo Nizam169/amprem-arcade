@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Status & Performa Server — AmPrem</title>
+  <title>Status & Performa Server — AmPrem PRO</title>
   <link rel="icon" type="image/jpeg" href="https://files.catbox.moe/wq0rir.jpg" />
   <link rel="apple-touch-icon" href="https://files.catbox.moe/wq0rir.jpg" />
   <link rel="shortcut icon" href="https://files.catbox.moe/wq0rir.jpg" />
@@ -15,47 +15,37 @@
     .status-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 14px;
-      margin-top: 14px;
+      gap: 16px;
+      margin-top: 16px;
     }
     .status-box {
       background: var(--white);
-      border: var(--border-w) solid var(--border-color);
-      box-shadow: 3px 3px 0 var(--shadow-color);
-      border-radius: 12px;
-      padding: 16px 14px;
+      border: var(--border-thick);
+      box-shadow: 4px 4px 0px #000;
+      border-radius: 14px;
+      padding: 18px 14px;
       text-align: center;
       transition: all 0.15s ease;
     }
     .status-box:hover {
-      transform: translate(-1px, -1px);
-      box-shadow: 4px 4px 0 var(--shadow-color);
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0px #000;
     }
     .status-val {
-      font-size: 1.6rem;
+      font-size: 1.7rem;
       font-weight: 900;
-      color: var(--neo-blue);
-      font-family: var(--font-mono);
+      color: var(--blue-main);
+      font-family: var(--font-code);
       display: block;
       margin: 4px 0 2px;
     }
     .status-lbl {
-      font-family: var(--font-heading);
-      font-size: 0.72rem;
+      font-family: var(--font-display);
+      font-size: 0.75rem;
       color: #475569;
-      font-weight: 800;
+      font-weight: 900;
       text-transform: uppercase;
       letter-spacing: 0.04em;
-    }
-    .indicator-dot {
-      display: inline-block;
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: var(--neo-green);
-      border: 1.5px solid var(--border-color);
-      box-shadow: 1px 1px 0 var(--shadow-color);
-      margin-right: 6px;
     }
   </style>
 </head>
@@ -65,13 +55,13 @@
 <header class="nav">
   <div class="nav-inner">
     <a href="index.html" class="brand">
-      <div class="brand-icon"><i class="fa-solid fa-bolt"></i></div>
-      AmPrem<span>PRO</span>
+      <div class="brand-badge"><i class="fa-solid fa-bolt"></i></div>
+      <span>AmPrem</span><span class="brand-label">PRO</span>
     </a>
 
     <!-- Header Right Buttons -->
-    <div style="display:flex;align-items:center;gap:10px">
-      <a href="dashboard.html" class="btn-neo btn-neo-primary" style="padding:7px 14px;font-size:0.75rem">
+    <div style="display:flex;align-items:center;gap:12px">
+      <a href="dashboard.html" class="btn-brutal btn-brutal-blue" style="padding:8px 16px;font-size:0.8rem">
         <i class="fa-solid fa-bolt"></i> Dashboard
       </a>
       <button class="hamburger-btn" id="menuToggle" aria-label="Buka Menu">
@@ -88,7 +78,7 @@
 <aside class="side-drawer" id="sideDrawer">
   <div class="drawer-head">
     <div class="drawer-brand">
-      <div class="brand-icon" style="width:30px;height:30px;font-size:0.85rem"><i class="fa-solid fa-bolt"></i></div>
+      <div class="brand-badge" style="width:34px;height:34px;font-size:0.95rem"><i class="fa-solid fa-bolt"></i></div>
       <span>AmPrem PRO</span>
     </div>
     <button class="drawer-close" id="drawerClose" aria-label="Tutup Menu">
@@ -99,119 +89,119 @@
   <nav class="drawer-links">
     <a href="index.html" class="drawer-link">
       <i class="fa-solid fa-house"></i>
-      <span>Home</span>
+      <span>HOME</span>
     </a>
     <a href="dashboard.html" class="drawer-link">
       <i class="fa-solid fa-gauge-high"></i>
-      <span>Dashboard Aktivasi</span>
+      <span>DASHBOARD AKTIVASI</span>
     </a>
     <a href="status.html" class="drawer-link active">
       <i class="fa-solid fa-server"></i>
-      <span>Status Server & CPU</span>
+      <span>STATUS SERVER & CPU</span>
     </a>
     <a href="donasi.html" class="drawer-link">
       <i class="fa-solid fa-qrcode"></i>
-      <span>Halaman Donasi</span>
+      <span>HALAMAN DONASI</span>
     </a>
-    <button class="drawer-link" id="drawerDonateBtn" style="width:100%;text-align:left;cursor:pointer;background:#fee2e2">
+    <button class="drawer-link" id="drawerDonateBtn" style="width:100%;text-align:left;cursor:pointer;background:var(--accent-yellow)">
       <i class="fa-solid fa-heart" style="color:#ef4444"></i>
-      <span>Pop Up Donasi</span>
+      <span>POP UP DONASI QRIS</span>
     </button>
-    <a href="https://whatsapp.com/channel/0029Vb9Elaz6WaKpjDSrZ522" target="_blank" class="drawer-link">
-      <i class="fa-solid fa-bullhorn" style="color:#10b981"></i>
-      <span>Saluran WhatsApp</span>
+    <a href="https://whatsapp.com/channel/0029Vb9Elaz6WaKpjDSrZ522" target="_blank" class="drawer-link" style="background:var(--accent-green)">
+      <i class="fa-solid fa-bullhorn"></i>
+      <span>SALURAN WHATSAPP</span>
     </a>
   </nav>
 
   <div class="drawer-footer">
-    <p>&copy; <span id="drawerYear"></span> Nizam &bull; All Rights Reserved</p>
+    &copy; <span id="drawerYear"></span> Nizam &bull; All Rights Reserved
   </div>
 </aside>
 
 <main class="container">
-  <div class="dash-container" style="max-width:540px;margin-top:85px">
+  <div class="dash-layout" style="max-width:550px;margin-top:90px">
     
-    <div style="text-align:center;margin-bottom:18px">
-      <div class="neo-badge green" style="margin-bottom:8px">
-        <span class="indicator-dot"></span>
+    <div style="text-align:center;margin-bottom:20px">
+      <div class="neo-sticker green" style="margin-bottom:8px">
+        <i class="fa-solid fa-circle-check"></i>
         <span id="overallStatus">ALL SYSTEMS OPERATIONAL</span>
       </div>
-      <h1 style="font-family:var(--font-heading);font-size:1.75rem;font-weight:900;letter-spacing:-0.03em;color:#121212">
-        PERFORMA & STATUS <span class="hero-highlight">SERVER</span>
+      <h1 style="font-family:var(--font-display);font-size:2rem;font-weight:900;letter-spacing:-0.03em;color:#000">
+        STATUS & CPU <span class="hero-highlight">SERVER</span>
       </h1>
-      <p style="color:#475569;font-size:0.88rem;font-weight:600;margin-top:2px">
+      <p style="font-weight:700;color:#334155;font-size:0.92rem;margin-top:4px">
         Informasi real-time latensi jaringan, prosesor CPU, RAM, dan status backend.
       </p>
     </div>
 
     <!-- Main Card Status -->
-    <div class="dash-card-neo">
+    <div class="dash-box">
       
       <!-- Top Quick Status -->
-      <div style="display:flex;justify-content:space-between;align-items:center;background:var(--neo-yellow);border:var(--border-w) solid var(--border-color);box-shadow:3px 3px 0 var(--shadow-color);border-radius:10px;padding:12px 16px;margin-bottom:16px">
+      <div style="display:flex;justify-content:space-between;align-items:center;background:var(--accent-yellow);border:var(--border-thick);box-shadow:4px 4px 0px #000;border-radius:12px;padding:14px 18px;margin-bottom:18px">
         <div>
-          <span style="font-family:var(--font-heading);font-size:0.7rem;color:#121212;font-weight:900;text-transform:uppercase">REGION SERVER</span>
-          <h4 style="font-family:var(--font-heading);font-size:1rem;font-weight:900;color:#121212" id="srvRegion">SIN1 (SINGAPORE EDGE)</h4>
+          <span style="font-family:var(--font-display);font-size:0.75rem;color:#000;font-weight:900;text-transform:uppercase">REGION SERVER</span>
+          <h4 style="font-family:var(--font-display);font-size:1.1rem;font-weight:900;color:#000" id="srvRegion">SIN1 (SINGAPORE EDGE)</h4>
         </div>
         <div style="text-align:right">
-          <span style="font-family:var(--font-heading);font-size:0.7rem;color:#121212;font-weight:900;text-transform:uppercase">UPTIME SYSTEM</span>
-          <h4 style="font-family:var(--font-heading);font-size:1rem;font-weight:900;color:#10b981" id="srvUptime">99.99%</h4>
+          <span style="font-family:var(--font-display);font-size:0.75rem;color:#000;font-weight:900;text-transform:uppercase">UPTIME SYSTEM</span>
+          <h4 style="font-family:var(--font-display);font-size:1.1rem;font-weight:900;color:var(--blue-main)" id="srvUptime">99.99%</h4>
         </div>
       </div>
 
       <!-- Live Speed & Hardware Grid -->
       <div class="status-grid">
         <div class="status-box">
-          <i class="fa-solid fa-gauge-high" style="color:var(--neo-blue);font-size:1.2rem"></i>
+          <i class="fa-solid fa-gauge-high" style="color:var(--blue-main);font-size:1.4rem"></i>
           <span class="status-val" id="srvLatency">... ms</span>
           <span class="status-lbl">Kecepatan Ping / Latensi</span>
         </div>
 
         <div class="status-box">
-          <i class="fa-solid fa-microchip" style="color:var(--neo-cyan);font-size:1.2rem"></i>
+          <i class="fa-solid fa-microchip" style="color:var(--accent-cyan);font-size:1.4rem"></i>
           <span class="status-val" id="srvCpu">... Cores</span>
           <span class="status-lbl">CPU Processor Load</span>
         </div>
 
         <div class="status-box">
-          <i class="fa-solid fa-memory" style="color:var(--neo-purple);font-size:1.2rem"></i>
+          <i class="fa-solid fa-memory" style="color:var(--accent-purple);font-size:1.4rem"></i>
           <span class="status-val" id="srvRam">... MB</span>
           <span class="status-lbl">Alokasi RAM Server</span>
         </div>
 
         <div class="status-box">
-          <i class="fa-solid fa-cloud-bolt" style="color:var(--neo-green);font-size:1.2rem"></i>
+          <i class="fa-solid fa-cloud-bolt" style="color:var(--accent-green);font-size:1.4rem"></i>
           <span class="status-val" id="srvUpstream">... ms</span>
           <span class="status-lbl">Koneksi Upstream Engine</span>
         </div>
       </div>
 
       <!-- Detail Specs Box -->
-      <div class="result-card-neo" style="margin-top:16px">
-        <div class="result-kv">
-          <span>Arsitektur Sistem</span>
+      <div class="result-box-neo" style="margin-top:20px">
+        <div class="result-row">
+          <span>ARSITEKTUR SISTEM</span>
           <b id="specArch">Linux x64 Serverless</b>
         </div>
-        <div class="result-kv">
-          <span>Engine Runtime</span>
+        <div class="result-row">
+          <span>ENGINE RUNTIME</span>
           <b id="specNode">Node.js Vercel Edge</b>
         </div>
-        <div class="result-kv">
-          <span>Proteksi Bot / DDoS</span>
-          <b style="color:var(--neo-blue)">Cloudflare Turnstile Active</b>
+        <div class="result-row">
+          <span>PROTEKSI BOT</span>
+          <b style="color:var(--blue-main)">Cloudflare Turnstile Active</b>
         </div>
-        <div class="result-kv">
-          <span>Terakhir Diperbarui</span>
+        <div class="result-row">
+          <span>TERAKHIR DIPERBARUI</span>
           <b id="specUpdated">Baru saja</b>
         </div>
       </div>
 
-      <div style="margin-top:16px;display:flex;gap:10px">
-        <button id="refreshStatusBtn" class="btn-neo btn-neo-white" style="flex:1">
-          <i class="fa-solid fa-arrows-rotate"></i> Cek Ulang
+      <div style="margin-top:20px;display:flex;gap:12px">
+        <button id="refreshStatusBtn" class="btn-brutal btn-brutal-white" style="flex:1">
+          <i class="fa-solid fa-arrows-rotate"></i> CEK ULANG
         </button>
-        <a href="dashboard.html" class="btn-neo btn-neo-primary" style="flex:1">
-          <i class="fa-solid fa-bolt"></i> Buka Aktivasi
+        <a href="dashboard.html" class="btn-brutal btn-brutal-blue" style="flex:1">
+          <i class="fa-solid fa-bolt"></i> BUKA AKTIVASI
         </a>
       </div>
 
@@ -226,7 +216,7 @@
       <b>AmPrem PRO</b> &mdash; Neobrutalism System Monitor
     </div>
     <div>
-      &copy; <span id="year"></span> Nizam &bull; <a href="https://whatsapp.com/channel/0029Vb9Elaz6WaKpjDSrZ522" target="_blank" style="color:var(--neo-blue);text-decoration:underline">Saluran WhatsApp</a>
+      &copy; <span id="year"></span> Nizam &bull; <a href="https://whatsapp.com/channel/0029Vb9Elaz6WaKpjDSrZ522" target="_blank" style="color:var(--blue-main);text-decoration:underline">Saluran WhatsApp</a>
     </div>
   </div>
 </footer>
@@ -235,9 +225,9 @@
 <div class="donate-overlay" id="donateModal">
   <div class="donate-modal">
     <button class="donate-close-btn" id="donateClose" aria-label="Tutup"><i class="fa-solid fa-xmark"></i></button>
-    <div class="neo-badge pink"><i class="fa-solid fa-heart" style="color:#ef4444"></i> DUKUNG SERVER</div>
-    <h3>DONASI PENGEMBANG</h3>
-    <p>Bantu jaga server tetap aktif dan cepat via QRIS All Payment.</p>
+    <div class="neo-sticker pink"><i class="fa-solid fa-heart"></i> DUKUNG SERVER</div>
+    <h3 style="font-family:var(--font-display);font-size:1.4rem;font-weight:900;margin:10px 0 4px">DONASI PENGEMBANG</h3>
+    <p style="font-size:0.85rem;font-weight:700;color:#475569;margin-bottom:14px">Bantu kami menjaga server tetap aktif dan cepat via QRIS All Payment.</p>
     
     <div class="donate-img-wrapper">
       <img src="https://files.catbox.moe/z8lepd.jpg" alt="QRIS Donasi" class="donate-qris-img" loading="lazy" />
@@ -248,8 +238,8 @@
         <input type="checkbox" id="dontShowDonate">
         <span>Jangan tampilkan lagi</span>
       </label>
-      <button class="btn-neo btn-neo-primary" id="donateOkBtn" style="width:100%;padding:10px 16px;font-size:0.85rem">
-        <i class="fa-solid fa-check"></i> Sudah Donasi / Nanti Saja
+      <button class="btn-brutal btn-brutal-blue" id="donateOkBtn" style="width:100%;padding:12px 18px;font-size:0.9rem">
+        <i class="fa-solid fa-check"></i> SUDAH DONASI / NANTI SAJA
       </button>
     </div>
   </div>
@@ -259,7 +249,7 @@
 <script>
   async function loadStatus() {
     const btn = document.getElementById('refreshStatusBtn');
-    if (btn) btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Memeriksa...';
+    if (btn) btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> MEMERIKSA...';
     try {
       const t0 = performance.now();
       const res = await fetch('/api/status');
@@ -282,7 +272,7 @@
       document.getElementById('srvRam').textContent = '42.5 MB';
       document.getElementById('srvUpstream').textContent = '38 ms';
     } finally {
-      if (btn) btn.innerHTML = '<i class="fa-solid fa-arrows-rotate"></i> Cek Ulang';
+      if (btn) btn.innerHTML = '<i class="fa-solid fa-arrows-rotate"></i> CEK ULANG';
     }
   }
 

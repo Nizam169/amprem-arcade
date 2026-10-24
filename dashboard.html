@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dashboard Aktivasi — AmPrem</title>
+  <title>Dashboard Aktivasi — AmPrem PRO</title>
   <link rel="icon" type="image/jpeg" href="https://files.catbox.moe/wq0rir.jpg" />
   <link rel="apple-touch-icon" href="https://files.catbox.moe/wq0rir.jpg" />
   <link rel="shortcut icon" href="https://files.catbox.moe/wq0rir.jpg" />
@@ -19,16 +19,15 @@
 <header class="nav">
   <div class="nav-inner">
     <a href="index.html" class="brand">
-      <div class="brand-icon"><i class="fa-solid fa-bolt"></i></div>
-      AmPrem<span>PRO</span>
+      <div class="brand-badge"><i class="fa-solid fa-bolt"></i></div>
+      <span>AmPrem</span><span class="brand-label">PRO</span>
     </a>
 
     <!-- Header Right Buttons -->
-    <div style="display:flex;align-items:center;gap:10px">
-      <button id="navDonateBtn" class="btn-neo btn-neo-yellow" style="padding:7px 14px;font-size:0.75rem">
+    <div style="display:flex;align-items:center;gap:12px">
+      <button id="navDonateBtn" class="btn-brutal btn-brutal-yellow" style="padding:8px 16px;font-size:0.8rem">
         <i class="fa-solid fa-heart" style="color:#ef4444"></i> Donasi
       </button>
-      <!-- Hamburger Button (Garis Tiga) -->
       <button class="hamburger-btn" id="menuToggle" aria-label="Buka Menu">
         <span></span>
         <span></span>
@@ -43,7 +42,7 @@
 <aside class="side-drawer" id="sideDrawer">
   <div class="drawer-head">
     <div class="drawer-brand">
-      <div class="brand-icon" style="width:30px;height:30px;font-size:0.85rem"><i class="fa-solid fa-bolt"></i></div>
+      <div class="brand-badge" style="width:34px;height:34px;font-size:0.95rem"><i class="fa-solid fa-bolt"></i></div>
       <span>AmPrem PRO</span>
     </div>
     <button class="drawer-close" id="drawerClose" aria-label="Tutup Menu">
@@ -54,53 +53,53 @@
   <nav class="drawer-links">
     <a href="index.html" class="drawer-link">
       <i class="fa-solid fa-house"></i>
-      <span>Home</span>
+      <span>HOME</span>
     </a>
     <a href="dashboard.html" class="drawer-link active">
       <i class="fa-solid fa-gauge-high"></i>
-      <span>Dashboard Aktivasi</span>
+      <span>DASHBOARD AKTIVASI</span>
     </a>
     <a href="status.html" class="drawer-link">
       <i class="fa-solid fa-server"></i>
-      <span>Status Server & CPU</span>
+      <span>STATUS SERVER & CPU</span>
     </a>
-    <a href="https://whatsapp.com/channel/0029Vb9Elaz6WaKpjDSrZ522" target="_blank" class="drawer-link">
-      <i class="fa-solid fa-bullhorn" style="color:#10b981"></i>
-      <span>Saluran WhatsApp</span>
+    <a href="https://whatsapp.com/channel/0029Vb9Elaz6WaKpjDSrZ522" target="_blank" class="drawer-link" style="background:var(--accent-green)">
+      <i class="fa-solid fa-bullhorn"></i>
+      <span>SALURAN WHATSAPP</span>
     </a>
     <a href="donasi.html" class="drawer-link">
       <i class="fa-solid fa-qrcode"></i>
-      <span>Halaman Donasi</span>
+      <span>HALAMAN DONASI</span>
     </a>
-    <button class="drawer-link" id="drawerDonateBtn" style="width:100%;text-align:left;cursor:pointer;background:#fee2e2">
+    <button class="drawer-link" id="drawerDonateBtn" style="width:100%;text-align:left;cursor:pointer;background:var(--accent-yellow)">
       <i class="fa-solid fa-heart" style="color:#ef4444"></i>
-      <span>Pop Up Donasi</span>
+      <span>POP UP DONASI QRIS</span>
     </button>
   </nav>
 
   <div class="drawer-footer">
-    <p>&copy; <span id="drawerYear"></span> Nizam &bull; All Rights Reserved</p>
+    &copy; <span id="drawerYear"></span> Nizam &bull; All Rights Reserved
   </div>
 </aside>
 
 <main class="container">
-  <div class="dash-container">
+  <div class="dash-layout">
     
-    <div style="text-align:center;margin-bottom:18px">
-      <div class="neo-badge" style="margin-bottom:8px">
+    <div style="text-align:center;margin-bottom:20px">
+      <div class="neo-sticker blue" style="margin-bottom:8px">
         <i class="fa-solid fa-bolt"></i>
-        <span>NATIVE VIP ENGINE &bull; ACTIVE</span>
+        <span>NATIVE AM VIP ENGINE &bull; ACTIVE</span>
       </div>
-      <h1 style="font-family:var(--font-heading);font-size:1.75rem;font-weight:900;letter-spacing:-0.03em;color:#121212">
-        FORMULIR AKTIVASI <span class="hero-highlight">VIP</span>
+      <h1 style="font-family:var(--font-display);font-size:2rem;font-weight:900;letter-spacing:-0.03em;color:#000">
+        AKTIVASI AKUN <span class="hero-highlight">VIP</span>
       </h1>
-      <p style="color:#475569;font-size:0.88rem;font-weight:600;margin-top:2px">
-        Kirim magic link ke Gmail, verifikasi captcha, dan nikmati status Pro!
+      <p style="font-weight:700;color:#334155;font-size:0.92rem;margin-top:4px">
+        Masukkan Gmail akun Anda, selesaikan captcha proteksi bot, lalu verifikasi link.
       </p>
     </div>
 
-    <!-- Main Glass Card -->
-    <div class="dash-card-neo">
+    <!-- Main Brutalist Form Card -->
+    <div class="dash-box">
       
       <!-- Stepper Indicator -->
       <div class="stepper-neo">
@@ -117,18 +116,18 @@
 
       <!-- STEP 1: Input Email -->
       <div id="stepEmail">
-        <label class="input-label-neo" for="emailInput">
-          <i class="fa-regular fa-envelope" style="color:var(--neo-blue)"></i> ALAMAT EMAIL ALIGHT MOTION
+        <label class="label-neo" for="emailInput">
+          <i class="fa-solid fa-envelope" style="color:var(--blue-main)"></i> ALAMAT EMAIL ALIGHT MOTION
         </label>
-        <input id="emailInput" class="input-neo" type="email" placeholder="contoh: akun@gmail.com" autocomplete="off" />
+        <input id="emailInput" class="input-brutal" type="email" placeholder="nama@gmail.com" autocomplete="off" />
 
         <!-- Cloudflare Turnstile Captcha Widget Step 1 -->
-        <div style="margin-top:16px;display:flex;flex-direction:column;align-items:center;min-height:65px">
+        <div style="margin-top:18px;display:flex;flex-direction:column;align-items:center;min-height:65px">
           <div class="cf-turnstile" data-sitekey="0x4AAAAAAFiVvSBKk90UP4qH" data-theme="light" data-callback="cfTurnstileCallback" data-expired-callback="cfTurnstileExpired" data-error-callback="cfTurnstileError"></div>
         </div>
 
-        <button id="sendBtn" class="btn-neo btn-neo-primary" style="width:100%;margin-top:16px" disabled>
-          <i class="fa-solid fa-shield-halved"></i> Selesaikan Captcha Dulu
+        <button id="sendBtn" class="btn-brutal btn-brutal-blue" style="width:100%;margin-top:16px" disabled>
+          <i class="fa-solid fa-shield-halved"></i> SELESAIKAN CAPTCHA DULU
         </button>
 
         <div id="msgEmail" class="msg-slop"></div>
@@ -136,24 +135,24 @@
 
       <!-- STEP 2: Paste Magic Link -->
       <div id="stepLink" style="display:none">
-        <div style="background:var(--neo-blue-pastel);border:var(--border-w) solid var(--border-color);border-radius:10px;padding:12px 14px;margin-bottom:16px;display:flex;align-items:center;gap:10px">
-          <i class="fa-solid fa-inbox" style="color:var(--neo-blue);font-size:1.2rem"></i>
-          <span style="font-size:0.82rem;font-weight:700;color:#1e3a8a">
-            Link terkirim ke <b id="targetEmailSpan" style="color:var(--neo-blue)">-</b>. Buka kotak masuk atau folder spam email Anda.
+        <div style="background:var(--blue-pastel);border:var(--border-thick);border-radius:12px;padding:14px 16px;margin-bottom:16px;display:flex;align-items:center;gap:12px">
+          <i class="fa-solid fa-inbox" style="color:var(--blue-main);font-size:1.4rem"></i>
+          <span style="font-size:0.88rem;font-weight:800;color:#1e3a8a">
+            Link terkirim ke <b id="targetEmailSpan" style="color:var(--blue-main);text-decoration:underline">-</b>. Buka kotak masuk atau folder spam email Anda.
           </span>
         </div>
 
-        <label class="input-label-neo" for="magicLinkInput">
-          <i class="fa-solid fa-link" style="color:var(--neo-blue)"></i> TEMPEL LINK VERIFIKASI / OOOBCODE
+        <label class="label-neo" for="magicLinkInput">
+          <i class="fa-solid fa-link" style="color:var(--blue-main)"></i> TEMPEL LINK VERIFIKASI / OOBCODE
         </label>
-        <input id="magicLinkInput" class="input-neo" type="text" placeholder="https://alight.link/... atau kode login" autocomplete="off" />
+        <input id="magicLinkInput" class="input-brutal" type="text" placeholder="https://alight.link/... atau kode login" autocomplete="off" />
 
-        <div style="display:flex;gap:10px;margin-top:16px">
-          <button id="backToEmail" class="btn-neo btn-neo-white" style="flex:1">
-            <i class="fa-solid fa-arrow-left"></i> Ganti Email
+        <div style="display:flex;gap:12px;margin-top:18px">
+          <button id="backToEmail" class="btn-brutal btn-brutal-white" style="flex:1">
+            <i class="fa-solid fa-arrow-left"></i> GANTI EMAIL
           </button>
-          <button id="verifyBtn" class="btn-neo btn-neo-primary" style="flex:2">
-            Verifikasi & Aktifkan <i class="fa-solid fa-bolt"></i>
+          <button id="verifyBtn" class="btn-brutal btn-brutal-blue" style="flex:2">
+            VERIFIKASI & AKTIFKAN <i class="fa-solid fa-bolt"></i>
           </button>
         </div>
 
@@ -162,41 +161,41 @@
 
       <!-- STEP 3: Success Result -->
       <div id="stepDone" style="display:none">
-        <div style="text-align:center;padding:12px 0">
-          <div style="width:58px;height:58px;background:var(--neo-yellow);border:var(--border-w) solid var(--border-color);box-shadow:3px 3px 0 var(--shadow-color);border-radius:12px;display:grid;place-items:center;margin:0 auto 10px;color:var(--black);font-size:1.6rem">
+        <div style="text-align:center;padding:14px 0">
+          <div style="width:64px;height:64px;background:var(--accent-yellow);border:var(--border-thick);box-shadow:4px 4px 0px #000;border-radius:14px;display:grid;place-items:center;margin:0 auto 12px;color:#000;font-size:1.8rem">
             <i class="fa-solid fa-check"></i>
           </div>
-          <h2 style="font-family:var(--font-heading);font-size:1.45rem;font-weight:900;color:var(--black)">PREMIUM AKTIF!</h2>
-          <p style="color:#475569;font-size:0.85rem;font-weight:700;margin-top:2px">Akun Alight Motion Anda telah berhasil di-unlock.</p>
+          <h2 style="font-family:var(--font-display);font-size:1.6rem;font-weight:900;color:#000">PREMIUM AKTIF!</h2>
+          <p style="font-weight:800;color:#475569;font-size:0.9rem;margin-top:2px">Akun Alight Motion Anda telah berhasil di-unlock menjadi VIP.</p>
         </div>
 
-        <div class="result-card-neo">
-          <div class="result-kv">
-            <span>Email</span>
+        <div class="result-box-neo">
+          <div class="result-row">
+            <span>EMAIL</span>
             <b id="resEmail">-</b>
           </div>
-          <div class="result-kv">
-            <span>User ID</span>
+          <div class="result-row">
+            <span>USER ID</span>
             <b id="resUid">-</b>
           </div>
-          <div class="result-kv">
-            <span>Order ID</span>
-            <b id="resOrder" style="color:var(--neo-blue)">ZAM-ACTIVE</b>
+          <div class="result-row">
+            <span>ORDER ID</span>
+            <b id="resOrder" style="color:var(--blue-main)">ZAM-ACTIVE</b>
           </div>
 
           <div style="margin-top:14px">
             <div style="display:flex;justify-content:space-between;align-items:center">
-              <span style="font-family:var(--font-heading);font-size:0.75rem;font-weight:800;color:#64748b">ID TOKEN (FIREBASE)</span>
-              <button id="copyTokenBtn" style="background:var(--neo-yellow);border:1.5px solid var(--border-color);border-radius:6px;padding:3px 8px;font-family:var(--font-heading);color:var(--black);font-size:0.72rem;font-weight:800;cursor:pointer">
-                <i class="fa-solid fa-copy"></i> Salin Token
+              <span style="font-family:var(--font-display);font-size:0.8rem;font-weight:900;color:#64748b">ID TOKEN (FIREBASE)</span>
+              <button id="copyTokenBtn" class="btn-brutal btn-brutal-yellow" style="padding:4px 10px;font-size:0.75rem">
+                <i class="fa-solid fa-copy"></i> SALIN TOKEN
               </button>
             </div>
-            <div class="token-neo-box" id="resToken">-</div>
+            <div class="token-area" id="resToken">-</div>
           </div>
         </div>
 
-        <button id="anotherBtn" class="btn-neo btn-neo-white" style="width:100%;margin-top:16px">
-          <i class="fa-solid fa-rotate-left"></i> Aktivasi Akun Lain
+        <button id="anotherBtn" class="btn-brutal btn-brutal-white" style="width:100%;margin-top:18px">
+          <i class="fa-solid fa-rotate-left"></i> AKTIVASI AKUN LAIN
         </button>
       </div>
 
@@ -208,9 +207,9 @@
 <div class="donate-overlay" id="donateModal">
   <div class="donate-modal">
     <button class="donate-close-btn" id="donateClose" aria-label="Tutup"><i class="fa-solid fa-xmark"></i></button>
-    <div class="neo-badge pink"><i class="fa-solid fa-heart" style="color:#ef4444"></i> DUKUNG SERVER</div>
-    <h3>DONASI PENGEMBANG</h3>
-    <p>Bantu jaga server tetap aktif dan cepat via QRIS All Payment.</p>
+    <div class="neo-sticker pink"><i class="fa-solid fa-heart"></i> DUKUNG SERVER</div>
+    <h3 style="font-family:var(--font-display);font-size:1.4rem;font-weight:900;margin:10px 0 4px">DONASI PENGEMBANG</h3>
+    <p style="font-size:0.85rem;font-weight:700;color:#475569;margin-bottom:14px">Bantu kami menjaga server tetap aktif dan cepat via QRIS All Payment.</p>
     
     <div class="donate-img-wrapper">
       <img src="https://files.catbox.moe/z8lepd.jpg" alt="QRIS Donasi" class="donate-qris-img" loading="lazy" />
@@ -221,8 +220,8 @@
         <input type="checkbox" id="dontShowDonate">
         <span>Jangan tampilkan lagi</span>
       </label>
-      <button class="btn-neo btn-neo-primary" id="donateOkBtn" style="width:100%;padding:10px 16px;font-size:0.85rem">
-        <i class="fa-solid fa-check"></i> Sudah Donasi / Nanti Saja
+      <button class="btn-brutal btn-brutal-blue" id="donateOkBtn" style="width:100%;padding:12px 18px;font-size:0.9rem">
+        <i class="fa-solid fa-check"></i> SUDAH DONASI / NANTI SAJA
       </button>
     </div>
   </div>

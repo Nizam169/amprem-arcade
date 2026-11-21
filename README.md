@@ -1,5 +1,7 @@
 # AmPrem ARCADE — Alight Motion Premium Toolkit
-Putih-biru muda + 1 Stage + Foto 3D 16:9 miring — Vercel Ready
+Monokrom tinta dan kertas: kanvas hitam, lembar putih untuk formulir, serif editorial. Vercel Ready.
+
+Alur: kirim magic link ke email → tempel tautan verifikasi → premium aktif.
 
 Deploy:
 ```bash

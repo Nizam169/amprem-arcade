@@ -3,78 +3,34 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Status & Performa Server — AmPrem</title>
-  <link rel="icon" type="image/jpeg" href="https://files.catbox.moe/wq0rir.jpg" />
-  <link rel="apple-touch-icon" href="https://files.catbox.moe/wq0rir.jpg" />
-  <link rel="shortcut icon" href="https://files.catbox.moe/wq0rir.jpg" />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-  <link rel="stylesheet" href="style.css?v=2.1.0" />
-  <style>
-    .status-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 14px;
-      margin-top: 14px;
-    }
-    .status-box {
-      background: var(--white);
-      border: var(--border-thick);
-      border-radius: var(--radius-md);
-      box-shadow: var(--shadow-sm);
-      padding: 16px 14px;
-      text-align: center;
-      transition: all 0.15s ease;
-    }
-    .status-box:hover {
-      transform: translate(-2px, -2px);
-      box-shadow: var(--shadow-md);
-      background: var(--accent-yellow);
-    }
-    .status-val {
-      font-size: 1.6rem;
-      font-weight: 900;
-      color: var(--black);
-      font-family: 'JetBrains Mono', monospace;
-      display: block;
-      margin: 4px 0 2px;
-    }
-    .status-lbl {
-      font-size: 0.72rem;
-      color: var(--text-muted);
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-    }
-    .indicator-dot {
-      display: inline-block;
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: var(--accent-green);
-      border: 1.5px solid var(--black);
-      margin-right: 6px;
-    }
-  </style>
+  <title>Status Server | AmPrem</title>
+  <meta name="description" content="Latensi, core CPU, heap memori, dan status backend AmPrem, diperbarui tiap sepuluh detik." />
+  <link rel="icon" type="image/jpeg" href="assets/logo.jpg" />
+  <link rel="apple-touch-icon" href="assets/logo.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" />
+  <link rel="stylesheet" href="style.css?v=2.3.0" />
 </head>
 <body>
-<div class="bg-pattern"></div>
 
-<!-- Top Navigation -->
 <header class="nav">
-  <div class="nav-inner">
-    <a href="index.html" class="brand">
-      <div class="brand-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
-      AmPrem<span>.AI</span>
+  <div class="container nav-inner">
+    <a href="index.html" class="brand" aria-label="AmPrem, beranda">
+      <span class="brand-mark" aria-hidden="true">A</span>
+      <span>AmPrem<span class="brand-suffix">.AI</span></span>
     </a>
 
-    <!-- Header Right Buttons -->
-    <div style="display:flex;align-items:center;gap:10px">
-      <a href="dashboard.html" class="btn-slop btn-slop-primary" style="padding:8px 14px;font-size:0.75rem">
-        <i class="fa-solid fa-bolt"></i> Dashboard
-      </a>
-      <button class="hamburger-btn" id="menuToggle" aria-label="Buka Menu">
+    <nav class="nav-links" aria-label="Navigasi utama">
+      <a href="index.html" class="nav-link">Beranda</a>
+      <a href="dashboard.html" class="nav-link">Aktivasi</a>
+      <a href="status.html" class="nav-link" aria-current="page">Status</a>
+      <a href="donasi.html" class="nav-link">Donasi</a>
+    </nav>
+
+    <div class="nav-actions">
+      <a href="dashboard.html" class="btn-slop btn-slop-primary nav-cta">Kirim magic link</a>
+      <button class="hamburger-btn" id="menuToggle" type="button" aria-label="Buka menu" aria-controls="sideDrawer">
         <span></span>
         <span></span>
         <span></span>
@@ -83,206 +39,182 @@
   </div>
 </header>
 
-<!-- Slide-Out Menu Drawer -->
 <div class="menu-backdrop" id="menuBackdrop"></div>
-<aside class="side-drawer" id="sideDrawer">
+<aside class="side-drawer" id="sideDrawer" aria-label="Menu" aria-hidden="true" inert>
   <div class="drawer-head">
     <div class="drawer-brand">
-      <div class="brand-icon" style="width:30px;height:30px;font-size:0.85rem"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+      <span class="brand-mark" aria-hidden="true">A</span>
       <span>AmPrem.AI</span>
     </div>
-    <button class="drawer-close" id="drawerClose" aria-label="Tutup Menu">
-      <i class="fa-solid fa-xmark"></i>
+    <button class="drawer-close" id="drawerClose" type="button" aria-label="Tutup menu">
+      <span aria-hidden="true">&times;</span>
     </button>
   </div>
 
-  <nav class="drawer-links">
-    <a href="index.html" class="drawer-link">
-      <i class="fa-solid fa-house"></i>
-      <span>Home</span>
-    </a>
-    <a href="dashboard.html" class="drawer-link">
-      <i class="fa-solid fa-gauge-high"></i>
-      <span>Dashboard Aktivasi</span>
-    </a>
-    <a href="status.html" class="drawer-link active" style="background:#eff6ff;color:#2563eb;border-color:#bfdbfe">
-      <i class="fa-solid fa-server" style="color:#2563eb"></i>
-      <span>Status Server & CPU</span>
-    </a>
-    <a href="donasi.html" class="drawer-link" style="background:#fef2f2;color:#dc2626;border-color:#fecaca">
-      <i class="fa-solid fa-qrcode" style="color:#dc2626"></i>
-      <span>Halaman Donasi</span>
-    </a>
-    <button class="drawer-link" id="drawerDonateBtn" style="width:100%;text-align:left;background:#fff1f2;color:#e11d48;border-color:#fecdd3;cursor:pointer">
-      <i class="fa-solid fa-heart" style="color:#e11d48"></i>
-      <span>Pop Up Donasi</span>
-    </button>
-    <a href="https://whatsapp.com/channel/0029Vb9Elaz6WaKpjDSrZ522" target="_blank" class="drawer-link" style="background:#ecfdf5;color:#059669;border-color:#a7f3d0" rel="noopener noreferrer">
-      <i class="fa-solid fa-bullhorn" style="color:#059669"></i>
-      <span>Saluran WhatsApp</span>
-    </a>
+  <nav class="drawer-links" aria-label="Menu utama">
+    <a href="index.html" class="drawer-link"><span>Beranda</span></a>
+    <a href="dashboard.html" class="drawer-link"><span>Aktivasi premium</span></a>
+    <a href="status.html" class="drawer-link active" aria-current="page"><span>Status server</span></a>
+    <a href="donasi.html" class="drawer-link"><span>Donasi</span></a>
+    <a href="https://whatsapp.com/channel/0029Vb9Elaz6WaKpjDSrZ522" target="_blank" class="drawer-link" rel="noopener noreferrer"><span>Saluran WhatsApp</span></a>
+    <button class="drawer-link" id="drawerDonateBtn" type="button"><span>QRIS donasi</span></button>
   </nav>
 
   <div class="drawer-footer">
-    <p>&copy; <span id="drawerYear"></span> Nizam &bull; All Rights Reserved</p>
+    <p>&copy; <span id="drawerYear"></span> Nizam</p>
   </div>
 </aside>
 
 <main class="container">
-  <div class="dash-container" style="max-width:540px;margin-top:85px">
-    
-    <div style="text-align:center;margin-bottom:18px">
-      <div class="ai-pill" style="margin-bottom:8px">
-        <span class="indicator-dot"></span>
-        <span id="overallStatus">All Systems Operational</span>
-      </div>
-      <h1 style="font-size:1.75rem;font-weight:900;letter-spacing:-0.03em;color:#0f172a">
-        Status & Performa <span class="hero-gradient-text">Server</span>
-      </h1>
-      <p style="color:#64748b;font-size:0.85rem;margin-top:2px">
-        Informasi real-time latensi jaringan, prosesor CPU, RAM, dan status backend.
+  <div class="dash-container">
+    <div class="dash-head">
+      <p class="live-line" data-state="up">
+        <span class="indicator-dot" aria-hidden="true"></span>
+        <span id="overallStatus" aria-live="polite">Pemantauan langsung</span>
       </p>
+      <h1 style="margin-top:12px">Status dan performa <em>server</em>.</h1>
+      <p class="dash-lead">Angka di bawah diambil dari fungsi <code>/api/status</code> dan diukur ulang tiap sepuluh detik.</p>
     </div>
 
-    <!-- Main Card Status -->
-    <div class="dash-card-slop">
-      
-      <!-- Top Quick Status -->
-      <div style="display:flex;justify-content:space-between;align-items:center;background:#eff6ff;border:1px solid #bfdbfe;border-radius:14px;padding:12px 16px;margin-bottom:16px">
+    <div class="sheet dash-card-slop">
+      <div class="status-strip">
         <div>
-          <span style="font-size:0.7rem;color:#64748b;font-weight:700;text-transform:uppercase">LOKASI EDGE REGION</span>
-          <h4 style="font-size:0.95rem;font-weight:800;color:#1e3a8a" id="srvRegion">SIN1 (Singapore Edge)</h4>
+          <span class="strip-label">Edge region</span>
+          <strong id="srvRegion">-</strong>
         </div>
-        <div style="text-align:right">
-          <span style="font-size:0.7rem;color:#64748b;font-weight:700;text-transform:uppercase">UPTIME SERVER</span>
-          <h4 style="font-size:0.95rem;font-weight:800;color:#10b981" id="srvUptime">99.99%</h4>
+        <div>
+          <span class="strip-label">Sumber data</span>
+          <strong>/api/status</strong>
         </div>
       </div>
 
-      <!-- Live Speed & Hardware Grid -->
       <div class="status-grid">
         <div class="status-box">
-          <i class="fa-solid fa-gauge-high" style="color:#2563eb;font-size:1.2rem"></i>
           <span class="status-val" id="srvLatency">... ms</span>
-          <span class="status-lbl">Kecepatan Ping / Latensi</span>
+          <span class="status-lbl">Ping dari browser</span>
         </div>
-
         <div class="status-box">
-          <i class="fa-solid fa-microchip" style="color:#06b6d4;font-size:1.2rem"></i>
-          <span class="status-val" id="srvCpu">... Cores</span>
-          <span class="status-lbl">CPU Processor Load</span>
+          <span class="status-val" id="srvCpu">... core</span>
+          <span class="status-lbl">Core CPU terdeteksi</span>
         </div>
-
         <div class="status-box">
-          <i class="fa-solid fa-memory" style="color:#8b5cf6;font-size:1.2rem"></i>
           <span class="status-val" id="srvRam">... MB</span>
-          <span class="status-lbl">Alokasi RAM Server</span>
+          <span class="status-lbl">Heap memori terpakai</span>
         </div>
-
         <div class="status-box">
-          <i class="fa-solid fa-cloud-bolt" style="color:#10b981;font-size:1.2rem"></i>
           <span class="status-val" id="srvUpstream">... ms</span>
-          <span class="status-lbl">Koneksi Upstream Engine</span>
+          <span class="status-lbl">Latensi upstream</span>
         </div>
       </div>
 
-      <!-- Detail Specs Box -->
-      <div class="result-card-slop" style="margin-top:16px">
+      <div class="result-card-slop spec-list">
         <div class="result-kv">
-          <span>Arsitektur Sistem</span>
-          <b id="specArch">Linux x64 Serverless</b>
+          <span>Arsitektur</span>
+          <b id="specArch">-</b>
         </div>
         <div class="result-kv">
-          <span>Engine Runtime</span>
-          <b id="specNode">Node.js Vercel Edge</b>
+          <span>Runtime</span>
+          <b id="specNode">-</b>
         </div>
         <div class="result-kv">
-          <span>Proteksi Bot / DDoS</span>
-          <b style="color:#10b981">Cloudflare Turnstile Active</b>
+          <span>Proteksi bot</span>
+          <b>Cloudflare Turnstile</b>
         </div>
         <div class="result-kv">
-          <span>Terakhir Diperbarui</span>
-          <b id="specUpdated">Baru saja</b>
+          <span>Diperbarui</span>
+          <b id="specUpdated">-</b>
         </div>
       </div>
 
-      <div style="margin-top:16px;display:flex;gap:10px">
-        <button id="refreshStatusBtn" class="btn-slop btn-slop-white" style="flex:1">
-          <i class="fa-solid fa-arrows-rotate"></i> Cek Ulang
-        </button>
-        <a href="dashboard.html" class="btn-slop btn-slop-primary" style="flex:1">
-          <i class="fa-solid fa-bolt"></i> Buka Aktivasi
-        </a>
+      <div class="btn-row">
+        <button id="refreshStatusBtn" class="btn-slop btn-slop-white" type="button">Cek ulang</button>
+        <a href="dashboard.html" class="btn-slop btn-slop-primary">Buka aktivasi</a>
       </div>
-
     </div>
   </div>
 </main>
 
-<!-- Footer -->
 <footer class="footer-slop">
   <div class="container footer-inner-slop">
-    <div>
-      <b>AmPrem.AI</b> &mdash; System Monitor
+    <div class="footer-brand">
+      <span class="brand-mark brand-mark--sm" aria-hidden="true">A</span>
+      <span>AmPrem.AI</span>
     </div>
-    <div>
-      &copy; <span id="year"></span> Nizam &bull; <a href="https://whatsapp.com/channel/0029Vb9Elaz6WaKpjDSrZ522" target="_blank" style="color:#059669;font-weight:700" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp"></i> Saluran WA</a>
-    </div>
+    <nav class="footer-links" aria-label="Tautan footer">
+      <a href="dashboard.html">Aktivasi</a>
+      <a href="status.html" aria-current="page">Status server</a>
+      <a href="donasi.html">Donasi</a>
+      <a href="https://whatsapp.com/channel/0029Vb9Elaz6WaKpjDSrZ522" target="_blank" rel="noopener noreferrer">Saluran WhatsApp</a>
+    </nav>
+    <p class="footer-note">&copy; <span id="year"></span> Nizam. Situs ini tidak berafiliasi dengan Alight Creative, Inc.</p>
   </div>
 </footer>
 
-<!-- Donation Popup Modal -->
-<div class="donate-overlay" id="donateModal">
+<div class="donate-overlay" id="donateModal" role="dialog" aria-modal="true" aria-labelledby="donateTitle">
   <div class="donate-modal">
-    <button class="donate-close-btn" id="donateClose" aria-label="Tutup"><i class="fa-solid fa-xmark"></i></button>
-    <div class="donate-badge"><i class="fa-solid fa-heart" style="color:#ef4444"></i> DUKUNG SERVER</div>
-    <h3>Donasi Pengembang</h3>
-    <p>Bantu jaga server tetap aktif dan gratis untuk semua orang via QRIS.</p>
-    
+    <button class="donate-close-btn" id="donateClose" aria-label="Tutup" type="button"><span aria-hidden="true">&times;</span></button>
+    <div class="donate-badge">Dukungan server</div>
+    <h3 id="donateTitle">Donasi pengembang</h3>
+    <p>Bantu jaga server tetap aktif dan gratis lewat QRIS.</p>
+
     <div class="donate-img-wrapper">
-      <img src="https://files.catbox.moe/z8lepd.jpg" alt="QRIS Donasi" class="donate-qris-img" loading="lazy" />
+      <img src="https://files.catbox.moe/z8lepd.jpg" alt="Kode QRIS untuk donasi" class="donate-qris-img" width="1762" height="2480" loading="lazy" decoding="async" />
     </div>
 
     <div class="donate-bottom-opts">
       <label class="dont-show-label">
-        <input type="checkbox" id="dontShowDonate">
+        <input type="checkbox" id="dontShowDonate" />
         <span>Jangan tampilkan lagi</span>
       </label>
-      <button class="btn-slop btn-slop-primary" id="donateOkBtn" style="width:100%;padding:10px 16px;font-size:0.82rem">
-        <i class="fa-solid fa-check"></i> Sudah Donasi / Nanti Saja
-      </button>
+      <button class="btn-slop btn-slop-primary" id="donateOkBtn" type="button">Tutup</button>
     </div>
   </div>
 </div>
 
-<script src="script.js?v=2.2.0"></script>
+<script src="script.js?v=2.3.0"></script>
 <script>
+  const setText = (id, value) => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = value;
+  };
+
   async function loadStatus() {
     const btn = document.getElementById('refreshStatusBtn');
-    if (btn) btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Memeriksa...';
+    const liveLine = document.querySelector('.live-line');
+
+    if (btn) {
+      btn.disabled = true;
+      btn.textContent = 'Memeriksa...';
+    }
+
     try {
       const t0 = performance.now();
       const res = await fetch('/api/status');
       const pingClient = Math.round(performance.now() - t0);
       const data = await res.json();
-      
-      if (data.success) {
-        document.getElementById('srvLatency').textContent = pingClient + ' ms';
-        document.getElementById('srvCpu').textContent = (data.resources?.cpuCores || 2) + ' vCPU';
-        document.getElementById('srvRam').textContent = (data.resources?.heapUsedMb || 45) + ' MB';
-        document.getElementById('srvUpstream').textContent = (data.performance?.upstreamLatencyMs || 35) + ' ms';
-        document.getElementById('srvRegion').textContent = (data.server?.region || 'SIN1').toUpperCase();
-        document.getElementById('specArch').textContent = (data.server?.platform || 'linux') + ' ' + (data.server?.arch || 'x64');
-        document.getElementById('specNode').textContent = 'Node.js ' + (data.server?.nodeVersion || 'v20');
-        document.getElementById('specUpdated').textContent = new Date().toLocaleTimeString('id-ID');
-      }
-    } catch (e) {
-      document.getElementById('srvLatency').textContent = '28 ms';
-      document.getElementById('srvCpu').textContent = '2 vCPU';
-      document.getElementById('srvRam').textContent = '42.5 MB';
-      document.getElementById('srvUpstream').textContent = '38 ms';
+
+      if (!data.success) throw new Error('bad response');
+
+      setText('srvLatency', pingClient + ' ms');
+      setText('srvCpu', (data.resources?.cpuCores || '-') + ' core');
+      setText('srvRam', (data.resources?.heapUsedMb || '-') + ' MB');
+      setText('srvUpstream', (data.performance?.upstreamLatencyMs ?? '-') + ' ms');
+      setText('srvRegion', String(data.server?.region || '-').toUpperCase());
+      setText('specArch', (data.server?.platform || '-') + ' ' + (data.server?.arch || ''));
+      setText('specNode', 'Node.js ' + (data.server?.nodeVersion || '-'));
+      setText('specUpdated', new Date().toLocaleTimeString('id-ID'));
+
+      setText('overallStatus', 'Pemantauan langsung');
+      if (liveLine) liveLine.dataset.state = 'up';
+    } catch (err) {
+      ['srvLatency', 'srvCpu', 'srvRam', 'srvUpstream', 'specArch', 'specNode', 'specUpdated'].forEach((id) => setText(id, '-'));
+      setText('overallStatus', 'Data tidak tersedia');
+      if (liveLine) liveLine.dataset.state = 'down';
     } finally {
-      if (btn) btn.innerHTML = '<i class="fa-solid fa-arrows-rotate"></i> Cek Ulang';
+      if (btn) {
+        btn.disabled = false;
+        btn.textContent = 'Cek ulang';
+      }
     }
   }
 

@@ -3,32 +3,34 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Donasi Server — AmPrem</title>
-  <link rel="icon" type="image/jpeg" href="https://files.catbox.moe/wq0rir.jpg" />
-  <link rel="apple-touch-icon" href="https://files.catbox.moe/wq0rir.jpg" />
-  <link rel="shortcut icon" href="https://files.catbox.moe/wq0rir.jpg" />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-  <link rel="stylesheet" href="style.css?v=2.1.0" />
+  <title>Donasi | AmPrem</title>
+  <meta name="description" content="Dukungan sukarela untuk biaya server AmPrem lewat QRIS." />
+  <link rel="icon" type="image/jpeg" href="assets/logo.jpg" />
+  <link rel="apple-touch-icon" href="assets/logo.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" />
+  <link rel="stylesheet" href="style.css?v=2.3.0" />
 </head>
 <body>
-<div class="bg-pattern"></div>
 
-<!-- Top Navigation -->
 <header class="nav">
-  <div class="nav-inner">
-    <a href="index.html" class="brand">
-      <div class="brand-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
-      AmPrem<span>.AI</span>
+  <div class="container nav-inner">
+    <a href="index.html" class="brand" aria-label="AmPrem, beranda">
+      <span class="brand-mark" aria-hidden="true">A</span>
+      <span>AmPrem<span class="brand-suffix">.AI</span></span>
     </a>
 
-    <!-- Header Right Buttons -->
-    <div style="display:flex;align-items:center;gap:10px">
-      <button id="navDonateBtn" class="btn-slop btn-slop-danger" style="padding:8px 14px;font-size:0.75rem">
-        <i class="fa-solid fa-heart"></i> Pop Up QRIS
-      </button>
-      <button class="hamburger-btn" id="menuToggle" aria-label="Buka Menu">
+    <nav class="nav-links" aria-label="Navigasi utama">
+      <a href="index.html" class="nav-link">Beranda</a>
+      <a href="dashboard.html" class="nav-link">Aktivasi</a>
+      <a href="status.html" class="nav-link">Status</a>
+      <a href="donasi.html" class="nav-link" aria-current="page">Donasi</a>
+    </nav>
+
+    <div class="nav-actions">
+      <button id="navDonateBtn" class="btn-slop btn-slop-danger nav-cta" type="button">Buka QRIS</button>
+      <button class="hamburger-btn" id="menuToggle" type="button" aria-label="Buka menu" aria-controls="sideDrawer">
         <span></span>
         <span></span>
         <span></span>
@@ -37,127 +39,99 @@
   </div>
 </header>
 
-<!-- Slide-Out Menu Drawer -->
 <div class="menu-backdrop" id="menuBackdrop"></div>
-<aside class="side-drawer" id="sideDrawer">
+<aside class="side-drawer" id="sideDrawer" aria-label="Menu" aria-hidden="true" inert>
   <div class="drawer-head">
     <div class="drawer-brand">
-      <div class="brand-icon" style="width:30px;height:30px;font-size:0.85rem"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+      <span class="brand-mark" aria-hidden="true">A</span>
       <span>AmPrem.AI</span>
     </div>
-    <button class="drawer-close" id="drawerClose" aria-label="Tutup Menu">
-      <i class="fa-solid fa-xmark"></i>
+    <button class="drawer-close" id="drawerClose" type="button" aria-label="Tutup menu">
+      <span aria-hidden="true">&times;</span>
     </button>
   </div>
 
-  <nav class="drawer-links">
-    <a href="index.html" class="drawer-link">
-      <i class="fa-solid fa-house"></i>
-      <span>Home</span>
-    </a>
-    <a href="dashboard.html" class="drawer-link">
-      <i class="fa-solid fa-gauge-high"></i>
-      <span>Dashboard Aktivasi</span>
-    </a>
-    <a href="status.html" class="drawer-link">
-      <i class="fa-solid fa-server"></i>
-      <span>Status Server</span>
-    </a>
-    <a href="donasi.html" class="drawer-link active">
-      <i class="fa-solid fa-qrcode" style="color:var(--black)"></i>
-      <span>Halaman Donasi</span>
-    </a>
-    <button class="drawer-link" id="drawerDonateBtn" style="width:100%;text-align:left;cursor:pointer">
-      <i class="fa-solid fa-heart" style="color:var(--accent-pink)"></i>
-      <span>Pop Up Donasi</span>
-    </button>
-    <a href="https://whatsapp.com/channel/0029Vb9Elaz6WaKpjDSrZ522" target="_blank" class="drawer-link" rel="noopener noreferrer">
-      <i class="fa-solid fa-bullhorn" style="color:var(--black)"></i>
-      <span>Saluran WhatsApp</span>
-    </a>
+  <nav class="drawer-links" aria-label="Menu utama">
+    <a href="index.html" class="drawer-link"><span>Beranda</span></a>
+    <a href="dashboard.html" class="drawer-link"><span>Aktivasi premium</span></a>
+    <a href="status.html" class="drawer-link"><span>Status server</span></a>
+    <a href="donasi.html" class="drawer-link active" aria-current="page"><span>Donasi</span></a>
+    <a href="https://whatsapp.com/channel/0029Vb9Elaz6WaKpjDSrZ522" target="_blank" class="drawer-link" rel="noopener noreferrer"><span>Saluran WhatsApp</span></a>
+    <button class="drawer-link" id="drawerDonateBtn" type="button"><span>QRIS donasi</span></button>
   </nav>
 
   <div class="drawer-footer">
-    <p>&copy; <span id="drawerYear"></span> Nizam &bull; All Rights Reserved</p>
+    <p>&copy; <span id="drawerYear"></span> Nizam</p>
   </div>
 </aside>
 
 <main class="container">
-  <div class="dash-container" style="max-width:480px">
-    
-    <div style="text-align:center;margin-bottom:24px">
-      <div class="ai-pill" style="margin-bottom:12px">
-        <i class="fa-solid fa-heart" style="color:var(--accent-pink)"></i>
-        <span>Support Developer & Server</span>
-      </div>
-      <h1 style="font-size:2rem;font-weight:900;letter-spacing:-0.03em;color:var(--black)">
-        Donasi <span class="hero-gradient-text">Pengembang</span>
-      </h1>
-      <p style="color:var(--text-muted);font-weight:700;font-size:0.95rem;margin-top:6px">
-        Bantu kami menjaga server tetap aktif, cepat, dan selalu gratis untuk semua orang.
-      </p>
+  <div class="dash-container" style="max-width:500px">
+    <div class="dash-head" style="text-align:center">
+      <p class="kicker">Dukungan sukarela</p>
+      <h1>Donasi untuk <em>server</em>.</h1>
+      <p class="dash-lead" style="margin-inline:auto">Aktivasi tetap gratis. Kalau situs ini berguna, kamu bisa ikut menutup biaya server lewat QRIS.</p>
     </div>
 
-    <!-- Main Card Donasi -->
-    <div class="dash-card-slop" style="text-align:center">
-      
-      <div class="donate-badge" style="margin-bottom:14px">
-        <i class="fa-solid fa-qrcode" style="color:var(--black)"></i> QRIS ALL PAYMENT
+    <div class="sheet dash-card-slop" style="text-align:center">
+      <div class="sheet-strip" style="text-align:left">
+        <span>AmPrem.AI / donasi</span>
+        <span>QRIS</span>
       </div>
 
-      <div style="background:var(--bg);border:var(--border-thick);border-radius:var(--radius-md);box-shadow:var(--shadow-sm);padding:14px;margin-bottom:18px;display:flex;justify-content:center;align-items:center">
-        <img src="https://files.catbox.moe/z8lepd.jpg" alt="Kode QRIS Donasi Pembayaran Digital" style="width:100%;max-width:320px;border-radius:var(--radius-sm);border:var(--border-thin)" />
+      <div class="donate-badge" style="margin-top:18px">QRIS semua pembayaran</div>
+
+      <div class="qris-frame">
+        <img src="https://files.catbox.moe/z8lepd.jpg" alt="Kode QRIS donasi AmPrem" width="1762" height="2480" loading="lazy" decoding="async" />
       </div>
 
-      <p style="font-size:0.88rem;color:var(--text-muted);font-weight:600;line-height:1.5;margin-bottom:18px">
-        Scan kode QRIS di atas melalui <b>GoPay, OVO, DANA, ShopeePay, LinkAja</b>, atau <b>Mobile Banking (BCA, BRI, Mandiri, dll)</b>.
+      <p class="sheet-copy">
+        Pindai kode di atas dengan aplikasi yang mendukung QRIS, lalu masukkan nominal sesuai keinginan.
+        Donasi tidak mengubah status premium dan tidak diperlukan untuk aktivasi.
       </p>
 
-      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
-        <a href="dashboard.html" class="btn-slop btn-slop-primary" style="flex:1">
-          <i class="fa-solid fa-bolt"></i> Mulai Aktivasi
-        </a>
-      </div>
+      <a href="dashboard.html" class="btn-slop btn-slop-primary btn-block">Kembali ke aktivasi</a>
     </div>
   </div>
 </main>
 
-<!-- Footer -->
 <footer class="footer-slop">
   <div class="container footer-inner-slop">
-    <div>
-      <b>AmPrem.AI</b> &mdash; Automated Toolkit
+    <div class="footer-brand">
+      <span class="brand-mark brand-mark--sm" aria-hidden="true">A</span>
+      <span>AmPrem.AI</span>
     </div>
-    <div>
-      &copy; <span id="year"></span> Nizam &bull; <a href="https://whatsapp.com/channel/0029Vb9Elaz6WaKpjDSrZ522" target="_blank" style="color:#059669;font-weight:700" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp"></i> Saluran WA</a>
-    </div>
+    <nav class="footer-links" aria-label="Tautan footer">
+      <a href="dashboard.html">Aktivasi</a>
+      <a href="status.html">Status server</a>
+      <a href="donasi.html" aria-current="page">Donasi</a>
+      <a href="https://whatsapp.com/channel/0029Vb9Elaz6WaKpjDSrZ522" target="_blank" rel="noopener noreferrer">Saluran WhatsApp</a>
+    </nav>
+    <p class="footer-note">&copy; <span id="year"></span> Nizam. Situs ini tidak berafiliasi dengan Alight Creative, Inc.</p>
   </div>
 </footer>
 
-<!-- Donation Popup Modal -->
 <div class="donate-overlay" id="donateModal" role="dialog" aria-modal="true" aria-labelledby="donateTitle">
   <div class="donate-modal">
-    <button class="donate-close-btn" id="donateClose" aria-label="Tutup" type="button"><i class="fa-solid fa-xmark"></i></button>
-    <div class="donate-badge"><i class="fa-solid fa-heart" style="color:var(--black)"></i> DUKUNG SERVER</div>
-    <h3 id="donateTitle">Donasi Pengembang</h3>
-    <p>Bantu jaga server tetap aktif dan gratis untuk semua orang via QRIS.</p>
-    
+    <button class="donate-close-btn" id="donateClose" aria-label="Tutup" type="button"><span aria-hidden="true">&times;</span></button>
+    <div class="donate-badge">Dukungan server</div>
+    <h3 id="donateTitle">Donasi pengembang</h3>
+    <p>Bantu jaga server tetap aktif dan gratis lewat QRIS.</p>
+
     <div class="donate-img-wrapper">
-      <img src="https://files.catbox.moe/z8lepd.jpg" alt="Kode QRIS Donasi Pembayaran Digital" class="donate-qris-img" loading="lazy" />
+      <img src="https://files.catbox.moe/z8lepd.jpg" alt="Kode QRIS untuk donasi" class="donate-qris-img" width="1762" height="2480" loading="lazy" decoding="async" />
     </div>
 
     <div class="donate-bottom-opts">
       <label class="dont-show-label">
-        <input type="checkbox" id="dontShowDonate">
+        <input type="checkbox" id="dontShowDonate" />
         <span>Jangan tampilkan lagi</span>
       </label>
-      <button class="btn-slop btn-slop-primary" id="donateOkBtn" type="button" style="width:100%;padding:10px 16px;font-size:0.82rem">
-        <i class="fa-solid fa-check"></i> Sudah Donasi / Nanti Saja
-      </button>
+      <button class="btn-slop btn-slop-primary" id="donateOkBtn" type="button">Tutup</button>
     </div>
   </div>
 </div>
 
-<script src="script.js?v=2.2.0"></script>
+<script src="script.js?v=2.3.0"></script>
 </body>
 </html>

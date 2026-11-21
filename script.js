@@ -1,5 +1,4 @@
 // AmPrem Core Engine
-const API_BASE = '';
 
 // Cloudflare Turnstile Global Token Holder & Callbacks
 window.cfTurnstileToken = '';
@@ -12,7 +11,7 @@ window.cfTurnstileCallback = (token) => {
     sendBtn.removeAttribute('disabled');
     sendBtn.style.opacity = '1';
     sendBtn.style.cursor = 'pointer';
-    sendBtn.innerHTML = 'Kirim Magic Link <i class="fa-solid fa-paper-plane"></i>';
+    sendBtn.textContent = 'Kirim magic link';
   }
 };
 
@@ -24,7 +23,7 @@ window.cfTurnstileExpired = () => {
     sendBtn.setAttribute('disabled', 'true');
     sendBtn.style.opacity = '0.5';
     sendBtn.style.cursor = 'not-allowed';
-    sendBtn.innerHTML = '<i class="fa-solid fa-shield-halved"></i> Selesaikan Captcha Dulu';
+    sendBtn.textContent = 'Selesaikan captcha dulu';
   }
 };
 
@@ -33,47 +32,67 @@ window.cfTurnstileError = () => {
 };
 
 document.addEventListener('DOMContentLoaded', () => {
-  // 1. Live Counters
-  const totalEl = document.getElementById('stTotal');
-  const todayEl = document.getElementById('stToday');
-
-  const fetchStats = async () => {
-    try {
-      const res = await fetch(`${API_BASE}/api/stats`);
-      const data = await res.json();
-      if (totalEl) totalEl.textContent = Number(data.total || 0).toLocaleString('id-ID');
-      if (todayEl) todayEl.textContent = Number(data.today || 0).toLocaleString('id-ID');
-    } catch {
-      if (totalEl && totalEl.textContent === '-') totalEl.textContent = '2,920+';
-      if (todayEl && todayEl.textContent === '-') todayEl.textContent = '30+';
-    }
-  };
-  fetchStats();
-
-  // 1.1 Hamburger Side Drawer Menu Logic
+  // 1. Hamburger Side Drawer Menu Logic
   const menuToggle = document.getElementById('menuToggle');
   const sideDrawer = document.getElementById('sideDrawer');
   const menuBackdrop = document.getElementById('menuBackdrop');
   const drawerClose = document.getElementById('drawerClose');
+
+  // Kunci scroll halaman tanpa saling menimpa antara drawer dan modal
+  let locks = 0;
+  const lockScroll = () => {
+    locks += 1;
+    if (locks === 1) document.body.style.overflow = 'hidden';
+  };
+  const unlockScroll = () => {
+    locks = Math.max(0, locks - 1);
+    if (locks === 0) document.body.style.overflow = '';
+  };
+
+  const trapKey = (e, root) => {
+    if (e.key !== 'Tab' || !root) return;
+    const items = root.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])');
+    if (!items.length) return;
+    const first = items[0];
+    const last = items[items.length - 1];
+    if (e.shiftKey && document.activeElement === first) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && document.activeElement === last) {
+      e.preventDefault();
+      first.focus();
+    }
+  };
 
   const openDrawer = () => {
     if (menuToggle) {
       menuToggle.classList.add('active');
       menuToggle.setAttribute('aria-expanded', 'true');
     }
-    if (sideDrawer) sideDrawer.classList.add('open');
+    if (sideDrawer) {
+      sideDrawer.classList.add('open');
+      sideDrawer.setAttribute('aria-hidden', 'false');
+      sideDrawer.removeAttribute('inert');
+    }
     if (menuBackdrop) menuBackdrop.classList.add('open');
-    document.body.style.overflow = 'hidden';
+    lockScroll();
+    if (drawerClose) drawerClose.focus();
   };
 
   const closeDrawer = () => {
+    const wasOpen = !!(sideDrawer && sideDrawer.classList.contains('open'));
     if (menuToggle) {
       menuToggle.classList.remove('active');
       menuToggle.setAttribute('aria-expanded', 'false');
     }
-    if (sideDrawer) sideDrawer.classList.remove('open');
+    if (sideDrawer) {
+      sideDrawer.classList.remove('open');
+      sideDrawer.setAttribute('aria-hidden', 'true');
+      sideDrawer.setAttribute('inert', '');
+    }
     if (menuBackdrop) menuBackdrop.classList.remove('open');
-    document.body.style.overflow = '';
+    if (wasOpen) unlockScroll();
+    if (menuToggle && wasOpen) menuToggle.focus();
   };
 
   if (menuToggle) {
@@ -85,16 +104,18 @@ document.addEventListener('DOMContentLoaded', () => {
   if (drawerClose) drawerClose.addEventListener('click', closeDrawer);
   if (menuBackdrop) menuBackdrop.addEventListener('click', closeDrawer);
 
+  const drawerYear = document.getElementById('drawerYear');
+  if (drawerYear) drawerYear.textContent = new Date().getFullYear();
+
   // Keyboard Escape Handler for Drawer & Modal
   window.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
       if (sideDrawer && sideDrawer.classList.contains('open')) closeDrawer();
       if (donateModal && donateModal.classList.contains('show')) closeDonatePopup();
     }
+    if (sideDrawer && sideDrawer.classList.contains('open')) trapKey(e, sideDrawer);
+    if (donateModal && donateModal.classList.contains('show')) trapKey(e, donateModal);
   });
-
-  const drawerYear = document.getElementById('drawerYear');
-  if (drawerYear) drawerYear.textContent = new Date().getFullYear();
 
   // 2. Slop Toast Notice
   let toastEl = null;
@@ -102,7 +123,9 @@ document.addEventListener('DOMContentLoaded', () => {
     if (toastEl) toastEl.remove();
     toastEl = document.createElement('div');
     toastEl.className = 'toast-slop';
-    toastEl.innerHTML = `<i class="fa-solid fa-sparkles"></i> ${message}`;
+    toastEl.setAttribute('role', 'status');
+    toastEl.setAttribute('aria-live', 'polite');
+    toastEl.textContent = message;
     document.body.appendChild(toastEl);
     setTimeout(() => toastEl.classList.add('show'), 10);
     setTimeout(() => {
@@ -152,16 +175,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const showMsg = (el, text, isOk) => {
     if (!el) return;
-    el.innerHTML = isOk 
-      ? `<i class="fa-solid fa-circle-check"></i> ${text}` 
-      : `<i class="fa-solid fa-circle-exclamation"></i> ${text}`;
+    el.textContent = text;
     el.className = 'msg-slop ' + (isOk ? 'ok' : 'err');
     el.style.display = 'flex';
   };
 
   // Check response periodically in case Turnstile auto-solves without triggering callback
-  setInterval(() => {
-    if (!window.cfTurnstileToken) {
+  if (sendBtn) {
+    setInterval(() => {
+      if (window.cfTurnstileToken) return;
       let t = '';
       if (typeof turnstile !== 'undefined') {
         try { t = turnstile.getResponse(); } catch(e) {}
@@ -170,11 +192,9 @@ document.addEventListener('DOMContentLoaded', () => {
         const inp = document.querySelector('input[name="cf-turnstile-response"]');
         if (inp && inp.value) t = inp.value;
       }
-      if (t) {
-        window.cfTurnstileCallback(t);
-      }
-    }
-  }, 500);
+      if (t) window.cfTurnstileCallback(t);
+    }, 500);
+  }
 
   // Send Magic Link
   if (sendBtn && emailInput) {
@@ -204,14 +224,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
       const origHtml = sendBtn.innerHTML;
       sendBtn.disabled = true;
-      sendBtn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> Validasi Keamanan...';
+      sendBtn.innerHTML = '<span class="spinner" aria-hidden="true"></span> Mengirim tautan';
       if (msgEmail) msgEmail.style.display = 'none';
 
       currentEmail = email;
       localStorage.setItem('amprem_email', currentEmail);
       if (targetEmailSpan) targetEmailSpan.textContent = currentEmail;
-
-      sendBtn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> Mengirim Tautan...';
 
       try {
         const resp = await fetch('/api/send-link', {
@@ -228,6 +246,7 @@ document.addEventListener('DOMContentLoaded', () => {
           if (typeof turnstile !== 'undefined') {
             try { turnstile.reset(); } catch (e) {}
           }
+          window.cfTurnstileExpired();
           setStep(2);
           if (magicInput) {
             magicInput.value = '';
@@ -242,8 +261,12 @@ document.addEventListener('DOMContentLoaded', () => {
       } catch (err) {
         showMsg(msgEmail, 'Koneksi ke server bermasalah. Coba lagi nanti.', false);
       } finally {
-        sendBtn.disabled = false;
-        sendBtn.innerHTML = origHtml;
+        if (!window.cfTurnstileToken) {
+          window.cfTurnstileExpired();
+        } else {
+          sendBtn.disabled = false;
+          sendBtn.innerHTML = origHtml;
+        }
       }
     });
   }
@@ -267,7 +290,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
       const origHtml = verifyBtn.innerHTML;
       verifyBtn.disabled = true;
-      verifyBtn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> Memverifikasi...';
+      verifyBtn.innerHTML = '<span class="spinner" aria-hidden="true"></span> Memverifikasi';
       if (msgLink) msgLink.style.display = 'none';
 
       try {
@@ -288,16 +311,20 @@ document.addEventListener('DOMContentLoaded', () => {
           const rOrder = document.getElementById('resOrder');
           const rToken = document.getElementById('resToken');
 
+          if (d.status && d.status !== 'ACTIVE') {
+            showMsg(msgLink, 'Tautan valid, tetapi aktivasi premium gagal. Kirim tautan baru lalu coba lagi.', false);
+            return;
+          }
+
           if (rEmail) rEmail.textContent = d.email || currentEmail;
           if (rUid) rUid.textContent = d.uid || '-';
-          if (rOrder) rOrder.textContent = d.orderId || 'Active (Pro)';
+          if (rOrder) rOrder.textContent = d.orderId || '-';
           if (rToken) rToken.textContent = d.idToken || '-';
 
           window.__idToken = d.idToken || '';
 
-          showToast('Selamat! Premium berhasil diaktifkan.');
+          showToast('Premium berhasil diaktifkan.');
           setStep(3);
-          fetchStats();
         } else {
           showMsg(msgLink, res.message || 'Tautan tidak valid atau sudah kedaluwarsa.', false);
         }
@@ -315,9 +342,9 @@ document.addEventListener('DOMContentLoaded', () => {
     copyTokenBtn.addEventListener('click', () => {
       if (window.__idToken) {
         navigator.clipboard.writeText(window.__idToken);
-        copyTokenBtn.innerHTML = '<i class="fa-solid fa-check"></i> Tersalin!';
+        copyTokenBtn.textContent = 'Tersalin';
         setTimeout(() => {
-          copyTokenBtn.innerHTML = '<i class="fa-solid fa-copy"></i> Salin Token';
+          copyTokenBtn.textContent = 'Salin token';
         }, 2000);
       }
     });
@@ -338,16 +365,31 @@ document.addEventListener('DOMContentLoaded', () => {
   const dontShowDonate = document.getElementById('dontShowDonate');
   const drawerDonateBtn = document.getElementById('drawerDonateBtn');
 
+  let donateOpener = null;
+
+  const showDonate = () => {
+    if (!donateModal) return;
+    donateModal.classList.add('show');
+    lockScroll();
+    if (donateClose) donateClose.focus();
+  };
+
   const openDonatePopup = () => {
-    if (donateModal) donateModal.classList.add('show');
+    const fromDrawer = !!(sideDrawer && sideDrawer.classList.contains('open'));
+    donateOpener = fromDrawer ? menuToggle : document.activeElement;
     closeDrawer();
+    showDonate();
   };
 
   const closeDonatePopup = () => {
+    if (!donateModal || !donateModal.classList.contains('show')) return;
     if (dontShowDonate && dontShowDonate.checked) {
       localStorage.setItem('amprem_donate_hide', 'true');
     }
-    if (donateModal) donateModal.classList.remove('show');
+    donateModal.classList.remove('show');
+    unlockScroll();
+    if (donateOpener && typeof donateOpener.focus === 'function') donateOpener.focus();
+    donateOpener = null;
   };
 
   if (drawerDonateBtn) {
@@ -359,11 +401,15 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   if (donateModal) {
+    const path = location.pathname;
+    const isHome = path === '/' || path.endsWith('/index') || path.endsWith('/index.html');
     const isDonateHidden = localStorage.getItem('amprem_donate_hide') === 'true';
-    if (!isDonateHidden) {
+    if (!isDonateHidden && isHome) {
       setTimeout(() => {
-        donateModal.classList.add('show');
-      }, 1000);
+        if (sideDrawer && sideDrawer.classList.contains('open')) return;
+        donateOpener = document.activeElement;
+        showDonate();
+      }, 6000);
     }
 
     if (donateClose) donateClose.addEventListener('click', closeDonatePopup);

@@ -3,33 +3,66 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#050806" />
   <title>AmPrem | Aktivasi Alight Motion Premium</title>
   <meta name="description" content="Aktivasi Alight Motion Premium lewat magic link email. Tanpa aplikasi tambahan, tanpa kata sandi." />
   <link rel="icon" type="image/jpeg" href="assets/logo.jpg" />
   <link rel="apple-touch-icon" href="assets/logo.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" />
-  <link rel="stylesheet" href="style.css?v=2.3.0" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" />
+  <link rel="stylesheet" href="style.css?v=3.0.0" />
 </head>
 <body>
+
+<a class="skip-link" href="#main">Lewati ke konten</a>
+
+<div class="hud-overlay" aria-hidden="true">
+  <span class="hud-corner hud-corner--tl"></span>
+  <span class="hud-corner hud-corner--tr"></span>
+  <span class="hud-corner hud-corner--bl"></span>
+  <span class="hud-corner hud-corner--br"></span>
+</div>
+
+<div class="sysbar">
+  <div class="container sysbar-inner">
+    <div class="sysbar-group">
+      <span class="sys-led" id="uplinkDot" aria-hidden="true"></span>
+      <span class="sysbar-key">Uplink</span>
+      <span class="sysbar-val" id="uplinkState">Online</span>
+    </div>
+    <div class="sysbar-group sysbar-group--center">
+      <span class="sysbar-key">AmPrem // Tactical Uplink</span>
+      <span class="sysbar-sep">/</span>
+      <span class="sysbar-val">Console V3.0</span>
+    </div>
+    <div class="sysbar-group">
+      <span class="sysbar-key">Local</span>
+      <time class="nav-clock" id="sysClock" aria-label="Waktu lokal perangkat">--:--:--</time>
+    </div>
+  </div>
+</div>
 
 <header class="nav">
   <div class="container nav-inner">
     <a href="index.html" class="brand" aria-label="AmPrem, beranda">
       <span class="brand-mark" aria-hidden="true">A</span>
-      <span>AmPrem<span class="brand-suffix">.AI</span></span>
+      <span class="brand-copy">
+        <span class="brand-name">AmPrem<span class="brand-suffix">.AI</span></span>
+        <span class="brand-sub">Tactical Activation Console</span>
+      </span>
     </a>
 
     <nav class="nav-links" aria-label="Navigasi utama">
-      <a href="index.html" class="nav-link" aria-current="page">Beranda</a>
-      <a href="dashboard.html" class="nav-link">Aktivasi</a>
-      <a href="status.html" class="nav-link">Status</a>
-      <a href="donasi.html" class="nav-link">Donasi</a>
+      <a href="index.html" class="nav-link" aria-current="page"><span class="nav-idx" aria-hidden="true">01</span>Beranda</a>
+      <a href="dashboard.html" class="nav-link"><span class="nav-idx" aria-hidden="true">02</span>Aktivasi</a>
+      <a href="status.html" class="nav-link"><span class="nav-idx" aria-hidden="true">03</span>Status</a>
+      <a href="donasi.html" class="nav-link"><span class="nav-idx" aria-hidden="true">04</span>Donasi</a>
     </nav>
 
     <div class="nav-actions">
-      <a href="dashboard.html" class="btn-slop btn-slop-primary nav-cta">Kirim magic link</a>
+      <span class="nav-status"><span class="sys-led" aria-hidden="true"></span>SYS.READY</span>
+      <a href="dashboard.html" class="btn-slop btn-slop-primary nav-cta">Mulai aktivasi</a>
       <button class="hamburger-btn" id="menuToggle" type="button" aria-label="Buka menu" aria-controls="sideDrawer">
         <span></span>
         <span></span>
@@ -38,6 +71,15 @@
     </div>
   </div>
 </header>
+
+<div class="sys-strip" aria-hidden="true">
+  <div class="container sys-strip-inner">
+    <span class="sys-strip-item">Magic link</span>
+    <span class="sys-strip-item">Cloudflare Turnstile</span>
+    <span class="sys-strip-item">Tanpa kata sandi</span>
+    <span class="sys-strip-end">Konsol // 3.0</span>
+  </div>
+</div>
 
 <div class="menu-backdrop" id="menuBackdrop"></div>
 <aside class="side-drawer" id="sideDrawer" aria-label="Menu" aria-hidden="true" inert>
@@ -51,6 +93,8 @@
     </button>
   </div>
 
+  <p class="drawer-label">Navigasi // 06</p>
+
   <nav class="drawer-links" aria-label="Menu utama">
     <a href="index.html" class="drawer-link active" aria-current="page"><span>Beranda</span></a>
     <a href="dashboard.html" class="drawer-link"><span>Aktivasi premium</span></a>
@@ -61,15 +105,16 @@
   </nav>
 
   <div class="drawer-footer">
+    <p class="drawer-status"><span class="sys-led" aria-hidden="true"></span>Uplink stabil</p>
     <p>&copy; <span id="drawerYear"></span> Nizam</p>
   </div>
 </aside>
 
-<main>
+<main id="main">
   <section class="hero">
     <div class="container hero-grid">
-      <div>
-        <p class="kicker">Alight Motion premium, tanpa antre.</p>
+      <div class="hero-copy">
+        <p class="kicker"><span class="kicker-id">Protokol 01</span><span>Aktivasi Alight Motion</span></p>
         <h1>Aktifkan premium lewat <em>satu tautan</em> email.</h1>
         <p class="hero-lead">
           Masukkan email akun Alight Motion, buka pesan verifikasi dari Google, lalu tempel tautannya di dashboard.
@@ -77,58 +122,103 @@
         </p>
 
         <div class="hero-btns">
-          <a href="dashboard.html" class="btn-slop btn-slop-primary">Kirim magic link</a>
-          <a href="#cara" class="btn-slop btn-slop-white">Baca cara kerjanya</a>
+          <a href="dashboard.html" class="btn-slop btn-slop-primary">Mulai aktivasi</a>
+          <a href="#cara" class="btn-slop btn-slop-white">Lihat protokol</a>
+        </div>
+
+        <div class="hero-terminal" aria-hidden="true">
+          <span class="terminal-prompt">&gt;</span>
+          <span>System ready</span>
+          <span class="terminal-line--dim">Awaiting operator input</span>
+          <span class="terminal-cursor"></span>
+          <span class="terminal-code">Protocol // ML-01</span>
         </div>
 
         <dl class="hero-meta">
-          <div>
-            <dt>Verifikasi</dt>
+          <div class="readout">
+            <dt><span class="readout-idx">01</span>Verifikasi</dt>
             <dd>Magic link</dd>
+            <span class="readout-bar" aria-hidden="true"><i></i><i></i><i></i></span>
           </div>
-          <div>
-            <dt>Proteksi</dt>
+          <div class="readout">
+            <dt><span class="readout-idx">02</span>Proteksi</dt>
             <dd>Cloudflare Turnstile</dd>
+            <span class="readout-bar" aria-hidden="true"><i></i><i></i><i></i></span>
           </div>
-          <div>
-            <dt>Kata sandi</dt>
+          <div class="readout">
+            <dt><span class="readout-idx">03</span>Kata sandi</dt>
             <dd>Tidak diminta</dd>
+            <span class="readout-bar" aria-hidden="true"><i></i><i></i><i></i></span>
           </div>
         </dl>
       </div>
 
-      <figure class="figure-plate">
-        <div class="plate-frame">
-          <img src="assets/plate.jpg" width="736" height="414" fetchpriority="high" decoding="async"
-               alt="Ilustrasi dua sosok perempuan berambut hitam panjang. Satu memainkan biola dalam gaun malam, satu lagi memakai kerudung renda." />
+      <figure class="hero-visual">
+        <div class="feed-frame bracket">
+          <div class="feed-head">
+            <span class="feed-head-label"><i class="feed-rec" aria-hidden="true"></i>Optical feed // 01</span>
+            <span>Frame 736 &times; 414</span>
+          </div>
+          <div class="feed-media">
+            <img src="assets/plate.jpg" width="736" height="414" fetchpriority="high" decoding="async"
+                 alt="Ilustrasi dua sosok perempuan berambut hitam panjang. Satu memainkan biola dalam gaun malam, satu lagi memakai kerudung renda." />
+            <span class="feed-scan" aria-hidden="true"></span>
+            <span class="feed-crosshair" aria-hidden="true"></span>
+            <span class="feed-corner feed-corner--tl" aria-hidden="true"></span>
+            <span class="feed-corner feed-corner--tr" aria-hidden="true"></span>
+            <span class="feed-corner feed-corner--bl" aria-hidden="true"></span>
+            <span class="feed-corner feed-corner--br" aria-hidden="true"></span>
+            <span class="feed-tag feed-tag--tl">TGT // Lock</span>
+            <span class="feed-tag feed-tag--br">Optik // Pasif</span>
+          </div>
+          <div class="feed-foot">
+            <span>Sumber // Studio</span>
+            <span>Bingkai statis</span>
+          </div>
         </div>
-        <figcaption>Piring gambar: biola, renda, dan gaun malam.</figcaption>
+        <figcaption><span class="cap-id">Plate 01</span>Biola, renda, dan gaun malam.</figcaption>
       </figure>
     </div>
   </section>
 
+  <div class="container">
+    <div class="rule-ticks" aria-hidden="true"><span>Section // 01</span></div>
+  </div>
+
   <section class="section" id="cara">
     <div class="container">
       <div class="section-head">
-        <h2>Tiga langkah, tanpa aplikasi tambahan.</h2>
-        <p>Aktivasi berjalan di browser. Tidak ada yang perlu diunduh, dan kata sandi akun tidak pernah diminta.</p>
+        <div>
+          <p class="kicker"><span class="kicker-id">Protokol 02</span><span>Urutan operasi</span></p>
+          <h2>Tiga langkah, tanpa aplikasi tambahan.</h2>
+        </div>
+        <p class="section-note">Aktivasi berjalan di browser. Tidak ada yang perlu diunduh, dan kata sandi akun tidak pernah diminta.</p>
       </div>
 
       <ol class="step-list">
         <li class="step-row">
           <span class="step-num" aria-hidden="true">01</span>
-          <h3>Masukkan email</h3>
-          <p>Gunakan alamat Gmail yang terhubung ke akun Alight Motion. Email yang salah berarti tautan tidak sampai.</p>
+          <div class="step-body">
+            <h3>Masukkan email</h3>
+            <p>Gunakan alamat Gmail yang terhubung ke akun Alight Motion. Email yang salah berarti tautan tidak sampai.</p>
+          </div>
+          <span class="step-tag">Input</span>
         </li>
         <li class="step-row">
           <span class="step-num" aria-hidden="true">02</span>
-          <h3>Buka pesan dari Google</h3>
-          <p>Tautan verifikasi biasanya tiba dalam hitungan detik. Kalau belum terlihat, periksa folder spam dan promosi.</p>
+          <div class="step-body">
+            <h3>Buka pesan dari Google</h3>
+            <p>Tautan verifikasi biasanya tiba dalam hitungan detik. Kalau belum terlihat, periksa folder spam dan promosi.</p>
+          </div>
+          <span class="step-tag">Inbox</span>
         </li>
         <li class="step-row">
           <span class="step-num" aria-hidden="true">03</span>
-          <h3>Tempel tautan di dashboard</h3>
-          <p>Sistem memverifikasi tautan, lalu mengaktifkan paket tahunan pada akun. Satu tautan hanya untuk satu percobaan.</p>
+          <div class="step-body">
+            <h3>Tempel tautan di dashboard</h3>
+            <p>Sistem memverifikasi tautan, lalu mengaktifkan paket tahunan pada akun. Satu tautan hanya untuk satu percobaan.</p>
+          </div>
+          <span class="step-tag">Eksekusi</span>
         </li>
       </ol>
     </div>
@@ -136,20 +226,34 @@
 
   <section class="band">
     <div class="container">
-      <div class="lace-rule lace-rule--ink" aria-hidden="true"></div>
-      <div class="note-grid">
-        <article class="note">
-          <h3>Tautan sekali pakai</h3>
-          <p>Setiap tautan hanya berlaku untuk satu percobaan verifikasi. Kalau kedaluwarsa, kirim ulang dari dashboard.</p>
-        </article>
-        <article class="note">
-          <h3>Captcha sebelum kirim</h3>
-          <p>Tombol kirim terkunci sampai widget Cloudflare Turnstile selesai dimuat, supaya pengiriman otomatis tidak membanjiri server.</p>
-        </article>
-        <article class="note">
-          <h3>Tanpa kata sandi</h3>
-          <p>Kami tidak meminta kata sandi Alight Motion maupun Google. Verifikasi memakai tautan yang dikirim Google ke emailmu.</p>
-        </article>
+      <div class="panel bracket advisory-panel">
+        <div class="panel-head">
+          <span class="panel-label"><span class="panel-dot" aria-hidden="true"></span>Catatan // Advisory</span>
+          <span class="panel-label">03 Butir</span>
+        </div>
+        <div class="advisory-list">
+          <article class="advisory">
+            <span class="advisory-code">ADV-01</span>
+            <div>
+              <h3>Tautan sekali pakai</h3>
+              <p>Setiap tautan hanya berlaku untuk satu percobaan verifikasi. Kalau kedaluwarsa, kirim ulang dari dashboard.</p>
+            </div>
+          </article>
+          <article class="advisory">
+            <span class="advisory-code">ADV-02</span>
+            <div>
+              <h3>Captcha sebelum kirim</h3>
+              <p>Tombol kirim terkunci sampai widget Cloudflare Turnstile selesai dimuat, supaya pengiriman otomatis tidak membanjiri server.</p>
+            </div>
+          </article>
+          <article class="advisory">
+            <span class="advisory-code">ADV-03</span>
+            <div>
+              <h3>Tanpa kata sandi</h3>
+              <p>Kami tidak meminta kata sandi Alight Motion maupun Google. Verifikasi memakai tautan yang dikirim Google ke emailmu.</p>
+            </div>
+          </article>
+        </div>
       </div>
     </div>
   </section>
@@ -159,7 +263,10 @@
   <div class="container footer-inner-slop">
     <div class="footer-brand">
       <span class="brand-mark brand-mark--sm" aria-hidden="true">A</span>
-      <span>AmPrem.AI</span>
+      <span class="footer-brand-copy">
+        <span>AmPrem.AI</span>
+        <span class="footer-brand-sub">Tactical Uplink</span>
+      </span>
     </div>
     <nav class="footer-links" aria-label="Tautan footer">
       <a href="dashboard.html">Aktivasi</a>
@@ -167,12 +274,15 @@
       <a href="donasi.html">Donasi</a>
       <a href="https://whatsapp.com/channel/0029Vb9Elaz6WaKpjDSrZ522" target="_blank" rel="noopener noreferrer">Saluran WhatsApp</a>
     </nav>
-    <p class="footer-note">&copy; <span id="year"></span> Nizam. Situs ini tidak berafiliasi dengan Alight Creative, Inc.</p>
+    <p class="footer-note">
+      <span class="footer-status"><span class="sys-led" aria-hidden="true"></span>SYS.READY</span>
+      <span>&copy; <span id="year"></span> Nizam. Situs ini tidak berafiliasi dengan Alight Creative, Inc.</span>
+    </p>
   </div>
 </footer>
 
 <div class="donate-overlay" id="donateModal" role="dialog" aria-modal="true" aria-labelledby="donateTitle">
-  <div class="donate-modal">
+  <div class="donate-modal bracket">
     <button class="donate-close-btn" id="donateClose" aria-label="Tutup" type="button"><span aria-hidden="true">&times;</span></button>
     <div class="donate-badge">Dukungan server</div>
     <h3 id="donateTitle">Donasi pengembang</h3>
@@ -192,6 +302,6 @@
   </div>
 </div>
 
-<script src="script.js?v=2.3.0"></script>
+<script src="script.js?v=3.0.0"></script>
 </body>
 </html>

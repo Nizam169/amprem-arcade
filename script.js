@@ -32,6 +32,28 @@ window.cfTurnstileError = () => {
 };
 
 document.addEventListener('DOMContentLoaded', () => {
+  // 0. HUD clock & uplink readout
+  const sysClock = document.getElementById('sysClock');
+  const pad2 = (n) => String(n).padStart(2, '0');
+  const tickClock = () => {
+    if (!sysClock) return;
+    const now = new Date();
+    sysClock.textContent = `${pad2(now.getHours())}:${pad2(now.getMinutes())}:${pad2(now.getSeconds())}`;
+  };
+  tickClock();
+  setInterval(tickClock, 1000);
+
+  const uplinkState = document.getElementById('uplinkState');
+  const uplinkDot = document.getElementById('uplinkDot');
+  const syncUplink = () => {
+    const online = navigator.onLine;
+    if (uplinkState) uplinkState.textContent = online ? 'Online' : 'Offline';
+    if (uplinkDot) uplinkDot.dataset.state = online ? 'up' : 'down';
+  };
+  syncUplink();
+  window.addEventListener('online', syncUplink);
+  window.addEventListener('offline', syncUplink);
+
   // 1. Hamburger Side Drawer Menu Logic
   const menuToggle = document.getElementById('menuToggle');
   const sideDrawer = document.getElementById('sideDrawer');

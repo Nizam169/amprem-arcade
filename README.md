@@ -1,5 +1,5 @@
 # AmPrem ARCADE — Alight Motion Premium Toolkit
-Monokrom tinta dan kertas: kanvas hitam, lembar putih untuk formulir, serif editorial. Vercel Ready.
+Diegetic game HUD / tactical interface: kanvas gelap, fosfor hijau, telemetri monospace, dan bingkai optik. Vercel Ready.
 
 Alur: kirim magic link ke email → tempel tautan verifikasi → premium aktif.
 

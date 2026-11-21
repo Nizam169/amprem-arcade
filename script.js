@@ -207,29 +207,6 @@ document.addEventListener('DOMContentLoaded', () => {
       sendBtn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> Validasi Keamanan...';
       if (msgEmail) msgEmail.style.display = 'none';
 
-      try {
-        const cfCheck = await fetch('/api/verify-turnstile', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ token })
-        });
-        const cfResult = await cfCheck.json();
-        if (!cfResult.success) {
-          showMsg(msgEmail, cfResult.message || 'Verifikasi keamanan gagal. Silakan centang ulang captcha.', false);
-          if (typeof turnstile !== 'undefined') {
-            try { turnstile.reset(); } catch (e) {}
-          }
-          sendBtn.disabled = false;
-          sendBtn.innerHTML = origHtml;
-          return;
-        }
-      } catch (err) {
-        showMsg(msgEmail, 'Gagal memvalidasi captcha dengan server. Silakan coba lagi.', false);
-        sendBtn.disabled = false;
-        sendBtn.innerHTML = origHtml;
-        return;
-      }
-
       currentEmail = email;
       localStorage.setItem('amprem_email', currentEmail);
       if (targetEmailSpan) targetEmailSpan.textContent = currentEmail;
@@ -246,6 +223,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
         if (data.success) {
           showToast('Magic link berhasil dikirim!');
+          // Token Turnstile sekali pakai: reset agar pengiriman berikutnya dapat token baru
+          window.cfTurnstileToken = '';
+          if (typeof turnstile !== 'undefined') {
+            try { turnstile.reset(); } catch (e) {}
+          }
           setStep(2);
           if (magicInput) {
             magicInput.value = '';

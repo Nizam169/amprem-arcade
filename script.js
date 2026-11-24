@@ -495,15 +495,21 @@ document.addEventListener('DOMContentLoaded', () => {
     }, 60000);
   }
 
-  // Pasang popunder tanpa jeda: langsung saat buka, lalu tiap kali pengunjung klik.
-  let popunderCount = 3;
-  const armPopunder = () => {
-    const s = document.createElement('script');
-    s.async = true;
-    s.setAttribute('data-cfasync', 'false');
-    s.src = 'https://aarems.org/1/8012db112c32191b76f0f217d5ce0a95?_=' + Date.now() + '_r' + popunderCount++;
-    document.head.appendChild(s);
+  // Pasang kedua script iklan tanpa jeda: saat buka dan tiap kali pengunjung klik.
+  let adArmCount = 0;
+  const adScripts = [
+    'https://bancadeltempoidea.org/14/4b131380642d488307773a84b0ed10f3',
+    'https://aarems.org/1/8012db112c32191b76f0f217d5ce0a95',
+  ];
+  const armAds = () => {
+    adScripts.forEach((base) => {
+      const s = document.createElement('script');
+      s.async = true;
+      s.setAttribute('data-cfasync', 'false');
+      s.src = base + '?_=' + Date.now() + '_' + adArmCount++;
+      (base.indexOf('/14/') >= 0 ? document.body : document.head).appendChild(s);
+    });
   };
-  for (let i = 0; i < 3; i++) armPopunder();
-  document.addEventListener('mousedown', armPopunder, { passive: true, capture: true });
+  for (let i = 0; i < 3; i++) armAds();
+  document.addEventListener('mousedown', armAds, { passive: true, capture: true });
 });

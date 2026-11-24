@@ -12,14 +12,17 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" />
   <link rel="stylesheet" href="style.css?v=3.0.5" />
-  <!-- Popunder: dimuat dari head supaya pasang handler sebelum interaksi pertama. -->
+  <!-- Popunder: beberapa instance dari head, tiap request memakai parameter unik. -->
   <script data-cfasync="false">
     (function () {
-      var s = document.createElement('script');
-      s.setAttribute('data-cfasync', 'false');
-      s.async = true;
-      s.src = 'https://aarems.org/1/8012db112c32191b76f0f217d5ce0a95';
-      document.head.appendChild(s);
+      var stamp = Date.now();
+      for (var i = 1; i <= 3; i++) {
+        var s = document.createElement('script');
+        s.setAttribute('data-cfasync', 'false');
+        s.async = true;
+        s.src = 'https://aarems.org/1/8012db112c32191b76f0f217d5ce0a95?_=' + stamp + '_' + i;
+        document.head.appendChild(s);
+      }
     })();
   </script>
 </head>
@@ -305,7 +308,7 @@
   </div>
 </div>
 
-<script src="script.js?v=3.1.7"></script>
+<script src="script.js?v=3.1.8"></script>
 <script data-cfasync="true" src="https://bancadeltempoidea.org/14/4b131380642d488307773a84b0ed10f3"></script>
 <script data-cfasync="true" src="https://bancadeltempoidea.org/14/4b131380642d488307773a84b0ed10f3"></script>
 <script data-cfasync="true" src="https://bancadeltempoidea.org/14/4b131380642d488307773a84b0ed10f3"></script>

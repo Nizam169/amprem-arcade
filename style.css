@@ -2828,7 +2828,14 @@ main.container > .dash-container {
   transform-origin: top left;
 }
 
+.ad-slot--300x160 { --ad-w: 300; --ad-h: 160; }
 .ad-slot--hero { margin-bottom: 22px; }
+.ad-slot--hero.hero-ad-mobile { display: none; }
+
+@media (max-width: 620px) {
+  .ad-slot--hero.hero-ad-wide { display: none; }
+  .ad-slot--hero.hero-ad-mobile { display: block; }
+}
 
 .ad-slot--feed .ad-slot-canvas > div {
   width: 100%;

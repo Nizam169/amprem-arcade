@@ -479,10 +479,18 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     // Putar ulang semua iklan secara berkala tanpa me-refresh halaman.
+    // Setiap putaran memakai parameter unik supaya tidak memakai hasil cache.
     setInterval(() => {
       document.querySelectorAll('.ad-slot-canvas iframe').forEach((frame) => {
         if (!frame.src || frame.src === 'about:blank') return;
-        frame.src = frame.src;
+        try {
+          const url = new URL(frame.src, location.href);
+          url.searchParams.delete('_refresh');
+          url.searchParams.set('_refresh', String(Date.now()));
+          frame.src = url.href;
+        } catch (e) {
+          frame.src = frame.src;
+        }
       });
     }, 60000);
   }

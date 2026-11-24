@@ -477,7 +477,13 @@ document.addEventListener('DOMContentLoaded', () => {
     window.addEventListener('pageshow', (e) => {
       if (e.persisted) fitAds();
     });
+
+    // Putar ulang semua iklan secara berkala tanpa me-refresh halaman.
+    setInterval(() => {
+      document.querySelectorAll('.ad-slot-canvas iframe').forEach((frame) => {
+        if (!frame.src || frame.src === 'about:blank') return;
+        frame.src = frame.src;
+      });
+    }, 60000);
   }
-
-
 });

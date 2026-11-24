@@ -2784,7 +2784,12 @@ main.container > .dash-container {
   width: 100%;
 }
 
+.ad-slot--728x90 { --ad-w: 728; --ad-h: 90; }
+.ad-slot--600x160 { --ad-w: 600; --ad-h: 160; }
 .ad-slot--468x60 { --ad-w: 468; --ad-h: 60; }
+.ad-slot--320x50 { --ad-w: 320; --ad-h: 50; }
+.ad-slot--300x160 { --ad-w: 300; --ad-h: 160; }
+.ad-slot--300x250 { --ad-w: 300; --ad-h: 250; }
 .ad-slot--feed { --ad-w: 300; --ad-h: 250; }
 
 .ad-slot-head {

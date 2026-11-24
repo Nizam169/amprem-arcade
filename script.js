@@ -459,5 +459,14 @@ document.addEventListener('DOMContentLoaded', () => {
     };
     fitAds();
     window.addEventListener('resize', fitAds, { passive: true });
+
+    // Sembunyikan slot sponsor yang tidak terisi (satu placement key hanya
+    // boleh satu widget per halaman, jadi salinan duplikat bisa kosong).
+    setTimeout(() => {
+      document.querySelectorAll('.ad-slot--feed .ad-slot-canvas').forEach((canvas) => {
+        const filled = canvas.querySelector('iframe, [class*="__stand"], [class*="bn-container"]');
+        if (!filled) canvas.closest('.ad-slot').style.display = 'none';
+      });
+    }, 8000);
   }
 });

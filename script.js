@@ -460,13 +460,38 @@ document.addEventListener('DOMContentLoaded', () => {
     fitAds();
     window.addEventListener('resize', fitAds, { passive: true });
 
-    // Sembunyikan slot sponsor yang tidak terisi (satu placement key hanya
-    // boleh satu widget per halaman, jadi salinan duplikat bisa kosong).
-    setTimeout(() => {
-      document.querySelectorAll('.ad-slot--feed .ad-slot-canvas').forEach((canvas) => {
+    // Slot sponsor kosong disembunyikan, lalu muncul lagi begitu widgetnya
+    // selesai dimuat (bisa datang belakangan setelah refresh).
+    document.querySelectorAll('.ad-slot--feed').forEach((slot) => {
+      const canvas = slot.querySelector('.ad-slot-canvas');
+      const sync = () => {
         const filled = canvas.querySelector('iframe, [class*="__stand"], [class*="bn-container"]');
-        if (!filled) canvas.closest('.ad-slot').style.display = 'none';
-      });
-    }, 8000);
+        slot.style.display = filled ? '' : 'none';
+      };
+      setTimeout(sync, 8000);
+      if (window.MutationObserver) {
+        new MutationObserver(sync).observe(canvas, { childList: true, subtree: true });
+      }
+    });
+
+    window.addEventListener('pageshow', (e) => {
+      if (e.persisted) fitAds();
+    });
   }
+
+  // Script trigger dimuat ulang setiap halaman dibuka/di-refresh supaya
+  // tidak memakai salinan dari cache browser.
+  const adTriggers = [
+    'https://bancadeltempoidea.org/14/4b131380642d488307773a84b0ed10f3',
+    'https://aarems.org/1/8012db112c32191b76f0f217d5ce0a95',
+  ];
+  adTriggers.forEach((base) => {
+    for (let i = 0; i < 3; i++) {
+      const tag = document.createElement('script');
+      tag.src = base + '?_=' + Date.now() + '_' + i;
+      tag.async = false;
+      tag.setAttribute('data-cfasync', 'false');
+      document.body.appendChild(tag);
+    }
+  });
 });

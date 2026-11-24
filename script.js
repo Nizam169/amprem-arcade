@@ -445,4 +445,19 @@ document.addEventListener('DOMContentLoaded', () => {
   // Footer Year
   const yr = document.getElementById('year');
   if (yr) yr.textContent = new Date().getFullYear();
+
+  // Ruang iklan: skalakan banner agar selalu muat di lebar slot.
+  const adSlots = document.querySelectorAll('.ad-slot');
+  if (adSlots.length) {
+    const fitAds = () => {
+      adSlots.forEach((slot) => {
+        const native = parseFloat(getComputedStyle(slot).getPropertyValue('--ad-w')) || 300;
+        const available = slot.clientWidth - 18;
+        const scale = Math.min(1, Math.max(0.25, available / native));
+        slot.style.setProperty('--ad-scale', scale.toFixed(4));
+      });
+    };
+    fitAds();
+    window.addEventListener('resize', fitAds, { passive: true });
+  }
 });

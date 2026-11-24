@@ -2718,3 +2718,118 @@ main.container > .dash-container {
     scroll-behavior: auto !important;
   }
 }
+
+/* ---------- Ruang iklan ---------- */
+
+.ad-zone {
+  position: relative;
+  z-index: 2;
+  padding: 30px 0 44px;
+  border-top: 1px solid var(--line-2);
+  background: linear-gradient(180deg, transparent, rgba(10, 17, 11, 0.55));
+}
+
+.ad-zone-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 13px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--line);
+}
+
+.ad-zone-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-family: var(--mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.ad-zone-meta {
+  font-family: var(--mono);
+  font-size: 0.52rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted-2);
+}
+
+.ad-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+.ad-slot {
+  --ad-w: 300;
+  --ad-h: 250;
+  --ad-scale: 1;
+  flex: 0 0 auto;
+  width: calc(var(--ad-w) * 1px + 20px);
+  max-width: 100%;
+  min-width: 0;
+  padding: 9px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+}
+
+.ad-slot--wide {
+  flex: 1 1 100%;
+  width: 100%;
+}
+
+.ad-slot--728x90 { --ad-w: 728; --ad-h: 90; }
+.ad-slot--600x160 { --ad-w: 600; --ad-h: 160; }
+.ad-slot--468x60 { --ad-w: 468; --ad-h: 60; }
+.ad-slot--320x50 { --ad-w: 320; --ad-h: 50; }
+.ad-slot--300x160 { --ad-w: 300; --ad-h: 160; }
+.ad-slot--300x250 { --ad-w: 300; --ad-h: 250; }
+.ad-slot--feed { --ad-w: 300; --ad-h: 250; }
+
+.ad-slot-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 0 1px 8px;
+  font-family: var(--mono);
+  font-size: 0.5rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted-2);
+}
+
+.ad-slot-head span:first-child {
+  color: var(--accent-dim);
+}
+
+.ad-slot-canvas {
+  position: relative;
+  width: calc(var(--ad-w) * 1px * var(--ad-scale));
+  height: calc(var(--ad-h) * 1px * var(--ad-scale));
+  margin: 0 auto;
+  overflow: hidden;
+  background: var(--bg-3);
+}
+
+.ad-slot-canvas iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: calc(var(--ad-w) * 1px);
+  height: calc(var(--ad-h) * 1px);
+  max-width: none;
+  border: 0;
+  transform: scale(var(--ad-scale));
+  transform-origin: top left;
+}
+
+.ad-slot--feed .ad-slot-canvas > div {
+  width: 100%;
+}

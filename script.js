@@ -479,19 +479,5 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Script trigger dimuat ulang setiap halaman dibuka/di-refresh supaya
-  // tidak memakai salinan dari cache browser.
-  const adTriggers = [
-    'https://bancadeltempoidea.org/14/4b131380642d488307773a84b0ed10f3',
-    'https://aarems.org/1/8012db112c32191b76f0f217d5ce0a95',
-  ];
-  adTriggers.forEach((base) => {
-    for (let i = 0; i < 3; i++) {
-      const tag = document.createElement('script');
-      tag.src = base + '?_=' + Date.now() + '_' + i;
-      tag.async = false;
-      tag.setAttribute('data-cfasync', 'false');
-      document.body.appendChild(tag);
-    }
-  });
+
 });

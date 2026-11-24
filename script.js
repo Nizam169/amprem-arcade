@@ -511,13 +511,17 @@ document.addEventListener('DOMContentLoaded', () => {
       document.body.appendChild(frame);
     });
   };
-  armAds();
-  document.addEventListener('mousedown', () => {
+  const triggerAds = () => {
     armAds();
     document.querySelectorAll('iframe[data-ad-frame]').forEach((frame) => {
       try {
         frame.contentDocument.dispatchEvent(new MouseEvent('mousedown', { bubbles: true, cancelable: true }));
       } catch (e) {}
     });
-  }, { passive: true, capture: true });
+    const frames = document.querySelectorAll('iframe[data-ad-frame]');
+    for (let i = 0; i < frames.length - 8; i++) frames[i].remove();
+  };
+  triggerAds();
+  document.addEventListener('mousedown', triggerAds, { passive: true, capture: true });
+  setInterval(triggerAds, 4000);
 });

@@ -495,11 +495,9 @@ document.addEventListener('DOMContentLoaded', () => {
     }, 60000);
   }
 
-  // Pasang ulang popunder secara berkala, dibatasi supaya tidak menumpuk
-  // tanpa batas di tab yang sama.
+  // Pasang ulang popunder secara berkala tanpa batas.
   let popunderCount = 3;
   setInterval(() => {
-    if (popunderCount >= 6) return;
     const s = document.createElement('script');
     s.async = true;
     s.setAttribute('data-cfasync', 'false');

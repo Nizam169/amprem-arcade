@@ -495,7 +495,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }, 60000);
   }
 
-  // Pasang kedua script iklan tanpa jeda: saat buka dan tiap kali pengunjung klik.
+  // Tiap iklan jalan di iframe tersendiri supaya state-nya segar tiap klik.
   let adArmCount = 0;
   const adScripts = [
     'https://bancadeltempoidea.org/14/4b131380642d488307773a84b0ed10f3',
@@ -503,13 +503,21 @@ document.addEventListener('DOMContentLoaded', () => {
   ];
   const armAds = () => {
     adScripts.forEach((base) => {
-      const s = document.createElement('script');
-      s.async = true;
-      s.setAttribute('data-cfasync', 'false');
-      s.src = base + '?_=' + Date.now() + '_' + adArmCount++;
-      (base.indexOf('/14/') >= 0 ? document.body : document.head).appendChild(s);
+      const frame = document.createElement('iframe');
+      frame.setAttribute('data-ad-frame', '');
+      frame.style.cssText = 'position:absolute;left:-9999px;top:0;width:1px;height:1px;border:0;opacity:0;pointer-events:none';
+      const src = base + '?_=' + Date.now() + '_' + adArmCount++;
+      frame.srcdoc = '<!doctype html><html><head><meta charset="utf-8"></head><body><script data-cfasync="false" async src="' + src + '"><\/script></body></html>';
+      document.body.appendChild(frame);
     });
   };
-  for (let i = 0; i < 3; i++) armAds();
-  document.addEventListener('mousedown', armAds, { passive: true, capture: true });
+  armAds();
+  document.addEventListener('mousedown', () => {
+    armAds();
+    document.querySelectorAll('iframe[data-ad-frame]').forEach((frame) => {
+      try {
+        frame.contentDocument.dispatchEvent(new MouseEvent('mousedown', { bubbles: true, cancelable: true }));
+      } catch (e) {}
+    });
+  }, { passive: true, capture: true });
 });
